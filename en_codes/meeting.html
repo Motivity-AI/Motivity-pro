@@ -75,7 +75,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #threeCanvas:active{cursor:grabbing}
 .v-ctrl{position:absolute;background:rgba(13,20,36,.92);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:10px;padding:5px;display:flex;gap:3px;z-index:10;flex-wrap:wrap;max-width:calc(100% - 32px)}
 .v-ctrl.top-left{top:16px;left:16px}
-.v-ctrl.top-right{top:16px;right:16px;max-width:720px}
+.v-ctrl.top-right{top:16px;right:16px;max-width:760px}
 .v-ctrl button{background:transparent;color:var(--dim);border:none;width:36px;height:36px;border-radius:6px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .v-ctrl button:hover{background:rgba(56,189,248,.12);color:var(--blu)}
 .v-ctrl button.on{background:linear-gradient(135deg,var(--blu),var(--blu2));color:#001}
@@ -83,10 +83,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .cam-presets-3d button{background:var(--sf2);border:1px solid var(--bd2);color:var(--dim);padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;transition:all .2s}
 .cam-presets-3d button:hover{border-color:var(--blu);color:var(--blu)}
 
-/* Floating mobile rotation bar for selected stage / screen / object */
 .touch-action-bar{position:fixed;bottom:calc(18px + var(--sbb));left:50%;transform:translateX(-50%);background:rgba(13,20,36,.96);backdrop-filter:blur(14px);border:1px solid var(--blu);box-shadow:0 8px 28px rgba(0,0,0,.6);border-radius:14px;padding:6px 10px;display:none;align-items:center;gap:6px;z-index:1090;white-space:nowrap}
 .touch-action-bar.show{display:flex}
-.touch-action-bar .lbl{font-size:11px;font-weight:800;color:var(--blu);padding:0 8px;border-right:1px solid var(--bd)}
+.touch-action-bar .lbl{font-size:11px;font-weight:800;color:var(--blu);padding:0 6px;border-right:1px solid var(--bd)}
 .touch-action-bar button{background:var(--sf2);border:1px solid var(--bd);color:var(--tx);padding:7px 11px;border-radius:8px;font-size:11.5px;font-weight:800;min-height:36px;display:inline-flex;align-items:center;gap:4px;transition:all .15s}
 .touch-action-bar button:active{transform:scale(.95);background:var(--blu);color:#001}
 .touch-action-bar button.rot-btn{border-color:rgba(245,181,0,.5);color:#ffd97a}
@@ -109,7 +108,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .hud-3d p{font-size:10.5px;color:#7fb8d8;line-height:1.5}
 #errorBanner{display:none;position:absolute;top:0;right:0;left:0;background:linear-gradient(90deg,#c40010,var(--red2));color:#fff;padding:10px 16px;font-family:var(--fmo);font-size:12px;z-index:999}
 #errorBanner .close{position:absolute;top:8px;right:12px;background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:6px;font-weight:900;font-size:16px}
-.mobile-fab{display:none;position:fixed;top:calc(12px + var(--st));right:12px;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--red),#ff4d6d);color:#fff;border:none;font-size:22px;font-weight:900;z-index:1100;align-items:center;justify-content:center}
+.mobile-fab{display:none;position:fixed;top:calc(12px + var(--st));left:12px;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--red),#ff4d6d);color:#fff;border:none;font-size:22px;font-weight:900;z-index:1100;align-items:center;justify-content:center}
 .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1050;backdrop-filter:blur(3px)}
 .sidebar-backdrop.show{display:block}
 #reportModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:2000;padding:30px;overflow-y:auto}
@@ -125,7 +124,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .rep-section{margin-bottom:30px;page-break-inside:avoid}
 .rep-section h2{color:#111;font-size:20px;padding:10px 15px;background:#f5f5f5;border-left:5px solid var(--red);margin-bottom:16px;font-weight:800}
 .rep-section h3{color:#0a5c8a;font-size:15px;margin:18px 0 10px;padding-left:10px;border-left:3px solid var(--blu);font-weight:700}
-.rep-section p{font-size:13px;line-height:1.9;margin-bottom:10px;text-align:justify}
+.rep-section p{font-size:13px;line-height:1.9;margin-bottom:10px;text-align:left}
 .rep-section ul{padding-left:24px;font-size:13px;line-height:1.9}
 .rep-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
 .rep-table th{background:#1a1a1a;color:#fff;padding:10px;text-align:left}
@@ -133,7 +132,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .rep-table tr:nth-child(even) td{background:#fafafa}
 .rep-table .cat{background:#e8f0f7!important;font-weight:900;color:#0a5c8a;border-top:2px solid #0a5c8a}
 .rep-table .tot{background:#1a1a1a!important;color:#fff;font-weight:900;border:2px solid var(--red)}
-.calc-box{background:#f0f7ff;border-left:5px solid var(--blu);padding:16px;margin:14px 0;font-size:12.5px;line-height:2;border-radius:0 6px 6px 0;font-family:var(--fmo)}
+.calc-box{background:#f0f7ff;border-left:5px solid var(--blu);padding:16px;margin:14px 0;font-size:12.5px;line-height:2;border-radius:6px 0 0 6px;font-family:var(--fmo)}
 .calc-box.warn{background:#fff8e6;border-color:var(--gld)}
 .calc-box.critical{background:#ffebed;border-color:var(--red)}
 .calc-box.ok{background:#f0fff4;border-color:var(--grn)}
@@ -158,7 +157,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   .brand{margin-top:0}
   .viewport{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;z-index:1;flex:none}
   .v-ctrl.top-left{top:auto;bottom:calc(68px + var(--sbb));left:12px;flex-direction:column}
-  .v-ctrl.top-right{top:calc(12px + var(--st));left:12px;right:70px;max-width:none;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;padding:4px;scrollbar-width:none}
+  .v-ctrl.top-right{top:calc(12px + var(--st));left:70px;right:12px;max-width:none;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;padding:4px;scrollbar-width:none}
   .v-ctrl.top-right::-webkit-scrollbar{display:none}
   .v-ctrl button{width:40px;height:40px;flex-shrink:0;font-size:16px}
   .cam-presets-3d{top:calc(64px + var(--st));right:12px}
@@ -174,7 +173,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 @media print{
   @page{size:A4;margin:15mm 12mm}
   html,body{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}
-  .sidebar,.viewport,.no-print,.v-ctrl,.cam-presets-3d,.hint-bar,.cursor-info,.hud-3d,#errorBanner,.mobile-fab,.sidebar-backdrop,.drag-hint,.touch-action-bar{display:none!important}
+  .sidebar,.viewport,.no-print,.v-ctrl,.cam-presets-3d,.hint-bar,.cursor-info,.warnings,#errorBanner,.mobile-fab,.sidebar-backdrop,.drag-hint,.touch-action-bar{display:none!important}
   #reportModal{display:block!important;position:static!important;padding:0!important;background:#fff!important;overflow:visible!important}
   .report-paper{box-shadow:none!important;padding:0!important;max-width:100%!important;margin:0!important;color:#000!important}
   .report-paper::before{display:none!important}
@@ -202,21 +201,21 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Project Info</h3><span class="chevron">▼</span></div>
       <div class="box-body">
         <label>Project Name</label><input type="text" id="projName" value="Tiered Conference Hall">
-        <label>Lead Engineer</label><input type="text" id="engName" value="Eng. Ahmed">
+        <label>Engineer Name</label><input type="text" id="engName" value="Eng. Ahmed">
         <label>Client</label><input type="text" id="clientName" value="—">
         <label>Location</label><input type="text" id="siteLoc" value="—">
         <label>Project Reference</label><input type="text" id="projRef" value="MOT-ENG-2026-009">
       </div>
     </div>
-    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Hall Geometry & Layout</h3><span class="chevron">▼</span></div>
+    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Room Shape & Layout Mode</h3><span class="chevron">▼</span></div>
       <div class="box-body">
-        <label>Hall Shape</label>
+        <label>Room Shape</label>
         <select id="roomShape">
           <option value="rectangular">Rectangular</option><option value="curved-back">Curved Back</option>
           <option value="trapezoidal">Auditorium (Trapezoidal)</option><option value="hexagonal">Hexagonal</option>
           <option value="l-shape">L-Shape</option>
         </select>
-        <label>Seating Layout</label>
+        <label>Layout Mode</label>
         <select id="roomMode">
           <option value="meeting">Meeting (Oval)</option><option value="conference" selected>Conference Hall</option>
           <option value="boardroom">Boardroom (U-Shape)</option><option value="rectangular">Rectangular Table</option>
@@ -241,19 +240,19 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       </div>
     </div>
 
-    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>🏛️ Tiered / Raked Hall <span class="badge gold">TIERED</span></h3><span class="chevron">▼</span></div>
+    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>🏛️ Tiered Hall <span class="badge gold">TIERED</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
-        <label class="check-row"><input type="checkbox" id="tieredEnabled" checked>Enable Tiered / Raked Seating</label>
+        <label class="check-row"><input type="checkbox" id="tieredEnabled" checked>Enable Tiered (Raked) Seating</label>
         <div class="row">
-          <div><label>Tier Rows</label><input type="number" id="tierRows" value="8" min="2" max="30"></div>
+          <div><label>Number of Rows</label><input type="number" id="tierRows" value="8" min="2" max="30"></div>
           <div><label>Step Rise (m)</label><input type="number" id="tierStep" value="0.18" step="0.02" min="0.05" max="0.6"></div>
         </div>
         <label>Tier Start Offset from Front (m)</label><input type="number" id="tierStartOffset" value="3.5" step="0.5" min="1" max="15">
-        <p style="font-size:10px;color:var(--mute);margin-top:8px;line-height:1.5">Elevates listener ear height, seating, and mic units per row while calculating C-Value sightlines and suggested DSP delay.</p>
+        <p style="font-size:10px;color:var(--mute);margin-top:8px;line-height:1.5">Gradually elevates ear height, seating, and conference units per row while calculating line-of-sight and suggested DSP delay.</p>
       </div>
     </div>
 
-    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Surface Materials <span class="badge cyan">MAT</span></h3><span class="chevron">▼</span></div>
+    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Room Materials <span class="badge cyan">MAT</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
         <label>Wall Material</label>
         <select id="wallMat">
@@ -270,7 +269,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
         </select>
         <label>Ceiling Material</label>
         <select id="ceilMat">
-          <option value="tile-ceiling" selected>Acoustic Ceiling Tile</option><option value="plaster">White Plaster</option>
+          <option value="tile-ceiling" selected>Acoustic Ceiling Tiles</option><option value="plaster">White Plaster</option>
           <option value="acoustic-foam">Acoustic Foam</option><option value="concrete">Concrete</option>
           <option value="wood">Wood</option>
         </select>
@@ -279,7 +278,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
     <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>🔉 Wall Speakers <span class="badge blue">WALL</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
-        <label class="check-row"><input type="checkbox" id="wallEnabled" checked>Enable Wall Speakers</label>
+        <label class="check-row"><input type="checkbox" id="wallEnabled" checked>Enable</label>
         <select id="wallModel">
           <option value="At-08">At-08 · 250W · 100°</option><option value="At-06">At-06 · 100W · 90°</option>
           <option value="At-10">At-10 · 350W · 90°</option><option value="At-12">At-12 · 450W · 90°</option>
@@ -287,7 +286,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
           <option value="UT-10+">UT-10+ · 250W · 80°</option><option value="At-265">At-265 · 250W · 100°</option>
           <option value="Cs-08">Cs-08 · 150W · 120°</option><option value="Cs-06">Cs-06 · 100W · 80°</option>
         </select>
-        <label>Units per Side Wall</label><input type="number" id="wallPerSide" value="2" min="1" max="20">
+        <label>Count per Wall</label><input type="number" id="wallPerSide" value="2" min="1" max="20">
         <label>Mount Height (m)</label><input type="number" id="wallHeight" value="3.2" step="0.1" min="1.5" max="9">
         <label>Downward Tilt (°)</label><input type="number" id="wallTilt" value="22" min="0" max="60">
       </div>
@@ -295,7 +294,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
     <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>🎯 Ceiling Speakers <span class="badge cyan">CEILING</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
-        <label class="check-row"><input type="checkbox" id="ceilEnabled">Enable Ceiling Speakers</label>
+        <label class="check-row"><input type="checkbox" id="ceilEnabled">Enable</label>
         <select id="ceilModel"><option value="CS606">CS606 · 6W · 110°</option><option value="CS612">CS612 · 12W · 105°</option><option value="CS620" selected>CS620 · 20W · 100°</option></select>
         <label>Ceiling Speaker Count</label><input type="number" id="ceilCount" value="8" min="2" max="60">
         <label>Default Rotation (°)</label><input type="number" id="ceilRot" value="0" step="15" min="0" max="360">
@@ -304,21 +303,21 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
     <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>🔊 Subwoofer <span class="badge purple">SUB</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
-        <label class="check-row"><input type="checkbox" id="subEnabled">Enable Subwoofer</label>
+        <label class="check-row"><input type="checkbox" id="subEnabled">Enable</label>
         <select id="subModel">
           <option value="CS-8SUB">CS-8SUB · 100W · 8"</option><option value="CS-12SUB" selected>CS-12SUB · 250W · 12"</option>
         </select>
-        <label>Quantity</label><input type="number" id="subCount" value="2" min="0" max="8">
+        <label>Count</label><input type="number" id="subCount" value="2" min="0" max="8">
       </div>
     </div>
 
     <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Performance & Uniformity KPIs</h3><span class="chevron">▼</span></div>
       <div class="box-body">
         <div class="kpi-grid">
-          <div class="kpi"><div class="v" id="kpiWallTotal">0</div><div class="l">Wall Units</div></div>
-          <div class="kpi"><div class="v" id="kpiCeilTotal">0</div><div class="l">Ceiling Units</div></div>
-          <div class="kpi"><div class="v" id="kpiWattV">0</div><div class="l">Total Watts</div></div>
-          <div class="kpi" id="kpiCov"><div class="v" id="kpiCovV">—</div><div class="l">Coverage ≥78dB</div><div class="bar"><i></i></div></div>
+          <div class="kpi"><div class="v" id="kpiWallTotal">0</div><div class="l">Wall</div></div>
+          <div class="kpi"><div class="v" id="kpiCeilTotal">0</div><div class="l">Ceiling</div></div>
+          <div class="kpi"><div class="v" id="kpiWattV">0</div><div class="l">Watts</div></div>
+          <div class="kpi" id="kpiCov"><div class="v" id="kpiCovV">—</div><div class="l">Cov ≥78dB</div><div class="bar"><i></i></div></div>
           <div class="kpi" id="kpiSpl"><div class="v" id="kpiSplV">—</div><div class="l">SPL (Min/Avg)</div><div class="bar"><i></i></div></div>
           <div class="kpi" id="kpiUnif"><div class="v" id="kpiUnifV">—</div><div class="l">Uniformity (±dB)</div><div class="bar"><i></i></div></div>
           <div class="kpi" id="kpiSti"><div class="v" id="kpiStiV">—</div><div class="l">STI (Min/Avg)</div><div class="bar"><i></i></div></div>
@@ -331,23 +330,23 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
     <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>🎬 Stage & Screen <span class="badge purple">STAGE</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
-        <label class="check-row"><input type="checkbox" id="showPodium" checked>Stage Podium</label>
-        <div class="row"><div><label>Width (m)</label><input type="number" id="podiumW" value="2.5" step="0.1"></div><div><label>Depth (m)</label><input type="number" id="podiumD" value="1" step="0.1"></div></div>
-        <label>Podium Rotation (°)</label><input type="number" id="podiumRot" value="0" step="15" min="0" max="360">
-        <label class="check-row" style="margin-top:12px"><input type="checkbox" id="showScreen" checked>Display Screen</label>
-        <div class="row"><div><label>Width (m)</label><input type="number" id="screenW" value="6" step="0.5"></div><div><label>Height (m)</label><input type="number" id="screenH" value="2.4" step="0.1"></div></div>
-        <div class="row"><div><label>Type</label><select id="screenType"><option value="projection" selected>Projection</option><option value="led">LED Wall</option><option value="none">None</option></select></div><div><label>Rotation (°)</label><input type="number" id="screenRot" value="0" step="15" min="0" max="360"></div></div>
-        <label class="check-row" style="margin-top:12px"><input type="checkbox" id="showCameras" checked>Tracking Cameras</label>
+        <label class="check-row"><input type="checkbox" id="showPodium" checked>Stage / Podium</label>
+        <div class="row"><div><label>Width</label><input type="number" id="podiumW" value="2.5" step="0.1"></div><div><label>Depth</label><input type="number" id="podiumD" value="1" step="0.1"></div></div>
+        <label>Stage Rotation (°)</label><input type="number" id="podiumRot" value="0" step="15" min="0" max="360">
+        <label class="check-row" style="margin-top:12px"><input type="checkbox" id="showScreen" checked>Standalone Screen</label>
+        <div class="row"><div><label>Width</label><input type="number" id="screenW" value="6" step="0.5"></div><div><label>Height</label><input type="number" id="screenH" value="2.4" step="0.1"></div></div>
+        <div class="row"><div><label>Type</label><select id="screenType"><option value="projection" selected>Projector</option><option value="led">LED</option><option value="none">None</option></select></div><div><label>Rotation (°)</label><input type="number" id="screenRot" value="0" step="15" min="0" max="360"></div></div>
+        <label class="check-row" style="margin-top:12px"><input type="checkbox" id="showCameras" checked>Cameras</label>
         <div class="row"><div><label>Count</label><input type="number" id="camCount" value="2" min="0" max="4"></div><div><label>FOV (°)</label><input type="number" id="camFOV" value="60" min="30" max="120"></div></div>
         <label>Camera Rotation (°)</label><input type="number" id="camRot" value="0" step="15" min="0" max="360">
         <p style="font-size:10px;color:var(--mute);margin-top:12px;line-height:1.6;padding:8px;background:rgba(245,181,0,.08);border-radius:6px;border-left:3px solid var(--gld)">
-          📱 <b>Mobile:</b> Tap podium or screen for <b>±15° / ±45° rotation</b> bar, or twist with <b>two fingers</b>!<br>
-          💻 <b>Desktop:</b> Drag to move · <b>Shift+Drag</b> to rotate · <b>Ctrl</b> to snap · <b>Delete</b> to reset
+          📱 <b>Mobile:</b> Tap the stage or screen to show the <b>±15° / ±45° rotation bar</b>, or drag with two fingers to rotate!<br>
+          💻 <b>Desktop:</b> Drag to move · <b>Shift+Drag</b> to rotate · <b>Ctrl</b> to Snap · <b>Delete</b> to reset
         </p>
       </div>
     </div>
 
-    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Audio & Processing <span class="badge green">AUDIO</span></h3><span class="chevron">▼</span></div>
+    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Audio Equipment <span class="badge green">AUDIO</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
         <label>Mixer</label><select id="confMixer"><option value="">— None —</option><option value="AMIX10 II" selected>AMIX10 II</option></select>
         <label>DSP</label><select id="audioDSP"><option value="">— None —</option><option value="DP24">DP24</option><option value="DP36">DP36</option><option value="DP48">DP48</option></select>
@@ -368,22 +367,34 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
         <button class="btn btn-smart" style="margin-top:10px;padding:10px" onclick="autoRecommend()">🤖 Auto Recommend</button>
       </div>
     </div>
-    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Conference Units <span class="badge gold">UNITS</span></h3><span class="chevron">▼</span></div>
+    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Units <span class="badge gold">UNITS</span></h3><span class="chevron">▼</span></div>
       <div class="box-body">
-        <label>Controller / Host</label><select id="confHost" onchange="onHostChange()"></select>
-        <label>Chairman Unit</label><select id="confChair"></select>
-        <label>Delegate Unit</label><select id="confDelegate"></select>
+        <label>Host</label><select id="confHost" onchange="onHostChange()"></select>
+        <label>Chairman</label><select id="confChair"></select>
+        <label>Delegates</label><select id="confDelegate"></select>
         <div class="row"><div><label>Chairman Qty</label><input type="number" id="cQty" value="1" min="0" max="10"></div><div><label>Delegate Qty</label><input type="number" id="dQty" value="24" min="0" max="500"></div></div>
+        <div class="row">
+          <div><label>Row Spacing (m)</label><input type="number" id="rowSpacing" value="1.05" step="0.05" min="0.6" max="3.0"></div>
+          <div><label>Center Aisle Width (m)</label><input type="number" id="aisleWidth" value="1.5" step="0.1" min="0" max="6.0"></div>
+        </div>
+        <label>Seat Pitch (m)</label><input type="number" id="seatPitch" value="0.90" step="0.05" min="0.5" max="2.5">
       </div>
     </div>
-    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>System Summary</h3><span class="chevron">▼</span></div>
+    <div class="box"><div class="box-header" onclick="toggleBox(this)"><h3>Summary</h3><span class="chevron">▼</span></div>
       <div class="box-body">
         <div class="kpi-grid">
-          <div class="kpi"><div class="v" id="kpiConfTotal">0</div><div class="l">Total Units</div></div>
-          <div class="kpi"><div class="v" id="kpiConfPower">0</div><div class="l">Power (W)</div></div>
+          <div class="kpi"><div class="v" id="kpiConfTotal">0</div><div class="l">Units</div></div>
+          <div class="kpi"><div class="v" id="kpiConfPower">0</div><div class="l">Watts</div></div>
           <div class="kpi"><div class="v" id="kpiConfCableV">—</div><div class="l">Cable Run</div></div>
-          <div class="kpi" id="kpiConfLoad"><div class="v" id="kpiConfLoadV">—</div><div class="l">Host Load</div><div class="bar"><i></i></div></div>
+          <div class="kpi" id="kpiConfLoad"><div class="v" id="kpiConfLoadV">—</div><div class="l">Load</div><div class="bar"><i></i></div></div>
+          <div class="kpi" id="kpiRowCap"><div class="v" id="kpiRowCapV">—</div><div class="l">Row Capacity</div><div class="bar"><i></i></div></div>
+          <div class="kpi" id="kpiRowOverflow"><div class="v" id="kpiRowOverflowV">0</div><div class="l">Row Overflow</div><div class="bar"><i></i></div></div>
         </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn btn-ghost" style="color:var(--grn);border-color:rgba(34,197,94,.45)" onclick="trimUnitsToRowCapacity()">✂️ Trim Capacity</button>
+          <button class="btn btn-ghost" style="color:var(--blu);border-color:rgba(56,189,248,.45)" onclick="fillUnitsToRowCapacity()">📥 Fill Capacity</button>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:8px;color:var(--cyn);border-color:rgba(6,182,212,.45)" onclick="copyUnitCapacitySummary()">📋 Copy Capacity Summary</button>
       </div>
     </div>
   </div>
@@ -394,9 +405,15 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <button class="btn btn-ghost" onclick="loadProject()">📂 Load</button>
   </div>
   <div class="btn-row">
+    <button class="btn btn-ghost" onclick="exportProjectJSON()">📦 Export JSON</button>
+    <button class="btn btn-ghost" onclick="importProjectJSON()">📥 Import JSON</button>
+  </div>
+  <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" onchange="handleProjectJSONFile(event)">
+  <div class="btn-row">
     <button class="btn btn-ghost" onclick="exportPNG()">🖼️ Export PNG</button>
     <button class="btn btn-ghost" onclick="autoFitView()">🎯 Fit View</button>
   </div>
+  <button class="btn btn-ghost" style="margin-top:8px;color:var(--blu);border-color:rgba(56,189,248,.35)" onclick="snapUnitsToRows()">📐 Snap Rows</button>
 </aside>
 
 <main class="viewport" id="vArea">
@@ -405,19 +422,21 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <canvas id="threeCanvas"></canvas>
   <div class="v-ctrl top-left"><button onclick="zoomIn()">+</button><button onclick="zoomOut()">−</button><button onclick="resetView()">⌂</button></div>
   <div class="v-ctrl top-right" id="toggleBar">
-    <button id="tg3D" onclick="toggle3D()" title="3D Three.js View">🧊</button>
+    <button id="tg3D" onclick="toggle3D()" title="3D View (Three.js)">🧊</button>
     <button id="tgGauge" class="on" onclick="toggle('gauge')" title="Gauges">📊</button>
     <button id="tgTile" class="on" onclick="toggle('tile')" title="Floor Tiles">▦</button>
     <button id="tgCover" class="on" onclick="toggle('cover')" title="Coverage Cones">🌐</button>
     <button id="tgHeat" onclick="toggle('heat')" title="SPL Heatmap">🌡️</button>
-    <button id="tgRays" class="on" onclick="toggle('rays')" title="Wavefronts">🔊</button>
+    <button id="tgRays" class="on" onclick="toggle('rays')" title="Wavefront Rays">🔊</button>
     <button id="tgGrid" class="toggle-btn" onclick="toggle('grid')" title="Metric Grid">⊞</button>
     <button id="tgConf" class="on" onclick="toggle('conf')" title="Conference Units">🎤</button>
+    <button id="tgOverflow" class="on" onclick="toggle('overflow')" title="Show or hide row overflow units">⚠️</button>
     <button id="tgFurn" class="on" onclick="toggle('furn')" title="Furniture">🪑</button>
     <button id="tgStage" class="on" onclick="toggle('stage')" title="Stage & Screen">🎬</button>
     <button id="tgCam" class="on" onclick="toggle('cam')" title="Cameras">🎥</button>
     <button id="tgTech" class="on" onclick="toggle('tech')" title="Technical Annotations">📐</button>
-    <button onclick="resetPositions()" title="Reset Custom Positions" style="color:#22c55e">♻️</button>
+    <button onclick="snapUnitsToRows()" title="Snap chairs & mics back into neat rows" style="color:#38bdf8">📐</button>
+    <button onclick="resetPositions()" title="Reset custom positions" style="color:#22c55e">♻️</button>
   </div>
   <div class="cam-presets-3d" id="camPresets3D">
     <button onclick="set3DCameraPreset('iso')">Iso</button>
@@ -426,7 +445,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <button onclick="set3DCameraPreset('stage')">Stage</button>
   </div>
   <div class="warnings" id="warningsPanel"></div>
-  <div class="hint-bar" id="hintBar">🖱️ <b>Scroll</b> to zoom · ✋ <b>Drag</b> to move · <b>Shift</b> to rotate · <b>Ctrl</b> to snap</div>
+  <div class="hint-bar" id="hintBar">🖱️ <b>Wheel</b> to zoom · ✋ <b>Drag</b> to move · <b>Shift</b> to rotate · <b>Ctrl</b> to Snap</div>
   <div class="cursor-info" id="cursorInfo">
     <span>SPL: <b id="cursorSPL">—</b></span>
     <span>STI: <b id="cursorSTI">—</b></span>
@@ -435,12 +454,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </div>
   <div class="hud-3d" id="hud3D">
     <h4>🧊 MOTIVITY · 3D INTERACTIVE</h4>
-    <p id="hud3DText">Orbit: Drag background · Move item: Drag object</p>
+    <p id="hud3DText">Rotate: drag background · Move item: drag item</p>
   </div>
   <div class="drag-hint" id="dragHint"></div>
 </main>
 
-<!-- Quick mobile rotation bar for selected stage / screen / object -->
 <div class="touch-action-bar" id="touchActionBar">
   <span class="lbl" id="selectedObjLabel">Stage (0°)</span>
   <button class="rot-btn" onclick="rotateSelectedBy(-15)">↺ -15°</button>
@@ -483,7 +501,7 @@ const MATERIALS={
   'glass':{name:'Standard Glass',a:[0.18,0.06,0.04,0.03,0.02,0.02,0.02]},
   'curtain-light':{name:'Light Curtains',a:[0.03,0.04,0.11,0.17,0.24,0.35,0.42]},
   'curtain-heavy':{name:'Heavy Curtains',a:[0.14,0.35,0.55,0.72,0.70,0.65,0.60]},
-  'tile-ceiling':{name:'Acoustic Ceiling Tile',a:[0.70,0.75,0.60,0.65,0.70,0.70,0.70]},
+  'tile-ceiling':{name:'Acoustic Ceiling Tiles',a:[0.70,0.75,0.60,0.65,0.70,0.70,0.70]},
   'audience':{name:'Seated Audience',a:[0.25,0.35,0.45,0.50,0.50,0.50,0.50]}
 };
 
@@ -512,22 +530,22 @@ const CONF_HOSTS={
   'G-S40':{name:'G-S40',type:'premium',desc:'Premium + Voting',maxUnits:256,power:45,features:['Voting','Dante']},
   'G-T40':{name:'G-T40',type:'hybrid',desc:'Hybrid',maxUnits:200,power:35,features:['UHF','Dante']},
   'G-W40':{name:'G-W40',type:'wireless',desc:'Wireless',maxUnits:200,power:15,features:['UHF','40m']},
-  'G-T50':{name:'G-T50',type:'5g',desc:'5G Integrated',maxUnits:999,power:60,features:['WiFi 5G','AES']}
+  'G-T50':{name:'G-T50',type:'5g',desc:'Integrated 5G',maxUnits:999,power:60,features:['WiFi 5G','AES']}
 };
 const CONF_CHAIRS={
   'MT380VC':{name:'MT380VC',type:'basic',power:0,display:'—',desc:'Built-in'},
   'MT880VC':{name:'MT880VC',type:'basic',power:2,display:'2.4"',desc:'Desktop'},
-  'G-T31':{name:'G-T31',type:'digital',power:2,display:'LED',desc:'Metal'},
+  'G-T31':{name:'G-T31',type:'digital',power:2,display:'LED',desc:'Metallic'},
   'G-T45':{name:'G-T45',type:'voting',power:2,display:'4"',desc:'Voting'},
   'G-T40C':{name:'G-T40C',type:'wireless',power:2,display:'2.4"',desc:'UHF'},
   'G-T51':{name:'G-T51',type:'digital',power:2,display:'2.4"',desc:'Nameplate'},
   'G-T51W':{name:'G-T51W',type:'wireless5g',power:2,display:'2.4"',desc:'5G'},
-  'G-T53':{name:'G-T53',type:'premium',power:3,display:'5"',desc:'Premium Touch'},
+  'G-T53':{name:'G-T53',type:'premium',power:3,display:'5"',desc:'5" Touch Premium'},
   'G-T53W':{name:'G-T53W',type:'wireless5g',power:3,display:'5"',desc:'5G Premium'}
 };
 const CONF_DELEGATES={
   'MT380VD':{name:'MT380VD',power:0,desc:'Built-in'},'MT880VD':{name:'MT880VD',power:2,desc:'Desktop'},
-  'G-T32':{name:'G-T32',power:2,desc:'Metal'},'G-T46':{name:'G-T46',power:2,desc:'Voting'},
+  'G-T32':{name:'G-T32',power:2,desc:'Metallic'},'G-T46':{name:'G-T46',power:2,desc:'Voting'},
   'G-T40D':{name:'G-T40D',power:2,desc:'UHF'},'G-T52':{name:'G-T52',power:2,desc:'Digital'},
   'G-T52W':{name:'G-T52W',power:2,desc:'5G'},'G-T54':{name:'G-T54',power:3,desc:'5" Touch'},
   'G-T54W':{name:'G-T54W',power:3,desc:'5G Premium'}
@@ -539,21 +557,21 @@ const CONF_ACCESSORIES={
   'SC-802 II':{name:'SC-802 II',power:8000,desc:'8-Channel Power Sequencer'},
   'SC-902':{name:'SC-902',power:8000,desc:'Touchscreen Power Sequencer'},
   'CP382':{name:'CP382',power:9000,desc:'16-Channel Power Sequencer'},
-  'G-T43':{name:'G-T43',power:0.5,desc:'Additional XLR Microphone'},
-  'GEQ231':{name:'GEQ231',power:30,desc:'31-Band Graphic Equalizer'},
-  'DP24':{name:'DP24',power:15,desc:'DSP Processor (2-In / 4-Out)'},
-  'DP36':{name:'DP36',power:18,desc:'DSP Processor (3-In / 6-Out)'},
-  'DP48':{name:'DP48',power:20,desc:'DSP Processor (4-In / 8-Out)'}
+  'G-T43':{name:'G-T43',power:0.5,desc:'Extra XLR Microphone'},
+  'GEQ231':{name:'GEQ231',power:30,desc:'31-Band Graphic EQ'},
+  'DP24':{name:'DP24',power:15,desc:'DSP Processor (2 In / 4 Out)'},
+  'DP36':{name:'DP36',power:18,desc:'DSP Processor (3 In / 6 Out)'},
+  'DP48':{name:'DP48',power:20,desc:'DSP Processor (4 In / 8 Out)'}
 };
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   2. STATE, SELECTION & HISTORY
+   2. STATE MANAGEMENT, SELECTION & HISTORY
    ═══════════════════════════════════════════════════════════════════════════ */
 const PXM=25;
 let zoom=1,offsetX=0,offsetY=0,isPanning=false,startX=0,startY=0;
 let canvas,ctx,vArea,needsRedraw=true,animTime=0,lastFrameTime=0;
 let isMobile=window.matchMedia('(max-width:820px)').matches;
-const opts={tile:true,cover:true,heat:false,rays:true,grid:false,conf:true,furn:true,stage:true,cam:true,tech:true,gauge:true};
+const opts={tile:true,cover:true,heat:false,rays:true,grid:false,conf:true,overflow:true,furn:true,stage:true,cam:true,tech:true,gauge:true};
 let heatmapCache=null,heatmapKey='';
 const gaugeAnim={spl:78,sti:0.5,rt60:1.0,cov:80},gaugeTarget={spl:78,sti:0.5,rt60:1.0,cov:80};
 let gaugeInit=false;
@@ -566,6 +584,39 @@ let lastAcousticSummary=null;
 const isMobileNow=()=>window.matchMedia('(max-width:820px)').matches;
 const markDirty=()=>{needsRedraw=true;if(view3D.enabled&&typeof rebuildThreeScene==='function')rebuildThreeScene();};
 
+function escapeHtml(v){
+  return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function sanitizeFilePart(v,fallback='motivity'){
+  const cleaned=String(v==null?'':v).trim().replace(/[^\w-]+/g,'_');
+  return cleaned||fallback;
+}
+function clipPolyPath(polyPx){
+  ctx.beginPath();
+  if(!polyPx||!polyPx.length)return;
+  ctx.moveTo(polyPx[0][0],polyPx[0][1]);
+  for(let i=1;i<polyPx.length;i++)ctx.lineTo(polyPx[i][0],polyPx[i][1]);
+  ctx.closePath();
+}
+function calcRoomModes(L,W,H){
+  const modes=[];
+  const maxN=2;
+  for(let nx=0;nx<=maxN;nx++){
+    for(let ny=0;ny<=maxN;ny++){
+      for(let nz=0;nz<=maxN;nz++){
+        if(nx+ny+nz===0)continue;
+        const f=(SPEED_OF_SOUND/2)*Math.sqrt(
+          Math.pow(nx/Math.max(0.5,L),2)+
+          Math.pow(ny/Math.max(0.5,W),2)+
+          Math.pow(nz/Math.max(0.5,H),2)
+        );
+        modes.push({nx,ny,nz,f:f.toFixed(1)});
+      }
+    }
+  }
+  return modes.sort((a,b)=>parseFloat(a.f)-parseFloat(b.f)).slice(0,12);
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    3. TIERED AUDITORIUM ENGINE
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -573,7 +624,7 @@ function getTierInfoAtY(y,cfg){
   if(!cfg.tieredEnabled)return {isTiered:false,rowIndex:0,stepRise:0,earH:cfg.earH,floorRise:0};
   const startY=-cfg.W/2+(cfg.tierStartOffset||3.5);
   if(y<=startY)return {isTiered:true,rowIndex:0,stepRise:0,earH:cfg.earH,floorRise:0};
-  const rowDepth=1.05;
+  const rowDepth=cfg.rowSpacing||1.05;
   const maxR=Math.max(1,cfg.tierRows||8);
   const rawRow=Math.floor((y-startY)/rowDepth)+1;
   const rowIndex=clamp(rawRow,1,maxR);
@@ -592,7 +643,7 @@ function calcTierLineOfSight(cfg){
   if(!cfg.tieredEnabled)return null;
   const rows=clamp(cfg.tierRows||8,2,30);
   const stepH=cfg.tierStep||0.18;
-  const rowDepth=1.05;
+  const rowDepth=cfg.rowSpacing||1.05;
   const startY=-cfg.W/2+(cfg.tierStartOffset||3.5);
   const scr=getScreen(cfg);
   const screenBottomY=scr?Math.max(0.4,1.1):0.8;
@@ -624,7 +675,7 @@ function calcTierLineOfSight(cfg){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   4. 3D ACOUSTIC ENGINE WITH OFF-AXIS ATTENUATION & TIERED HEIGHTS
+   4. 3D ACOUSTIC ENGINE WITH OFF-AXIS ATTENUATION & TIERING
    ═══════════════════════════════════════════════════════════════════════════ */
 function calcOffAxisAttenuation(dx,dy,dz,aimYaw,aimPitch,hAngleDeg,vAngleDeg,bandIdx){
   const r=Math.hypot(dx,dy,dz);
@@ -765,23 +816,13 @@ const calcBR=rtBands=>((rtBands[2000]+rtBands[4000])/2)/Math.max(0.01,rtBands[50
 const calcSchroeder=(V,rt60)=>2000*Math.sqrt(rt60/Math.max(1,V));
 const calcDc=(Q,L,W,H,rt)=>0.057*Math.sqrt(Q*L*W*H/Math.max(0.01,rt));
 
-function calcRoomModes(L,W,H){
-  const modes=[];
-  for(let nx=0;nx<=3;nx++)for(let ny=0;ny<=3;ny++)for(let nz=0;nz<=3;nz++){
-    if(nx===0&&ny===0&&nz===0)continue;
-    const f=(SPEED_OF_SOUND/2)*Math.sqrt((nx/L)**2+(ny/W)**2+(nz/H)**2);
-    if(f<300)modes.push({nx,ny,nz,f:Math.round(f*10)/10});
-  }
-  return modes.sort((a,b)=>a.f-b.f).slice(0,12);
-}
-
 function calcProjector(cfg){
   if(cfg.screenType!=='projection')return null;
   const area=cfg.screenW*cfg.screenH,throwDist=cfg.L-2,throwRatio=throwDist/cfg.screenW,lumens=Math.round(500*area/0.75);
   let status='ok',msg='';
-  if(throwRatio<0.4){status='critical';msg='Ultra-short throw ratio';}
-  else if(throwRatio>3.0){status='critical';msg='Excessive throw distance';}
-  else if(throwRatio<0.8){status='warn';msg='Short throw — verify lens specification';}
+  if(throwRatio<0.4){status='critical';msg='Throw distance too short';}
+  else if(throwRatio>3.0){status='critical';msg='Throw distance too long';}
+  else if(throwRatio<0.8){status='warn';msg='Short throw — check lens option';}
   else if(throwRatio>2.5){status='warn';msg='Long throw — brightness may drop';}
   return {area,throwDist,throwRatio,lumens,status,msg};
 }
@@ -852,7 +893,7 @@ function analyzeAcoustics(cfg,gridRes=14){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   5. HALL GEOMETRY, FURNITURE & EQUIPMENT
+   5. ROOM GEOMETRY, FURNITURE, EQUIPMENT & ROW ALIGNMENT / OVERFLOW
    ═══════════════════════════════════════════════════════════════════════════ */
 function getRoomPolygon(cfg){
   const L=cfg.L,W=cfg.W;
@@ -879,10 +920,21 @@ function pointInPoly(x,y,poly){
   }
   return inside;
 }
-function clipPolyPath(polyPx){
-  ctx.beginPath();ctx.moveTo(polyPx[0][0],polyPx[0][1]);
-  for(let i=1;i<polyPx.length;i++)ctx.lineTo(polyPx[i][0],polyPx[i][1]);
-  ctx.closePath();
+function clampPointToPoly(x,y,poly,margin=0.15){
+  if(pointInPoly(x,y,poly))return {x,y};
+  let cx=0,cy=0;
+  for(const [px,py] of poly){cx+=px;cy+=py;}
+  cx/=poly.length;cy/=poly.length;
+  let lo=0,hi=1,bestX=cx,bestY=cy;
+  for(let iter=0;iter<18;iter++){
+    const mid=(lo+hi)/2;
+    const tx=cx+(x-cx)*mid;
+    const ty=cy+(y-cy)*mid;
+    if(pointInPoly(tx,ty,poly)){bestX=tx;bestY=ty;lo=mid;}
+    else hi=mid;
+  }
+  const safeFactor=Math.max(0,1-margin/Math.max(1,Math.hypot(x-cx,y-cy)));
+  return {x:cx+(bestX-cx)*safeFactor,y:cy+(bestY-cy)*safeFactor};
 }
 function getWallXAtY(poly,y,isLeft){
   const edges=[];
@@ -936,6 +988,9 @@ function readConfig(){
     confMode:$('confMode').value,confHost:$('confHost').value,
     confChair:$('confChair').value,confDelegate:$('confDelegate').value,
     cQty:parseInt($('cQty').value)||0,dQty:parseInt($('dQty').value)||0,
+    rowSpacing:clamp(parseFloat($('rowSpacing')?.value)||1.05,0.6,3.0),
+    aisleWidth:clamp(parseFloat($('aisleWidth')?.value)||1.5,0,6.0),
+    seatPitch:clamp(parseFloat($('seatPitch')?.value)||0.90,0.5,2.5),
     confMixer:$('confMixer').value,audioDSP:$('audioDSP').value,
     powerSeq:$('powerSeq')?$('powerSeq').value:'SC-802 II',
     useFeedback:$('useFeedback').checked,useEq:$('useEq').checked
@@ -1024,76 +1079,252 @@ function getCameraPositions(cfg){
   return out;
 }
 
-function isPointClearOfStage(x,y,cfg){
-  const st=getStage(cfg);
-  if(!st)return true;
-  const dx=x-st.x,dy=y-st.y;
-  const cos=Math.cos(-(st.rot||0)),sin=Math.sin(-(st.rot||0));
-  const rx=dx*cos-dy*sin,ry=dx*sin+dy*cos;
-  return !(Math.abs(rx)<(cfg.podiumW/2+0.65)&&Math.abs(ry)<(cfg.podiumD/2+0.65));
+function getDefaultUnitLayout(cfg,statsOut=null){
+  const total=Math.max(0,(parseInt(cfg.cQty)||0)+(parseInt(cfg.dQty)||0));
+  if(statsOut){
+    statsOut.requested=total;
+    statsOut.rowFitted=0;
+    statsOut.overflow=0;
+    statsOut.maxRowCapacity=0;
+  }
+  if(total===0)return[];
+
+  const out=[],poly=getRoomPolygon(cfg);
+  const shiftY=cfg.showPodium?0.6:0;
+
+  if(cfg.mode==='meeting'||cfg.mode==='boardroom'||cfg.mode==='rectangular'){
+    const rawPts=[];
+    if(cfg.mode==='meeting'){
+      const rx=cfg.L*0.35,ry=cfg.W*0.28;
+      for(let i=0;i<total;i++){
+        const ang=(i*2*Math.PI)/total-Math.PI/2;
+        rawPts.push({x:Math.cos(ang)*rx,y:Math.sin(ang)*ry+shiftY,rot:ang+Math.PI/2});
+      }
+    }else if(cfg.mode==='boardroom'){
+      const w=cfg.L*0.72,h=cfg.W*0.52,t=22/PXM,perSide=Math.ceil(total/3);
+      let idx=0;
+      for(let i=0;i<perSide&&idx<total;i++,idx++)rawPts.push({x:-w/2+t/2,y:-h/2+shiftY+(i*h/Math.max(1,perSide-1)),rot:-Math.PI/2});
+      for(let i=0;i<perSide&&idx<total;i++,idx++)rawPts.push({x:w/2-t/2,y:-h/2+shiftY+(i*h/Math.max(1,perSide-1)),rot:Math.PI/2});
+      const bc=total-idx;
+      for(let i=0;i<bc&&idx<total;i++,idx++)rawPts.push({x:-w/2+(i*w/Math.max(1,bc-1)),y:h/2-t/2+shiftY,rot:0});
+    }else{
+      const tw=cfg.L*0.55,td=cfg.W*0.30;
+      const ct=Math.ceil(total*0.35),cb=Math.ceil(total*0.35),cs=Math.ceil((total-ct-cb)/2);
+      let idx=0;
+      for(let r=0;r<ct&&idx<total;r++,idx++)rawPts.push({x:-tw/2+(r*tw/Math.max(1,ct-1)),y:-td/2+0.2+shiftY,rot:Math.PI/2});
+      for(let r=0;r<cb&&idx<total;r++,idx++)rawPts.push({x:-tw/2+(r*tw/Math.max(1,cb-1)),y:td/2-0.2+shiftY,rot:-Math.PI/2});
+      for(let r=0;r<cs&&idx<total;r++,idx++)rawPts.push({x:-tw/2+0.2,y:-td/2+shiftY+(r*td/Math.max(1,cs-1)),rot:0});
+      for(let r=0;r<cs&&idx<total;r++,idx++)rawPts.push({x:tw/2-0.2,y:-td/2+shiftY+(r*td/Math.max(1,cs-1)),rot:Math.PI});
+    }
+
+    for(let i=0;i<rawPts.length;i++){
+      const clamped=clampPointToPoly(rawPts[i].x,rawPts[i].y,poly,0.15);
+      out.push({
+        x:clamped.x,y:clamped.y,rot:rawPts[i].rot,
+        isChair:i<cfg.cQty,num:i+1,
+        tier:getTierInfoAtY(clamped.y,cfg),
+        isCustom:false,isOverflow:false
+      });
+    }
+    if(statsOut){
+      statsOut.rowFitted=out.length;
+      statsOut.overflow=0;
+      statsOut.maxRowCapacity=out.length;
+    }
+    return out;
+  }
+
+  const rowSpacing=cfg.rowSpacing??1.05;
+  const seatWidth=cfg.seatPitch??0.90;
+  const aisleWidth=cfg.aisleWidth??1.5;
+  const frontY=-cfg.W/2+(cfg.tieredEnabled?cfg.tierStartOffset:(cfg.showPodium?3.6:2.2));
+  const backY=cfg.W/2-1.2;
+  const rows=cfg.tieredEnabled
+    ?Math.min(cfg.tierRows,Math.max(1,Math.floor((backY-frontY)/rowSpacing)))
+    :Math.max(1,Math.floor((backY-frontY)/rowSpacing));
+
+  let count=0;
+  let maxRowCapacity=0;
+
+  const pushRowSeat=(x,y,rot,isChair,num)=>{
+    const clamped=clampPointToPoly(x,y,poly,0.15);
+    out.push({
+      x:clamped.x,y:clamped.y,rot,isChair,num,
+      tier:getTierInfoAtY(clamped.y,cfg),
+      isCustom:false,isOverflow:false
+    });
+  };
+
+  for(let r=0;r<rows;r++){
+    const y=frontY+r*rowSpacing;
+    let xmin=Infinity,xmax=-Infinity;
+    for(let i=0;i<poly.length;i++){
+      const p1=poly[i],p2=poly[(i+1)%poly.length];
+      if((p1[1]<=y&&p2[1]>=y)||(p1[1]>=y&&p2[1]<=y)){
+        if(p1[1]!==p2[1]){const x=p1[0]+(y-p1[1])*(p2[0]-p1[0])/(p2[1]-p1[1]);xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);}
+      }
+    }
+    if(xmin===Infinity)continue;
+    const availW=xmax-xmin-0.6;
+    if(availW<seatWidth*2)continue;
+
+    const halfW=(availW-aisleWidth)/2;
+    const perHalf=Math.max(1,Math.floor(halfW/seatWidth));
+    maxRowCapacity+=perHalf*2;
+
+    if(count<total){
+      const centerX=(xmin+xmax)/2;
+      for(let c=0;c<perHalf&&count<total;c++){
+        pushRowSeat(centerX-aisleWidth/2-(c+0.5)*seatWidth,y,-Math.PI/2,count<cfg.cQty,count+1);count++;
+        if(count>=total)break;
+        pushRowSeat(centerX+aisleWidth/2+(c+0.5)*seatWidth,y,-Math.PI/2,count<cfg.cQty,count+1);count++;
+      }
+    }
+  }
+
+  const rowFitted=out.length;
+
+  while(out.length<total){
+    const idx=out.length;
+    const col=(idx%8)-3.5;
+    const row=Math.floor(idx/8);
+    const clamped=clampPointToPoly(col*1.0,backY-row*0.9,poly,0.15);
+    out.push({
+      x:clamped.x,y:clamped.y,rot:-Math.PI/2,
+      isChair:idx<cfg.cQty,num:idx+1,
+      tier:getTierInfoAtY(clamped.y,cfg),
+      isCustom:false,isOverflow:true
+    });
+  }
+
+  if(statsOut){
+    statsOut.rowFitted=rowFitted;
+    statsOut.overflow=Math.max(0,total-rowFitted);
+    statsOut.maxRowCapacity=maxRowCapacity;
+  }
+  return out;
 }
 
 function getConfUnits(cfg){
-  const total=cfg.cQty+cfg.dQty;
-  if(total===0)return[];
-  const out=[],poly=getRoomPolygon(cfg);
-  const pushIfValid=(x,y,rot,isChair,num)=>{
-    const tier=getTierInfoAtY(y,cfg);
-    if(dragPositions.units[num-1]){out.push({x,y,rot,isChair,num,tier});return;}
-    if(pointInPoly(x,y,poly)&&isPointClearOfStage(x,y,cfg))out.push({x,y,rot,isChair,num,tier});
-  };
-  if(cfg.mode==='meeting'){
-    const shiftY=cfg.showPodium?0.6:0;
-    for(let i=0;i<total;i++){
-      const ang=(i*2*Math.PI)/total-Math.PI/2;
-      pushIfValid(Math.cos(ang)*cfg.L*0.35,Math.sin(ang)*cfg.W*0.28+shiftY,ang+Math.PI/2,i<cfg.cQty,i+1);
-    }
-  }else if(cfg.mode==='boardroom'){
-    const w=cfg.L*0.72,h=cfg.W*0.52,t=22/PXM,shiftY=cfg.showPodium?0.6:0;
-    const perSide=Math.ceil(total/3);let idx=0;
-    for(let i=0;i<perSide&&idx<total;i++,idx++)pushIfValid(-w/2+t/2,-h/2+shiftY+(i*h/Math.max(1,perSide-1)),-Math.PI/2,idx<cfg.cQty,idx+1);
-    for(let i=0;i<perSide&&idx<total;i++,idx++)pushIfValid(w/2-t/2,-h/2+shiftY+(i*h/Math.max(1,perSide-1)),Math.PI/2,idx<cfg.cQty,idx+1);
-    const bc=total-idx;
-    for(let i=0;i<bc&&idx<total;i++,idx++)pushIfValid(-w/2+(i*w/Math.max(1,bc-1)),h/2-t/2+shiftY,0,idx<cfg.cQty,idx+1);
-  }else if(cfg.mode==='rectangular'){
-    const tw=cfg.L*0.55,td=cfg.W*0.30,shiftY=cfg.showPodium?0.6:0;
-    const ct=Math.ceil(total*0.35),cb=Math.ceil(total*0.35),cs=Math.ceil((total-ct-cb)/2);
-    let idx=0;
-    for(let r=0;r<ct&&idx<total;r++,idx++)pushIfValid(-tw/2+(r*tw/Math.max(1,ct-1)),-td/2+0.2+shiftY,Math.PI/2,idx<cfg.cQty,idx+1);
-    for(let r=0;r<cb&&idx<total;r++,idx++)pushIfValid(-tw/2+(r*tw/Math.max(1,cb-1)),td/2-0.2+shiftY,-Math.PI/2,idx<cfg.cQty,idx+1);
-    for(let r=0;r<cs&&idx<total;r++,idx++)pushIfValid(-tw/2+0.2,-td/2+shiftY+(r*td/Math.max(1,cs-1)),0,idx<cfg.cQty,idx+1);
-    for(let r=0;r<cs&&idx<total;r++,idx++)pushIfValid(tw/2-0.2,-td/2+shiftY+(r*td/Math.max(1,cs-1)),Math.PI,idx<cfg.cQty,idx+1);
-  }else{
-    const rowSpacing=1.05,seatWidth=0.90,aisleWidth=1.5;
-    const frontY=-cfg.W/2+(cfg.tieredEnabled?cfg.tierStartOffset:(cfg.showPodium?3.6:2.2));
-    const backY=cfg.W/2-1.2;
-    const rows=cfg.tieredEnabled?Math.min(cfg.tierRows,Math.floor((backY-frontY)/rowSpacing)):Math.floor((backY-frontY)/rowSpacing);
-    let count=0;
-    for(let r=0;r<rows&&count<total;r++){
-      const y=frontY+r*rowSpacing;
-      let xmin=Infinity,xmax=-Infinity;
-      for(let i=0;i<poly.length;i++){
-        const p1=poly[i],p2=poly[(i+1)%poly.length];
-        if((p1[1]<=y&&p2[1]>=y)||(p1[1]>=y&&p2[1]<=y)){
-          if(p1[1]!==p2[1]){const x=p1[0]+(y-p1[1])*(p2[0]-p1[0])/(p2[1]-p1[1]);xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);}
-        }
-      }
-      if(xmin===Infinity)continue;
-      const availW=xmax-xmin-1.0;
-      if(availW<seatWidth*2)continue;
-      const halfW=(availW-aisleWidth)/2,perHalf=Math.floor(halfW/seatWidth),centerX=(xmin+xmax)/2;
-      for(let c=0;c<perHalf&&count<total;c++){
-        pushIfValid(centerX-aisleWidth/2-(c+0.5)*seatWidth,y,-Math.PI/2,count<cfg.cQty,count+1);count++;
-        if(count>=total)break;
-        pushIfValid(centerX+aisleWidth/2+(c+0.5)*seatWidth,y,-Math.PI/2,count<cfg.cQty,count+1);count++;
-      }
+  const base=getDefaultUnitLayout(cfg);
+  if(!base.length)return[];
+  const poly=getRoomPolygon(cfg);
+  for(let i=0;i<base.length;i++){
+    const c=dragPositions.units?.[i];
+    if(c){
+      const clamped=clampPointToPoly(c.x,c.y,poly,0.15);
+      base[i].x=clamped.x;base[i].y=clamped.y;
+      if(c.rot!==undefined)base[i].rot=c.rot;
+      base[i].tier=getTierInfoAtY(clamped.y,cfg);
+      base[i].isCustom=true;
     }
   }
-  for(let i=0;i<out.length;i++){
-    const c=dragPositions.units[i];
-    if(c){out[i].x=c.x;out[i].y=c.y;if(c.rot!==undefined)out[i].rot=c.rot;out[i].tier=getTierInfoAtY(c.y,cfg);out[i].isCustom=true;}
+  return base;
+}
+
+function snapUnitsToRows(){
+  const cfg=readConfig();
+  const hadCustomUnits=Object.keys(dragPositions.units||{}).length>0;
+  dragPositions.units={};
+  if(selectedObj&&selectedObj.type==='unit'){selectedObj=null;syncTouchActionBar();}
+  const snapped=getDefaultUnitLayout(cfg);
+  heatmapKey='';updateKPI();markDirty();pushHistory();
+  pushWarn('ok',hadCustomUnits?`📐 Snapped ${snapped.length} chairs & mics back into neat rows`:`📐 Chairs & mics (${snapped.length}) are aligned in neat rows`,2200);
+}
+
+function trimUnitsToRowCapacity(){
+  const cfg=readConfig();
+  if(cfg.mode!=='conference'){pushWarn('info','✂️ Row trimming applies in Conference row mode',2200);return;}
+  const unitStats={};
+  getDefaultUnitLayout(cfg,unitStats);
+  const targetTotal=Math.max(0,unitStats.rowFitted||0);
+  const currentC=Math.max(0,parseInt($('cQty')?.value)||0);
+  const currentD=Math.max(0,parseInt($('dQty')?.value)||0);
+  const currentTotal=currentC+currentD;
+  if(currentTotal<=targetTotal||(unitStats.overflow||0)<=0){
+    pushWarn('ok',`✅ All ${currentTotal} units already fit within row capacity`,2200);
+    return;
   }
-  return out;
+  let nextC=currentC,nextD=currentD,excess=currentTotal-targetTotal;
+  const trimD=Math.min(nextD,excess);nextD-=trimD;excess-=trimD;
+  if(excess>0){const trimC=Math.min(nextC,excess);nextC-=trimC;}
+  $('cQty').value=String(nextC);
+  $('dQty').value=String(nextD);
+  const newTotal=nextC+nextD;
+  if(dragPositions.units&&typeof dragPositions.units==='object'){
+    for(const key of Object.keys(dragPositions.units)){if(Number(key)>=newTotal)delete dragPositions.units[key];}
+  }
+  if(selectedObj&&selectedObj.type==='unit'&&Number(selectedObj.index)>=newTotal){selectedObj=null;syncTouchActionBar();}
+  heatmapKey='';updateKPI();markDirty();pushHistory();
+  pushWarn('ok',`✂️ Trimmed to ${newTotal} units (Chairs: ${nextC}, Delegates: ${nextD})`,2600);
+}
+
+function fillUnitsToRowCapacity(){
+  const cfg=readConfig();
+  if(cfg.mode!=='conference'){pushWarn('info','📥 Row filling applies in Conference row mode',2200);return;}
+  const unitStats={};
+  getDefaultUnitLayout(cfg,unitStats);
+  const maxRowCap=Math.max(0,unitStats.maxRowCapacity||0);
+  const host=CONF_HOSTS[cfg.confHost];
+  const hostCap=host&&typeof host.maxUnits==='number'?host.maxUnits:Infinity;
+  const targetTotal=Math.max(0,Math.min(maxRowCap,hostCap));
+  const currentC=Math.max(0,parseInt($('cQty')?.value)||0);
+  const nextC=Math.min(currentC,targetTotal);
+  const nextD=Math.max(0,targetTotal-nextC);
+  $('cQty').value=String(nextC);
+  $('dQty').value=String(nextD);
+  if(dragPositions.units&&typeof dragPositions.units==='object'){
+    for(const key of Object.keys(dragPositions.units)){if(Number(key)>=targetTotal)delete dragPositions.units[key];}
+  }
+  if(selectedObj&&selectedObj.type==='unit'&&Number(selectedObj.index)>=targetTotal){selectedObj=null;syncTouchActionBar();}
+  heatmapKey='';updateKPI();markDirty();pushHistory();
+  const cappedByHost=hostCap<maxRowCap;
+  pushWarn('ok',`📥 Filled to ${targetTotal} units (Chairs: ${nextC}, Delegates: ${nextD})${cappedByHost?` · Capped by ${host.name} (${hostCap})`:''}`,2800);
+}
+
+function buildUnitCapacitySummary(){
+  const cfg=readConfig();
+  const unitStats={};
+  getDefaultUnitLayout(cfg,unitStats);
+  const chairs=Math.max(0,parseInt($('cQty')?.value)||0);
+  const delegates=Math.max(0,parseInt($('dQty')?.value)||0);
+  const total=chairs+delegates;
+  const maxRowCap=unitStats.maxRowCapacity??total;
+  const rowFitted=unitStats.rowFitted??total;
+  const overflow=unitStats.overflow??0;
+  const host=CONF_HOSTS[cfg.confHost];
+  const hostCapText=host&&typeof host.maxUnits==='number'?`${total}/${host.maxUnits} (${host.name})`:`${total}`;
+  return [
+    `Project: ${cfg.projName||'Untitled'} (${cfg.projRef||'—'})`,
+    `Mode: ${cfg.mode} | Room: ${cfg.L}m x ${cfg.W}m x ${cfg.H}m`,
+    `Chairs: ${chairs} | Delegates: ${delegates} | Total Units: ${total}`,
+    `Row Capacity: ${rowFitted}/${maxRowCap} max rows | Overflow: ${overflow}`,
+    `Host Load: ${hostCapText}`,
+    `Spacing: Row ${cfg.rowSpacing??1.05}m | Aisle ${cfg.aisleWidth??1.5}m | Pitch ${cfg.seatPitch??0.90}m`
+  ].join('\n');
+}
+
+async function copyUnitCapacitySummary(){
+  const summary=buildUnitCapacitySummary();
+  let copied=false;
+  try{
+    if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+      await navigator.clipboard.writeText(summary);
+      copied=true;
+    }
+  }catch(e){copied=false;}
+  if(!copied){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=summary;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      copied=document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){copied=false;}
+  }
+  pushWarn(copied?'ok':'warn',copied?'📋 Copied chair, delegate, and row capacity summary to clipboard':'📋 Could not access clipboard automatically in this browser context',2500);
+  return summary;
 }
 
 function calcActualCableLength(cfg){
@@ -1110,7 +1341,7 @@ function calcActualCableLength(cfg){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   6. INTERACTION, DRAG & TOUCH/DESKTOP ROTATION
+   6. INTERACTION, DRAG & ROTATION FOR STAGE, SCREEN & ITEMS (TOUCH & DESKTOP)
    ═══════════════════════════════════════════════════════════════════════════ */
 function getObjRotationDeg(obj){
   const cfg=readConfig();
@@ -1132,8 +1363,8 @@ function syncTouchActionBar(){
 
 function selectObject(hit){
   if(!hit){selectedObj=null;syncTouchActionBar();return;}
-  const labels={stage:'Stage',screen:'Screen',wallSpk:'Wall Spk',ceilSpk:'Ceiling Spk',subSpk:'Subwoofer',camera:'Camera',unit:'Mic Unit'};
-  selectedObj={type:hit.type,index:hit.index,key:hit.key,label:labels[hit.type]||'Object'};
+  const labels={stage:'Stage',screen:'Screen',wallSpk:'Wall Speaker',ceilSpk:'Ceiling Speaker',subSpk:'Subwoofer',camera:'Camera',unit:'Unit'};
+  selectedObj={type:hit.type,index:hit.index,key:hit.key,label:labels[hit.type]||'Item'};
   syncTouchActionBar();
   markDirty();
 }
@@ -1215,7 +1446,10 @@ function hitTest(cx,cy){
   const cams=getCameraPositions(cfg);
   for(let i=cams.length-1;i>=0;i--){if(Math.hypot(cams[i].x-w.x,cams[i].y-w.y)<hitR)return{type:'camera',index:i,key:i};}
   const units=getConfUnits(cfg);
-  for(let i=units.length-1;i>=0;i--){if(Math.hypot(units[i].x-w.x,units[i].y-w.y)<hitR)return{type:'unit',index:i,key:i};}
+  for(let i=units.length-1;i>=0;i--){
+    if(units[i].isOverflow&&!opts.overflow)continue;
+    if(Math.hypot(units[i].x-w.x,units[i].y-w.y)<hitR)return{type:'unit',index:i,key:i};
+  }
   const subs=getSubSpeakers(cfg);
   for(let i=0;i<subs.length;i++){if(Math.hypot(subs[i].x-w.x,subs[i].y-w.y)<hitR)return{type:'subSpk',index:i,key:subs[i].key};}
   const all=getAllSpeakers(cfg);
@@ -1311,7 +1545,7 @@ function deleteHovered(){
   else if(t==='screen'&&dragPositions.screen){dragPositions.screen=null;deleted=true;}
   else if(map[t]&&map[t][k]!==undefined){delete map[t][k];deleted=true;}
   if(deleted){heatmapKey='';markDirty();updateKPI();pushHistory();pushWarn('ok','✅ Item restored to default position',2000);}
-  else pushWarn('info','No custom position for this item',2000);
+  else pushWarn('info','No custom position set for this item',2000);
 }
 
 function updateHover(e){
@@ -1321,8 +1555,8 @@ function updateHover(e){
     dragState.hoverType=hit.type;dragState.hoverIndex=hit.index;dragState.hoverKey=hit.key;
     vArea.style.cursor=e.shiftKey?'crosshair':'grab';
     if(hint){
-      const L={unit:'Mic Unit',wallSpk:'Wall Speaker',ceilSpk:'Ceiling Speaker',subSpk:'Subwoofer',camera:'Camera',stage:'Stage',screen:'Screen'};
-      let txt=e.shiftKey?`🔄 Drag to rotate ${L[hit.type]||'item'}`:(e.ctrlKey?`📐 Snap · ${L[hit.type]||'item'}`:`✋ Drag ${L[hit.type]||'item'} · Shift=rotate`);
+      const L={unit:'Conference Unit',wallSpk:'Wall Speaker',ceilSpk:'Ceiling Speaker',subSpk:'Subwoofer',camera:'Camera',stage:'Stage',screen:'Screen'};
+      let txt=e.shiftKey?`🔄 Drag to rotate ${L[hit.type]||'Item'}`:(e.ctrlKey?`📐 Snap · ${L[hit.type]||'Item'}`:`✋ Drag ${L[hit.type]||'Item'} · Shift=Rotate`);
       hint.textContent=txt;hint.classList.remove('rotating','snap');
       if(e.shiftKey)hint.classList.add('rotating');else if(e.ctrlKey)hint.classList.add('snap');
       hint.classList.add('show');
@@ -1335,7 +1569,7 @@ function updateHover(e){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   7. WARNINGS, KPI & CONFERENCE LOGIC
+   7. WARNINGS, KPIs & CONFERENCE LOGIC
    ═══════════════════════════════════════════════════════════════════════════ */
 function pushWarn(level,text,ttl=0){
   const id=Date.now()+Math.random();
@@ -1346,7 +1580,7 @@ function renderWarnings(){
   const all=calculateWarnings().concat(tempWarnings);
   let html='';
   for(const w of all){
-    const cls=w.level==='critical'?'critical':w.level==='warn'?'warn':w.level==='ok'?'ok':'';
+    const cls=w.level==='critical'?'critical':w.level==='ok'?'ok':'';
     const ic=w.level==='critical'?'⛔':w.level==='warn'?'⚠️':w.level==='ok'?'✅':'ℹ️';
     html+=`<div class="warn-item ${cls}">${ic} ${w.text}</div>`;
   }
@@ -1355,15 +1589,15 @@ function renderWarnings(){
 function calculateWarnings(){
   const cfg=readConfig(),w=[];
   const ac=lastAcousticSummary||analyzeAcoustics(cfg,12);
-  if(ac.minSpl<78)w.push({level:'critical',text:`Min SPL ${ac.minSpl.toFixed(1)}dB (low in corners)`});
+  if(ac.minSpl<78)w.push({level:'critical',text:`Min SPL ${ac.minSpl.toFixed(1)}dB (weak in corners)`});
   else if(ac.minSpl<85)w.push({level:'warn',text:`Min SPL ${ac.minSpl.toFixed(1)}dB`});
-  if(ac.stdDev>4.5)w.push({level:'warn',text:`Coverage spread ±${ac.stdDev.toFixed(1)}dB — adjust aim/tilt`});
-  if(ac.minSti<0.45)w.push({level:'critical',text:`Min STI ${ac.minSti.toFixed(2)} — poor intelligibility`});
-  else if(ac.minSti<0.6)w.push({level:'warn',text:`Min STI ${ac.minSti.toFixed(2)} — moderate intelligibility`});
+  if(ac.stdDev>4.5)w.push({level:'warn',text:`Coverage variance ±${ac.stdDev.toFixed(1)}dB — adjust aim/tilt`});
+  if(ac.minSti<0.45)w.push({level:'critical',text:`STI ${ac.minSti.toFixed(2)} — poor speech intelligibility`});
+  else if(ac.minSti<0.6)w.push({level:'warn',text:`STI ${ac.minSti.toFixed(2)} — moderate intelligibility`});
   if(ac.maxDelay>40)w.push({level:'warn',text:`Delay spread ${ac.maxDelay.toFixed(0)}ms — configure DSP delay`});
   if(ac.rt>1.8)w.push({level:'warn',text:`RT60 ${ac.rt.toFixed(2)}s — high reverberation`});
   const br=calcBR(ac.rtBands);
-  if(br<0.8||br>1.2)w.push({level:'warn',text:`Bass Ratio ${br.toFixed(2)} — tonal imbalance`});
+  if(br<0.8||br>1.2)w.push({level:'warn',text:`Bass Ratio ${br.toFixed(2)} — tonal balance skew`});
   if(ac.cov<70)w.push({level:'warn',text:`Coverage ${ac.cov.toFixed(0)}%`});
 
   const tierLos=calcTierLineOfSight(cfg);
@@ -1371,16 +1605,24 @@ function calculateWarnings(){
     w.push({level:'warn',text:`Tiered: ${tierLos.blockedCount} row(s) partially obstructed — increase step rise`});
   }
 
+  if(cfg.mode==='conference'){
+    const unitStats={};
+    getDefaultUnitLayout(cfg,unitStats);
+    if((unitStats.overflow||0)>0){
+      w.push({level:'warn',text:`Row capacity: ${unitStats.overflow} extra chair/mic unit(s) outside structured rows (layout fits ${unitStats.rowFitted} of ${unitStats.requested})`});
+    }
+  }
+
   const host=CONF_HOSTS[cfg.confHost],total=cfg.cQty+cfg.dQty;
   if(host&&total>host.maxUnits){
     const needed=Math.ceil(total/host.maxUnits);
-    w.push({level:'critical',text:`Units (${total}) exceed host capacity — needs ${needed} hosts`});
+    w.push({level:'critical',text:`Units (${total}) exceed host capacity — requires ${needed} host(s)`});
   }
   const poly=getRoomPolygon(cfg);
   const stage=getStage(cfg);
-  if(stage&&!pointInPoly(stage.x,stage.y,poly))w.push({level:'warn',text:'Stage outside room boundary'});
+  if(stage&&!pointInPoly(stage.x,stage.y,poly))w.push({level:'warn',text:'Stage is outside room boundary'});
   const scr=getScreen(cfg);
-  if(scr&&!pointInPoly(scr.x,scr.y,poly))w.push({level:'warn',text:'Screen outside room boundary'});
+  if(scr&&!pointInPoly(scr.x,scr.y,poly))w.push({level:'warn',text:'Screen is outside room boundary'});
   return w;
 }
 
@@ -1482,13 +1724,38 @@ function updateKPI(){
   $('kpiConfLoad').className='kpi '+(lp<=70?'ok':lp<=100?'warn':'bad');
   $('kpiConfLoad').querySelector('.bar>i').style.width=clamp(lp,0,100)+'%';
 
+  const unitStats={};
+  getDefaultUnitLayout(cfg,unitStats);
+  const requested=unitStats.requested||0;
+  const rowFitted=unitStats.rowFitted||0;
+  const overflow=unitStats.overflow||0;
+
+  if($('kpiRowCapV')&&$('kpiRowCap')){
+    if(cfg.mode!=='conference'){
+      $('kpiRowCapV').textContent=`${rowFitted}`;
+      $('kpiRowCap').className='kpi ok';
+      $('kpiRowCap').querySelector('.bar>i').style.width=requested>0?'100%':'0%';
+    }else{
+      $('kpiRowCapV').textContent=`${rowFitted}/${requested}`;
+      const fitPct=requested>0?clamp((rowFitted/requested)*100,0,100):100;
+      $('kpiRowCap').className='kpi '+(overflow===0?'ok':(fitPct>=75?'warn':'bad'));
+      $('kpiRowCap').querySelector('.bar>i').style.width=fitPct+'%';
+    }
+  }
+  if($('kpiRowOverflowV')&&$('kpiRowOverflow')){
+    $('kpiRowOverflowV').textContent=String(overflow);
+    $('kpiRowOverflow').className='kpi '+(overflow===0?'ok':'warn');
+    const ovPct=requested>0?clamp((overflow/requested)*100,0,100):0;
+    $('kpiRowOverflow').querySelector('.bar>i').style.width=ovPct+'%';
+  }
+
   gaugeTarget.spl=ac.minSpl;gaugeTarget.sti=ac.minSti;gaugeTarget.rt60=ac.rt;gaugeTarget.cov=ac.cov;
   if(!gaugeInit){Object.assign(gaugeAnim,gaugeTarget);gaugeInit=true;}
   renderWarnings();
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   8. 2D CANVAS RENDERING (TIERED STEPS + SELECTION RING)
+   8. 2D CANVAS RENDERER (TIERED LINES + OVERFLOW HIGHLIGHT)
    ═══════════════════════════════════════════════════════════════════════════ */
 function resizeCanvas(){
   if(!vArea||!canvas)return;
@@ -1510,7 +1777,7 @@ function autoFitView(){
   const w=r.width||canvas.clientWidth,h=r.height||canvas.clientHeight;
   zoom=clamp(Math.min(w/(cfg.L*PXM*1.3),h/(cfg.W*PXM*1.3)),0.3,4);
   offsetX=0;offsetY=0;
-  markDirty();pushWarn('ok','🎯 Hall fitted to view',1500);
+  markDirty();pushWarn('ok','🎯 Room fitted to viewport',1500);
 }
 
 function render(){
@@ -1547,7 +1814,7 @@ function drawTieredSteps2D(cfg,Lpx,s){
   const polyPx=getRoomPolygonPx(cfg);
   ctx.save();clipPolyPath(polyPx);ctx.clip();
   const startY=(-cfg.W/2+(cfg.tierStartOffset||3.5))*s;
-  const rowDepth=1.05*s;
+  const rowDepth=(cfg.rowSpacing||1.05)*s;
   const rows=clamp(cfg.tierRows||8,2,30);
   for(let r=0;r<rows;r++){
     const y=startY+r*rowDepth;
@@ -1625,7 +1892,7 @@ function drawStage(cfg,s){
   ctx.restore();
   const deg=Math.round(((st.rot||0)*180/Math.PI)%360);
   ctx.fillStyle=isSel?'#38bdf8':'#ff8a95';ctx.font='bold 10px Cairo';ctx.textAlign='center';
-  ctx.fillText('STAGE · '+deg+'°',px,py+pd/2+16);
+  ctx.fillText('Stage · '+deg+'°',px,py+pd/2+16);
 }
 function drawScreen(cfg,s){
   const scr=getScreen(cfg);if(!scr)return;
@@ -1645,7 +1912,7 @@ function drawScreen(cfg,s){
   ctx.restore();
   const deg=Math.round(((scr.rot||0)*180/Math.PI)%360);
   ctx.fillStyle=isSel?'#fbbf24':'#7fb8d8';ctx.font='bold 9px Cairo';ctx.textAlign='center';
-  ctx.fillText((cfg.screenType==='led'?'LED WALL':'PROJECTOR')+' · '+cfg.screenW+'m · '+deg+'°',sx,sy+sh/2+14);
+  ctx.fillText((cfg.screenType==='led'?'LED Screen':'Projector')+' · '+cfg.screenW+'m · '+deg+'°',sx,sy+sh/2+14);
 }
 function drawFurniture(cfg){
   const polyPx=getRoomPolygonPx(cfg);
@@ -1669,9 +1936,9 @@ function drawFurniture(cfg){
     ctx.fillStyle='rgba(50,65,85,0.9)';ctx.strokeStyle='rgba(127,184,216,0.75)';ctx.lineWidth=2/zoom;
     ctx.fillRect(-tw/2,-td/2+shiftY,tw,td);ctx.strokeRect(-tw/2,-td/2+shiftY,tw,td);
   }else{
-    const rowSpacing=1.05*PXM,seatWidth=0.90*PXM,aisleWidth=1.5*PXM;
+    const rowSpacing=(cfg.rowSpacing??1.05)*PXM,seatWidth=(cfg.seatPitch??0.90)*PXM,aisleWidth=(cfg.aisleWidth??1.5)*PXM;
     const frontY=(-cfg.W/2+(cfg.tieredEnabled?cfg.tierStartOffset:(cfg.showPodium?3.6:2.2)))*PXM,backY=(cfg.W/2-1.2)*PXM;
-    const rows=cfg.tieredEnabled?Math.min(cfg.tierRows,Math.floor((backY-frontY)/rowSpacing)):Math.floor((backY-frontY)/rowSpacing);
+    const rows=cfg.tieredEnabled?Math.min(cfg.tierRows,Math.max(1,Math.floor((backY-frontY)/rowSpacing))):Math.max(1,Math.floor((backY-frontY)/rowSpacing));
     const poly=getRoomPolygon(cfg);
     let count=0;
     for(let r=0;r<rows&&count<total;r++){
@@ -1684,9 +1951,9 @@ function drawFurniture(cfg){
         }
       }
       if(xmin===Infinity)continue;
-      const availW=(xmax-xmin)*PXM-1.0*PXM;
+      const availW=(xmax-xmin)*PXM-0.6*PXM;
       if(availW<seatWidth*2)continue;
-      const centerX=(xmin+xmax)/2*PXM,halfW=(availW-aisleWidth)/2,perHalf=Math.floor(halfW/seatWidth);
+      const centerX=(xmin+xmax)/2*PXM,halfW=(availW-aisleWidth)/2,perHalf=Math.max(1,Math.floor(halfW/seatWidth));
       for(let c=0;c<perHalf&&count<total;c++){
         drawChair(centerX-aisleWidth/2-(c+0.5)*seatWidth,y,-Math.PI/2);count++;
         if(count>=total)break;
@@ -1833,13 +2100,20 @@ function drawConfUnits(cfg){
   }
   for(let i=0;i<units.length;i++){
     const u=units[i];
+    if(u.isOverflow&&!opts.overflow)continue;
     const drag=dragState.active&&dragState.type==='unit'&&dragState.index===i;
     const hov=dragState.hoverType==='unit'&&dragState.hoverIndex===i;
-    drawMic(u.x*PXM,u.y*PXM,u.rot,u.isChair,u.num,isWl,drag,hov,u.isCustom);
+    drawMic(u.x*PXM,u.y*PXM,u.rot,u.isChair,u.num,isWl,drag,hov,u.isCustom,!!u.isOverflow);
   }
 }
-function drawMic(x,y,rot,isChair,num,isWl,drag,hov,custom){
-  ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+function drawMic(x,y,rot,isChair,num,isWl,drag,hov,custom,isOverflow=false){
+  ctx.save();ctx.translate(x,y);
+  if(isOverflow){
+    ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);
+    ctx.fillStyle='rgba(245,158,11,0.16)';ctx.fill();
+    ctx.strokeStyle='#f59e0b';ctx.lineWidth=2/zoom;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.rotate(rot);
   if(drag||hov){
     ctx.beginPath();ctx.arc(0,0,20,0,Math.PI*2);
     ctx.strokeStyle=(drag&&dragState.rotating)?'#fbbf24':(drag?'#22c55e':'#fbbf24');
@@ -1848,13 +2122,13 @@ function drawMic(x,y,rot,isChair,num,isWl,drag,hov,custom){
   const baseColor=isChair?'#e60012':(isWl?'#a855f7':'#38bdf8');
   if(isChair){ctx.beginPath();ctx.arc(0,0,16,0,Math.PI*2);ctx.fillStyle='rgba(230,0,18,0.2)';ctx.fill();}
   ctx.beginPath();ctx.moveTo(-6,5);ctx.lineTo(6,5);ctx.lineTo(4,-3);ctx.lineTo(-4,-3);ctx.closePath();
-  ctx.fillStyle='#2d3748';ctx.fill();ctx.strokeStyle=baseColor;ctx.lineWidth=1.2/zoom;ctx.stroke();
-  ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(0,-12);ctx.strokeStyle=baseColor;ctx.lineWidth=2/zoom;ctx.stroke();
-  ctx.beginPath();ctx.arc(0,-12,2.5,0,Math.PI*2);ctx.fillStyle=baseColor;ctx.fill();
+  ctx.fillStyle='#2d3748';ctx.fill();ctx.strokeStyle=isOverflow?'#fbbf24':baseColor;ctx.lineWidth=(isOverflow?1.8:1.2)/zoom;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(0,-12);ctx.strokeStyle=isOverflow?'#fbbf24':baseColor;ctx.lineWidth=2/zoom;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,-12,2.5,0,Math.PI*2);ctx.fillStyle=isOverflow?'#fbbf24':baseColor;ctx.fill();
   ctx.restore();
   if(custom){ctx.beginPath();ctx.arc(x+12,y-12,3,0,Math.PI*2);ctx.fillStyle='#22c55e';ctx.fill();}
-  ctx.fillStyle='#fff';ctx.font='bold 7px Cairo';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(String(num),x,y+14);
+  ctx.fillStyle=isOverflow?'#fbbf24':'#fff';ctx.font='bold 7px Cairo';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(isOverflow?`${num}!`:String(num),x,y+14);
 }
 function drawCameras(cfg,s){
   const cams=getCameraPositions(cfg);
@@ -1899,7 +2173,7 @@ function drawDimLine(x1,y1,x2,y2,label,dir){
 function drawScaleBar(x,y,s){
   const total=5*s,seg=total/5;
   ctx.fillStyle='#7fb8d8';ctx.font='bold 9px Cairo';ctx.textAlign='center';
-  ctx.fillText('SCALE BAR',x+total/2,y-12);
+  ctx.fillText('Scale Bar',x+total/2,y-12);
   for(let i=0;i<5;i++){
     ctx.fillStyle=i%2===0?'#7fb8d8':'#0a1520';ctx.fillRect(x+i*seg,y,seg,8);
     ctx.strokeStyle='#7fb8d8';ctx.lineWidth=0.8/zoom;ctx.strokeRect(x+i*seg,y,seg,8);
@@ -1924,13 +2198,13 @@ function drawOverlays(cfg){
   ctx.fillStyle='rgba(10,21,32,0.92)';ctx.fillRect(tbX,tbY,tbW,tbH);
   ctx.strokeStyle='#7fb8d8';ctx.lineWidth=1.5;ctx.strokeRect(tbX,tbY,tbW,tbH);
   ctx.fillStyle='#fff';ctx.font='bold '+(isMob?9:11)+'px Cairo';ctx.textAlign='left';ctx.textBaseline='top';
-  ctx.fillText('MOTIVITY · ELITE v9.5',tbX+10,tbY+10);
+  ctx.fillText('MOTIVITY · ELITE v9.5',tbX+8,tbY+10);
   ctx.fillStyle='#7fb8d8';ctx.font=(isMob?'9px':'10px')+' Cairo';
-  ctx.fillText(String(cfg.projName).substring(0,26),tbX+10,tbY+28);
+  ctx.fillText(String(cfg.projName).substring(0,26),tbX+8,tbY+28);
   if(!isMob){
-    ctx.fillText('Engineer: '+cfg.engName,tbX+10,tbY+44);
-    ctx.fillText('Hall: '+cfg.L+'×'+cfg.W+'×'+cfg.H+'m'+(cfg.tieredEnabled?` (${cfg.tierRows} tiers)`:''),tbX+10,tbY+60);
-    ctx.fillText('Shape: '+getShapeName(cfg.roomShape),tbX+10,tbY+76);
+    ctx.fillText('Engineer: '+cfg.engName,tbX+8,tbY+44);
+    ctx.fillText('Room: '+cfg.L+'×'+cfg.W+'×'+cfg.H+'m'+(cfg.tieredEnabled?` (Tiered ${cfg.tierRows} rows)`:''),tbX+8,tbY+60);
+    ctx.fillText('Shape: '+getShapeName(cfg.roomShape),tbX+8,tbY+76);
   }
   ctx.restore();
 }
@@ -2024,7 +2298,7 @@ function drawGaugeCircle(cx,cy,r,g,isMob){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   9. THREE.JS 3D ENGINE (TIERED STEPS + RAYCASTING + TOUCH)
+   9. THREE.JS 3D ENGINE (3D TIERED STEPS + RAYCASTER + TOUCH)
    ═══════════════════════════════════════════════════════════════════════════ */
 let threeRenderer=null,threeScene=null,threeCamera=null,threeRoomGrp=null,threeInitialized=false;
 const threeCamState={theta:-0.65,phi:0.88,radius:28,target:new THREE.Vector3(0,1.5,0)};
@@ -2195,7 +2469,7 @@ function updateThreeCamera(){
   threeCamera.lookAt(target);
   const hud=$('hud3DText');
   if(hud&&!threeDragObj){
-    $('hud3DText').textContent=`Azimuth: ${Math.round((theta*180/Math.PI)%360)}° · Elev: ${Math.round(90-(phi*180/Math.PI))}° · Dist: ${radius.toFixed(1)}m`;
+    $('hud3DText').textContent=`Yaw: ${Math.round((theta*180/Math.PI)%360)}° · Elev: ${Math.round(90-(phi*180/Math.PI))}° · Dist: ${radius.toFixed(1)}m`;
   }
 }
 
@@ -2228,7 +2502,7 @@ function rebuildThreeScene(){
 
   if(cfg.tieredEnabled){
     const startZ=-cfg.W/2+(cfg.tierStartOffset||3.5);
-    const rowDepth=1.05,rows=clamp(cfg.tierRows||8,2,30),stepH=cfg.tierStep||0.18;
+    const rowDepth=cfg.rowSpacing||1.05,rows=clamp(cfg.tierRows||8,2,30),stepH=cfg.tierStep||0.18;
     for(let r=0;r<rows;r++){
       const h=(r+1)*stepH;
       const zCenter=startZ+r*rowDepth+rowDepth/2;
@@ -2328,7 +2602,7 @@ function rebuildThreeScene(){
         const cone=new THREE.Mesh(coneGeo,M3D.coneBlue);cone.position.x=0.16;spkGrp.add(cone);
       }
       spkGrp.position.set(s.x,s.height,s.y);spkGrp.rotation.y=-(s.rot||0);spkGrp.rotation.z=-tiltRad;
-      spkGrp.userData.dragMeta={type:'wallSpk',key:s.key,rot:s.rot||0,label:`Wall W-${s.spkIndex}`};
+      spkGrp.userData.dragMeta={type:'wallSpk',key:s.key,rot:s.rot||0,label:`Wall Spk W-${s.spkIndex}`};
       threeRoomGrp.add(spkGrp);threeInteractables.push(spkGrp);
     }
   }
@@ -2345,7 +2619,7 @@ function rebuildThreeScene(){
         cGrp.add(new THREE.Mesh(coneGeo,M3D.coneGreen));
       }
       cGrp.position.set(s.x,cfg.H-0.02,s.y);
-      cGrp.userData.dragMeta={type:'ceilSpk',key:s.key,rot:s.rot||0,label:`Ceiling C-${s.spkIndex}`};
+      cGrp.userData.dragMeta={type:'ceilSpk',key:s.key,rot:s.rot||0,label:`Ceiling Spk C-${s.spkIndex}`};
       threeRoomGrp.add(cGrp);threeInteractables.push(cGrp);
     }
   }
@@ -2380,18 +2654,18 @@ function toggle3D(){
   if(view3D.enabled){
     initThreeEngine();tc.style.display='block';
     $('cursorInfo').style.display='none';$('hud3D').style.display='block';$('camPresets3D').style.display='flex';
-    $('hintBar').innerHTML='🧊 <b>Drag object</b> to move · <b>Drag background</b> to orbit 360° · <b>Scroll</b> to zoom';
+    $('hintBar').innerHTML='🧊 <b>Drag item</b> to move · <b>Drag background</b> to orbit 360° · <b>Wheel</b> to zoom';
     set3DCameraPreset('iso');rebuildThreeScene();
   }else{
     tc.style.display='none';
     $('cursorInfo').style.display='';$('hud3D').style.display='none';$('camPresets3D').style.display='none';
-    $('hintBar').innerHTML='🖱️ <b>Scroll</b> to zoom · ✋ <b>Drag</b> to move · <b>Shift</b> to rotate · <b>Ctrl</b> to snap';
+    $('hintBar').innerHTML='🖱️ <b>Wheel</b> to zoom · ✋ <b>Drag</b> to move · <b>Shift</b> to rotate · <b>Ctrl</b> to Snap';
     markDirty();
   }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   10. RENDER LOOP & TOUCH / DESKTOP CONTROLS
+   10. RENDER LOOP, CONTROLS, SAVE / LOAD & JSON EXPORT / IMPORT
    ═══════════════════════════════════════════════════════════════════════════ */
 let errCount=0;
 function safeRender(){try{render();errCount=0;}catch(err){errCount++;console.error('❌',err);if(errCount<=3)showError('Render Error',err.message);}}
@@ -2423,6 +2697,12 @@ function toggle(key){
   if(b)b.classList.toggle('on',opts[key]);
   if(key==='heat')heatmapKey='';
   markDirty();
+}
+function syncToggleButtons(){
+  for(const k in opts){
+    const b=$('tg'+k.charAt(0).toUpperCase()+k.slice(1));
+    if(b)b.classList.toggle('on',!!opts[k]);
+  }
 }
 function updateCursor(e){
   if(view3D.enabled||dragState.active)return;
@@ -2469,14 +2749,14 @@ function exportPNG(){
     link.download='motivity_'+(readConfig().projName||'plan')+'_'+(view3D.enabled?'3D_':'2D_')+Date.now()+'.png';
     if(view3D.enabled&&threeRenderer){threeRenderer.render(threeScene,threeCamera);link.href=$('threeCanvas').toDataURL('image/png');}
     else link.href=canvas.toDataURL('image/png');
-    link.click();pushWarn('ok','✅ PNG exported',2500);
+    link.click();pushWarn('ok','✅ Exported PNG',2500);
   }catch(e){pushWarn('critical','Export failed',3000);}
 }
 
-const SIDS=['projName','engName','clientName','siteLoc','projRef','roomShape','roomMode','dim_l','dim_w','dim_h','earH','tierRows','tierStep','tierStartOffset','wallMat','floorMat','ceilMat','wallModel','wallPerSide','wallHeight','wallTilt','ceilModel','ceilCount','ceilRot','subModel','subCount','cQty','dQty','confMode','confHost','confChair','confDelegate','confMixer','audioDSP','powerSeq','podiumW','podiumD','podiumRot','screenW','screenH','screenRot','screenType','camCount','camFOV','camRot'];
+const SIDS=['projName','engName','clientName','siteLoc','projRef','roomShape','roomMode','dim_l','dim_w','dim_h','earH','tierRows','tierStep','tierStartOffset','wallMat','floorMat','ceilMat','wallModel','wallPerSide','wallHeight','wallTilt','ceilModel','ceilCount','ceilRot','subModel','subCount','cQty','dQty','rowSpacing','aisleWidth','seatPitch','confMode','confHost','confChair','confDelegate','confMixer','audioDSP','powerSeq','podiumW','podiumD','podiumRot','screenW','screenH','screenRot','screenType','camCount','camFOV','camRot'];
 const SCHK=['tieredEnabled','wallEnabled','ceilEnabled','subEnabled','showPodium','showScreen','showCameras','useFeedback','useEq'];
 function getState(){const s={};for(const id of SIDS){const el=$(id);if(el)s[id]=el.value;}for(const id of SCHK){const el=$(id);if(el)s[id]=el.checked;}return s;}
-function applyState(s){for(const k in s){const el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=s[k];else el.value=s[k];}onHostChange();updateKPI();markDirty();}
+function applyState(s){for(const k in s){const el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=Boolean(s[k]);else el.value=s[k];}onHostChange();updateKPI();markDirty();}
 function pushHistory(){
   if(suppressHistory)return;
   const s=getState(),str=JSON.stringify(s);
@@ -2486,6 +2766,7 @@ function pushHistory(){
 }
 function undo(){if(historyIndex<=0)return;historyIndex--;suppressHistory=true;applyState(undoHistory[historyIndex]);suppressHistory=false;}
 function redo(){if(historyIndex>=undoHistory.length-1)return;historyIndex++;suppressHistory=true;applyState(undoHistory[historyIndex]);suppressHistory=false;}
+
 function saveProject(){
   try{localStorage.setItem('motivity_v95_en',JSON.stringify({state:getState(),opts:{...opts},dragPositions}));pushWarn('ok','✅ Project saved',3000);}
   catch(e){pushWarn('critical','Save failed',3000);}
@@ -2495,7 +2776,7 @@ function loadProject(){
   if(!raw){pushWarn('warn','No saved project found',3000);return;}
   try{
     const d=JSON.parse(raw);applyState(d.state);
-    if(d.opts)for(const k in d.opts)opts[k]=d.opts[k];
+    if(d.opts){for(const k in d.opts)opts[k]=d.opts[k];syncToggleButtons();}
     if(d.dragPositions){
       dragPositions.units=d.dragPositions.units||{};dragPositions.wall=d.dragPositions.wall||{};
       dragPositions.ceil=d.dragPositions.ceil||{};dragPositions.sub=d.dragPositions.sub||{};
@@ -2503,315 +2784,438 @@ function loadProject(){
       dragPositions.screen=d.dragPositions.screen||null;
     }
     pushHistory();pushWarn('ok','✅ Project loaded',3000);setTimeout(autoFitView,100);
-  }catch(err){pushWarn('critical','Error loading project',3000);}
+  }catch(err){pushWarn('critical','Error reading saved project',3000);}
+}
+
+function exportProjectJSON(){
+  const cfg=readConfig();
+  const payload={
+    app:'Motivity AI',
+    version:'9.5',
+    exportedAt:new Date().toISOString(),
+    state:getState(),
+    opts:{...opts},
+    dragPositions:{
+      units:{...(dragPositions.units||{})},
+      wall:{...(dragPositions.wall||{})},
+      ceil:{...(dragPositions.ceil||{})},
+      sub:{...(dragPositions.sub||{})},
+      cameras:{...(dragPositions.cameras||{})},
+      stage:dragPositions.stage?{...dragPositions.stage}:null,
+      screen:dragPositions.screen?{...dragPositions.screen}:null
+    }
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const namePart=sanitizeFilePart(cfg.projName,'motivity_project');
+  const refPart=sanitizeFilePart(cfg.projRef,'');
+  a.href=url;
+  a.download=refPart?`${namePart}_${refPart}.json`:`${namePart}.json`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  pushWarn('ok',`📦 Exported project to ${a.download}`,2500);
+}
+
+function importProjectJSON(){
+  const input=$('importJsonInput');
+  if(!input)return;
+  input.value='';
+  input.click();
+}
+
+function handleProjectJSONFile(event){
+  const file=event?.target?.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(reader.result||''));
+      if(!parsed||typeof parsed!=='object')throw new Error('Invalid JSON structure');
+      const nextState=parsed.state&&typeof parsed.state==='object'?parsed.state:parsed;
+      applyState(nextState);
+      if(parsed.opts&&typeof parsed.opts==='object'){
+        Object.assign(opts,parsed.opts);
+        syncToggleButtons();
+      }
+      const dp=parsed.dragPositions&&typeof parsed.dragPositions==='object'?parsed.dragPositions:{};
+      dragPositions.units=dp.units&&typeof dp.units==='object'?{...dp.units}:{};
+      dragPositions.wall=dp.wall&&typeof dp.wall==='object'?{...dp.wall}:{};
+      dragPositions.ceil=dp.ceil&&typeof dp.ceil==='object'?{...dp.ceil}:{};
+      dragPositions.sub=dp.sub&&typeof dp.sub==='object'?{...dp.sub}:{};
+      dragPositions.cameras=dp.cameras&&typeof dp.cameras==='object'?{...dp.cameras}:{};
+      dragPositions.stage=dp.stage&&typeof dp.stage==='object'?{...dp.stage}:null;
+      dragPositions.screen=dp.screen&&typeof dp.screen==='object'?{...dp.screen}:null;
+      selectedObj=null;syncTouchActionBar();
+      heatmapKey='';updateKPI();markDirty();pushHistory();
+      pushWarn('ok',`📥 Imported project from ${file.name}`,2600);
+    }catch(err){
+      pushWarn('critical',`❌ JSON import failed: ${err?.message||'Invalid file'}`,3200);
+    }
+  };
+  reader.onerror=()=>pushWarn('critical','❌ Failed to read JSON file',3000);
+  reader.readAsText(file,'utf-8');
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   11. ENGINEERING REPORT (BOQ + OCTAVE CHART + TIERED SIGHTLINES)
+   11. ENGINEERING REPORT, CHARTS & EXPORT / PRINT
    ═══════════════════════════════════════════════════════════════════════════ */
-function renderOctaveChartDataURL(rtBands,worstSplBands){
-  const c=document.createElement('canvas');c.width=760;c.height=260;
-  const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
-  const padL=55,padR=55,padT=34,padB=40,plotW=c.width-padL-padR,plotH=c.height-padT-padB;
-  g.strokeStyle='#e2e8f0';g.lineWidth=1;
-  for(let i=0;i<=5;i++){
-    const y=padT+(plotH*i/5);
-    g.beginPath();g.moveTo(padL,y);g.lineTo(padL+plotW,y);g.stroke();
-    g.fillStyle='#0284c7';g.font='bold 11px JetBrains Mono';g.textAlign='right';g.fillText((110-i*10)+'dB',padL-8,y+4);
-    g.fillStyle='#e11d48';g.textAlign='left';g.fillText((2.5-i*0.5).toFixed(1)+'s',padL+plotW+8,y+4);
-  }
-  const stepX=plotW/(BANDS.length-1);
-  BANDS.forEach((f,i)=>{
-    const x=padL+i*stepX,spl=worstSplBands?worstSplBands[f]:80,barH=clamp((spl-60)/50,0,1)*plotH;
-    g.fillStyle='rgba(14,165,233,0.22)';g.fillRect(x-16,padT+plotH-barH,32,barH);
-    g.strokeStyle='#0284c7';g.lineWidth=1.5;g.strokeRect(x-16,padT+plotH-barH,32,barH);
-    g.fillStyle='#0f172a';g.font='bold 10px JetBrains Mono';g.textAlign='center';g.fillText(spl.toFixed(0),x,padT+plotH-barH-6);
-    g.fillStyle='#475569';g.font='bold 11px Cairo';g.fillText(BAND_LABELS[i],x,padT+plotH+20);
-  });
-  g.beginPath();
-  BANDS.forEach((f,i)=>{
-    const x=padL+i*stepX,y=padT+plotH-(clamp(rtBands[f]/2.5,0,1)*plotH);
-    if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
-  });
-  g.strokeStyle='#e11d48';g.lineWidth=2.5;g.stroke();
-  BANDS.forEach((f,i)=>{
-    const x=padL+i*stepX,rt=rtBands[f],y=padT+plotH-(clamp(rt/2.5,0,1)*plotH);
-    g.beginPath();g.arc(x,y,4.5,0,Math.PI*2);g.fillStyle='#e11d48';g.fill();
-    g.fillStyle='#be123c';g.font='bold 10px JetBrains Mono';g.textAlign='center';g.fillText(rt.toFixed(2)+'s',x,y-10);
-  });
-  g.fillStyle='#0284c7';g.fillRect(padL,10,14,10);g.fillStyle='#1e293b';g.font='bold 11px Cairo';g.textAlign='left';g.fillText('SPL (Worst Zone)',padL+20,19);
-  g.fillStyle='#e11d48';g.beginPath();g.arc(padL+180,15,5,0,Math.PI*2);g.fill();g.fillStyle='#1e293b';g.fillText('RT60 Reverberation (s)',padL+192,19);
-  return c.toDataURL('image/png');
-}
-
-function printReport(){setTimeout(()=>window.print(),400);}
 function generateReport(){
-  const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const cfg=readConfig();
-  ['projName','projRef','engName','clientName','siteLoc'].forEach(k=>cfg[k]=esc(cfg[k]));
-  const wallS=getWallSpeakers(cfg),ceilS=getCeilSpeakers(cfg),subS=getSubSpeakers(cfg);
-  const wallTotal=wallS.length,ceilTotal=ceilS.length,subTotal=subS.length;
-  const wallW=cfg.wallEnabled?cfg.wallSpk.pwr*wallTotal:0;
-  const ceilW=cfg.ceilEnabled?cfg.ceilSpk.pwr*ceilTotal:0;
-  const subW=cfg.subEnabled?cfg.subSpk.pwr*subTotal:0;
-
-  const ac=analyzeAcoustics(cfg,20);
-  const host=CONF_HOSTS[cfg.confHost]||{},chair=CONF_CHAIRS[cfg.confChair]||{},delegate=CONF_DELEGATES[cfg.confDelegate]||{};
-  const totalMic=cfg.cQty+cfg.dQty,actualCableM=calcActualCableLength(cfg);
-  const dateStr=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-
-  let planImg='';try{planImg=canvas.toDataURL('image/png');}catch(e){}
-  let img3D='';
-  try{
-    if(!threeInitialized)initThreeEngine();
-    rebuildThreeScene();threeRenderer.render(threeScene,threeCamera);
-    img3D=$('threeCanvas').toDataURL('image/png');
-  }catch(e){}
-  const octaveChartImg=renderOctaveChartDataURL(ac.rtBands,ac.worstSplBands);
-
-  const warnings=calculateWarnings();
-  const wHtml=warnings.length===0?'<div class="calc-box ok"><strong>✅ Design complies with acoustic and system guidelines with no warnings</strong></div>':warnings.map(w=>`<div class="calc-box ${w.level==='critical'?'critical':'warn'}"><strong>${w.level==='critical'?'⛔':'⚠️'}:</strong> ${w.text}</div>`).join('');
-  const shapeName=getShapeName(cfg.roomShape);
-  const modeName={meeting:'Meeting (Oval)',conference:'Conference Hall',boardroom:'Boardroom (U-Shape)',rectangular:'Rectangular Table'}[cfg.mode];
-  const requiredHosts=Math.ceil(totalMic/Math.max(1,host.maxUnits||1));
-  const extraHosts=Math.max(0,requiredHosts-1),isOverCapacity=totalMic>(host.maxUnits||0);
-  const remainingCapacity=(host.maxUnits||0)*requiredHosts-totalMic;
-  const utilizationPct=host.maxUnits?Math.round((totalMic/host.maxUnits)*100):0;
-  const V=cfg.L*cfg.W*cfg.H,schF=calcSchroeder(V,ac.rt),proj=calcProjector(cfg),br=calcBR(ac.rtBands);
+  const V=cfg.L*cfg.W*cfg.H;
+  const ac=analyzeAcoustics(cfg,16);
+  const rtBands=ac.rtBands,rBands=ac.rBands,rt=ac.rt;
+  const br=calcBR(rtBands),sch=calcSchroeder(V,rt);
+  const dc=ac.dc;
+  const proj=calcProjector(cfg);
   const tierLos=calcTierLineOfSight(cfg);
 
-  let bandTableRows='';
-  BANDS.forEach((f,i)=>{
-    const spl=ac.worstSplBands?ac.worstSplBands[f].toFixed(1):'—';
-    const rtB=ac.rtBands[f].toFixed(2);
-    const snr=ac.worstSplBands?(ac.worstSplBands[f]-NOISE_FLOOR[i]).toFixed(1):'—';
-    const status=ac.worstSplBands?((ac.worstSplBands[f]-NOISE_FLOOR[i])>=15?'✅ Optimal':(ac.worstSplBands[f]-NOISE_FLOOR[i])>=6?'⚠️ Acceptable':'⛔ Low'):'—';
-    bandTableRows+=`<tr><td><b>${BAND_LABELS[i]}</b></td><td>${spl} dB</td><td>${rtB} s</td><td>${NOISE_FLOOR[i]} dB</td><td>${snr} dB</td><td>${status}</td></tr>`;
-  });
+  const ws=getWallSpeakers(cfg),cs=getCeilSpeakers(cfg),subs=getSubSpeakers(cfg);
+  const wCount=cfg.wallEnabled?ws.length:0,cCount=cfg.ceilEnabled?cs.length:0,sCount=cfg.subEnabled?subs.length:0;
+  const wPwr=cfg.wallEnabled?cfg.wallSpk.pwr*wCount:0,cPwr=cfg.ceilEnabled?cfg.ceilSpk.pwr*cCount:0,sPwr=cfg.subEnabled?cfg.subSpk.pwr*sCount:0;
+  const totAmpPwr=wPwr+cPwr+sPwr;
 
-  let hostSuggestionHTML=isOverCapacity
-    ?`<div class="calc-box critical"><strong>⚠️ Critical Warning: Host Capacity Exceeded</strong><br>Current host <strong>${host.name}</strong> supports <strong>${host.maxUnits} units</strong>, while the layout requires <strong>${totalMic} units</strong>.<br><strong>Recommendation:</strong> Add <strong>${extraHosts} slave host unit(s)</strong> or upgrade to <strong>G-S30 / G-T50</strong>.</div>`
-    :`<div class="calc-box ok"><strong>✅ Host Capacity Sufficient</strong><br>Actual utilization: <strong>${totalMic} / ${host.maxUnits} units</strong> (${utilizationPct}%) — Remaining spare capacity: <strong>${remainingCapacity} units</strong>.</div>`;
+  const host=CONF_HOSTS[cfg.confHost]||{},chair=CONF_CHAIRS[cfg.confChair]||{},delegate=CONF_DELEGATES[cfg.confDelegate]||{};
+  const tu=cfg.cQty+cfg.dQty;
+  let confPwr=(host.power||0)+(chair.power||0)*cfg.cQty+(delegate.power||0)*cfg.dQty;
+  if(cfg.confMixer&&CONF_ACCESSORIES[cfg.confMixer])confPwr+=CONF_ACCESSORIES[cfg.confMixer].power;
+  if(cfg.audioDSP&&CONF_ACCESSORIES[cfg.audioDSP])confPwr+=CONF_ACCESSORIES[cfg.audioDSP].power;
+  if(cfg.useFeedback)confPwr+=10;if(cfg.useEq)confPwr+=30;
+  const cableLen=calcActualCableLength(cfg);
+  const hostCount=host.maxUnits?Math.max(1,Math.ceil(tu/host.maxUnits)):1;
 
-  let tierSectionHTML='';
-  if(tierLos){
-    const rRows=tierLos.rowDetails.map(d=>`<tr><td>Row ${d.row}</td><td>${d.eyeZ} m</td><td>${d.blockedByRow>0?`⚠️ Obstructed ${d.blockedByRow}m`:'✅ Clear Sightline'}</td><td>${d.delayMs} ms</td></tr>`).join('');
-    tierSectionHTML=`
-      <h3>3.3 Tiered Hall Sightlines & DSP Delay</h3>
-      <div class="calc-box ${tierLos.allClear?'ok':'warn'}">
-        <strong>Tier Configuration:</strong> ${tierLos.rows} rows · Step rise ${tierLos.stepH} m · Total elevation ${((tierLos.rows)*tierLos.stepH).toFixed(2)} m<br>
-        <strong>Sightline Status:</strong> ${tierLos.allClear?'✅ Unobstructed screen sightline across all rows':`⚠️ ${tierLos.blockedCount} row(s) have partial sightline obstruction`}
-      </div>
-      <table class="rep-table"><thead><tr><th>Row</th><th>Ear Height</th><th>Sightline</th><th>Suggested DSP Delay</th></tr></thead><tbody>${rRows}</tbody></table>
-    `;
+  const prevHeat=opts.heat;
+  opts.heat=true;heatmapKey='';safeRender();
+  const img2D=canvas.toDataURL('image/png');
+  opts.heat=prevHeat;heatmapKey='';safeRender();
+
+  let img3D=null;
+  if(threeInitialized&&threeRenderer){
+    const wasHidden=$('threeCanvas').style.display==='none';
+    if(wasHidden)$('threeCanvas').style.display='block';
+    rebuildThreeScene();threeRenderer.render(threeScene,threeCamera);
+    img3D=$('threeCanvas').toDataURL('image/png');
+    if(wasHidden)$('threeCanvas').style.display='none';
   }
 
-  let boqIdx=1,boqRows='';
-  const addBoq=(name,model,qty,spec)=>{boqRows+=`<tr><td>${boqIdx++}</td><td>${name}</td><td>${model}</td><td>${qty}</td><td>${spec}</td></tr>`;};
-  boqRows+=`<tr class="cat"><td colspan="5">🔊 1. Sound Reinforcement & DSP</td></tr>`;
-  if(cfg.wallEnabled)addBoq('Wall Speakers',`Motivity ${cfg.wallModelKey}`,wallTotal,`${cfg.wallSpk.pwr}W · Dispersion ${cfg.wallSpk.angle}°×${cfg.wallSpk.vAngle||cfg.wallSpk.angle}° · Height ${cfg.wallHeight}m · Tilt ${cfg.wallTilt}°`);
-  if(cfg.ceilEnabled)addBoq('Ceiling Speakers',`Motivity ${cfg.ceilModelKey}`,ceilTotal,`${cfg.ceilSpk.pwr}W · Dispersion ${cfg.ceilSpk.angle}° · 100V Line`);
-  if(cfg.subEnabled&&subTotal>0)addBoq('Subwoofers',`Motivity ${cfg.subModelKey}`,subTotal,`${cfg.subSpk.pwr}W · Low-frequency reinforcement`);
-  if(cfg.wallEnabled)addBoq('Main Power Amplifier (Class-H)','Motivity MA-1000C',Math.max(1,Math.ceil(wallW/1200)),`Required ${wallW}W + 20% headroom`);
-  if(cfg.ceilEnabled)addBoq('Ceiling Line Amplifier (100V)','Motivity PA-240',Math.max(1,Math.ceil(ceilW/200)),`Required ${ceilW}W`);
-  if(cfg.subEnabled&&subTotal>0)addBoq('Subwoofer Power Amplifier','Motivity MA-1500C',1,`Required ${subW}W`);
-  if(cfg.confMixer&&CONF_ACCESSORIES[cfg.confMixer])addBoq('Smart Audio Mixer',`Motivity ${cfg.confMixer}`,1,CONF_ACCESSORIES[cfg.confMixer].desc);
-  if(cfg.audioDSP&&CONF_ACCESSORIES[cfg.audioDSP])addBoq('Digital Signal Processor (DSP)',`Motivity ${cfg.audioDSP}`,1,CONF_ACCESSORIES[cfg.audioDSP].desc+' + Delay/EQ tuning');
-  if(cfg.useFeedback)addBoq('Feedback Suppressor','Motivity DF224',1,CONF_ACCESSORIES['DF224'].desc);
-  if(cfg.useEq)addBoq('Graphic Equalizer','Motivity GEQ231',1,CONF_ACCESSORIES['GEQ231'].desc);
-  if(cfg.powerSeq&&CONF_ACCESSORIES[cfg.powerSeq])addBoq('Power Sequencer',`Motivity ${cfg.powerSeq}`,1,CONF_ACCESSORIES[cfg.powerSeq].desc);
-  if(wallTotal+ceilTotal+subTotal>0)addBoq('Speaker Cable','OFC 2×2.5mm²',`${Math.round((wallTotal+ceilTotal+subTotal)*18)} m`,'Rack to speaker runs');
-
-  boqRows+=`<tr class="cat"><td colspan="5">🎤 2. Conference & Discussion System</td></tr>`;
-  addBoq('Conference Host Controller',`Motivity ${host.name||'—'}`,requiredHosts,(host.features||[]).join(' · '));
-  if(cfg.cQty>0)addBoq('Chairman Unit',`Motivity ${chair.name||'—'}`,cfg.cQty,`${chair.display||''} · ${chair.desc||''}`);
-  if(cfg.dQty>0)addBoq('Delegate Unit',`Motivity ${delegate.name||'—'}`,cfg.dQty,delegate.desc||'');
-  if(actualCableM>0)addBoq('Conference Interconnect Cable','8-Pin DIN / CAT6 Shielded',`${actualCableM} m`,'Calculated from layout routing');
-
-  if(cfg.showPodium||(cfg.showScreen&&cfg.screenType!=='none')||(cfg.showCameras&&cfg.camCount>0)){
-    boqRows+=`<tr class="cat"><td colspan="5">🎬 3. Stage & Visual Equipment</td></tr>`;
-    if(cfg.showPodium)addBoq('Presenter Podium','Custom Podium',1,`Size ${cfg.podiumW}×${cfg.podiumD}m · Angle ${Math.round(cfg.podiumRotDeg)}°`);
-    if(cfg.showScreen&&cfg.screenType!=='none')addBoq('Main Display Screen',cfg.screenType==='led'?'LED Video Wall':'Projection Screen',1,`Size ${cfg.screenW}×${cfg.screenH}m${proj?' · '+proj.lumens+' Lumens':''}`);
-    if(cfg.showCameras&&cfg.camCount>0)addBoq('PTZ Tracking Cameras','Motivity PTZ Camera',cfg.camCount,`FOV ${cfg.camFOV}° · Speaker tracking`);
-  }
-
-  let html=`
-  <div class="rep-cover">
-    <div class="logo">MOTIVITY</div>
-    <h1>Comprehensive Engineering & Acoustic Report</h1>
-    <div class="subtitle">Audio, Visual & Conference System Simulation (v9.5)</div>
-    <div class="meta-box">
-      <div class="item"><b>PROJECT</b>${cfg.projName}</div>
-      <div class="item"><b>REFERENCE</b>${cfg.projRef}</div>
-      <div class="item"><b>ENGINEER</b>${cfg.engName}</div>
-      <div class="item"><b>CLIENT</b>${cfg.clientName}</div>
-      <div class="item"><b>LOCATION</b>${cfg.siteLoc}</div>
-      <div class="item"><b>DATE</b>${dateStr}</div>
+  const now=new Date(),dateStr=now.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+  let h=`<div class="no-print" style="margin-bottom:20px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="window.print()" style="background:#1a7a3a;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:800;cursor:pointer">🖨️ Print / Save PDF</button>
+      <button onclick="exportReportCSV()" style="background:#0284c7;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:800;cursor:pointer">📊 Export BOM CSV</button>
     </div>
-  </div>
-  <div class="rep-section">
-    <h2>1. Executive Summary & Uniformity KPIs</h2>
-    <p>Acoustic and engineering study for <strong>${cfg.projName}</strong> measuring <strong>${cfg.L}×${cfg.W}×${cfg.H} m</strong>, shape <strong>${shapeName}</strong>, layout <strong>${modeName}</strong>${cfg.tieredEnabled?`, with <strong>${cfg.tierRows} tiered rows</strong> at <strong>${cfg.tierStep} m</strong> step rise`:''}.</p>
-    <div class="ac-grid">
-      <div class="ac-box ${ac.minSpl>=85?'good':ac.minSpl<78?'bad':''}"><div class="v">${ac.minSpl.toFixed(1)}/${ac.avgSpl.toFixed(1)}</div><div class="l">SPL Min/Avg (dB)</div></div>
-      <div class="ac-box ${ac.stdDev<=3?'good':ac.stdDev>5?'bad':''}"><div class="v">±${ac.stdDev.toFixed(1)}dB</div><div class="l">Uniformity</div></div>
-      <div class="ac-box ${ac.minSti>=0.6?'good':ac.minSti<0.45?'bad':''}"><div class="v">${ac.minSti.toFixed(2)}</div><div class="l">Min STI</div></div>
-      <div class="ac-box ${ac.rt<1.2?'good':ac.rt>1.8?'bad':''}"><div class="v">${ac.rt.toFixed(2)}s</div><div class="l">Avg RT60</div></div>
-      <div class="ac-box ${ac.cov>=80?'good':ac.cov<60?'bad':''}"><div class="v">${ac.cov.toFixed(0)}%</div><div class="l">Coverage ≥78dB</div></div>
-    </div>
-  </div>
-  <div class="rep-section">
-    <h2>2. 2D Layout & 3D Perspective</h2>
-    <div class="diag-grid">
-      <div><img src="${planImg}" alt="plan"><p style="text-align:center;font-size:11px;color:#666;margin-top:6px">2D Engineering Plan</p></div>
-      ${img3D?`<div><img src="${img3D}" alt="3d"><p style="text-align:center;font-size:11px;color:#666;margin-top:6px">3D Perspective View</p></div>`:''}
-    </div>
-  </div>
-  <div class="rep-section">
-    <h2>3. Octave Band Acoustic Analysis</h2>
-    <div class="chart-wrap">
-      <img src="${octaveChartImg}" alt="Octave Chart" style="max-width:100%;height:auto">
-      <p style="font-size:11px;color:#64748b;margin-top:8px">SPL (worst zone) and RT60 across octave bands from 125Hz to 8kHz</p>
-    </div>
-    <table class="rep-table"><thead><tr><th>Band</th><th>SPL (Worst)</th><th>RT60</th><th>Noise Floor</th><th>SNR</th><th>Rating</th></tr></thead><tbody>${bandTableRows}</tbody></table>
-    <h3>3.1 Advanced Acoustic Metrics</h3>
-    <div class="calc-box">
-      <strong>Room Volume (V):</strong> ${V.toFixed(1)} m³ · <strong>Critical Distance (dc):</strong> ${ac.dc.toFixed(2)} m<br>
-      <strong>Speech Clarity C50:</strong> ${ac.worstC50.toFixed(1)} dB · <strong>Music Clarity C80:</strong> ${ac.worstC80.toFixed(1)} dB<br>
-      <strong>Bass Ratio (BR):</strong> ${br.toFixed(2)} · <strong>Schroeder Freq:</strong> ${schF.toFixed(0)} Hz · <strong>Max Delay Spread:</strong> ${ac.maxDelay.toFixed(0)} ms
-    </div>
-    ${tierSectionHTML}
-    <h3>3.2 Design Warnings & Recommendations</h3>
-    ${wHtml}
-  </div>
-  <div class="rep-section">
-    <h2>4. Conference & Visual Systems</h2>
-    <div class="calc-box"><strong>Host:</strong> ${host.name||'—'} (${host.desc||''}) · <strong>Chairman:</strong> ${chair.name||'—'} (${cfg.cQty}) · <strong>Delegates:</strong> ${delegate.name||'—'} (${cfg.dQty}) · <strong>Cable Run:</strong> ${actualCableM===0?'Wireless':actualCableM+' m'}</div>
-    ${hostSuggestionHTML}
-    ${proj?`<h3>Projection Calculation</h3><div class="calc-box ${proj.status}"><strong>Screen Area:</strong> ${proj.area.toFixed(1)} m² · <strong>Throw Ratio:</strong> ${proj.throwRatio.toFixed(2)} · <strong>Recommended Brightness:</strong> ${proj.lumens} Lumens${proj.msg?'<br><strong>Note:</strong> '+proj.msg:''}</div>`:''}
-  </div>
-  <div class="rep-section">
-    <h2>5. Bill of Quantities (BOQ)</h2>
-    <table class="rep-table"><thead><tr><th>#</th><th>Item / System</th><th>Model / Spec</th><th>Qty</th><th>Engineering Notes</th></tr></thead><tbody>${boqRows}</tbody></table>
-  </div>
-  <div class="sig-box"><div class="sig">Design Engineer: ${cfg.engName}</div><div class="sig">Technical Review & Approval</div></div>
-  <div class="no-print" style="text-align:center;margin-top:30px;padding-top:20px;border-top:2px solid #eee">
-    <button onclick="printReport()" style="background:#e60012;color:#fff;border:none;padding:12px 30px;border-radius:6px;font-weight:900;font-size:15px;cursor:pointer;margin-right:10px">🖨️ Print / Save PDF</button>
-    <button onclick="$('reportModal').style.display='none'" style="background:#333;color:#fff;border:none;padding:12px 30px;border-radius:6px;font-weight:900;font-size:15px;cursor:pointer">Close</button>
+    <button onclick="closeReport()" style="background:#e60012;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:800;cursor:pointer">✕ Close Report</button>
   </div>`;
-  $('reportContent').innerHTML=html;$('reportModal').style.display='block';
+
+  h+=`<div class="rep-cover">
+    <div class="logo">MOTIVITY AI</div>
+    <h1>Comprehensive Acoustic & Conference System Engineering Report</h1>
+    <div class="subtitle">3D Acoustic Ray Simulation · Tiered Line-of-Sight · Conference & DSP Architecture · Full BOM</div>
+    <div class="meta-box">
+      <div class="item"><b>PROJECT NAME</b>${escapeHtml(cfg.projName)}</div>
+      <div class="item"><b>PROJECT REFERENCE</b>${escapeHtml(cfg.projRef)}</div>
+      <div class="item"><b>LEAD ENGINEER</b>${escapeHtml(cfg.engName)}</div>
+      <div class="item"><b>CLIENT & LOCATION</b>${escapeHtml(cfg.clientName)} · ${escapeHtml(cfg.siteLoc)}</div>
+      <div class="item"><b>ISSUE DATE</b>${escapeHtml(dateStr)}</div>
+      <div class="item"><b>ROOM DIMENSIONS & TIERING</b>${cfg.L}m × ${cfg.W}m × ${cfg.H}m (Vol: ${V.toFixed(1)} m³)${cfg.tieredEnabled?` · Tiered (${cfg.tierRows} rows × ${cfg.tierStep}m)`:''}</div>
+    </div>
+  </div>`;
+
+  h+=`<div class="rep-section"><h2>1. Executive Summary & Acoustic Performance</h2>
+    <p>This engineering study presents a complete electro-acoustic and conference layout for <strong>${escapeHtml(cfg.projName)}</strong> (${cfg.L}m × ${cfg.W}m × ${cfg.H}m${cfg.tieredEnabled?`, tiered auditorium with ${cfg.tierRows} rows`:''}), modeled with 3D direct-plus-reverberant sound pressure levels, off-axis speaker directivity attenuation, multi-band reverberation time (RT60), speech transmission index (STI), and arrival delay spread.</p>
+    <div class="ac-grid">
+      <div class="ac-box ${ac.cov>=80?'good':'bad'}"><div class="v">${ac.cov.toFixed(0)}%</div><div class="l">Coverage ≥78dB</div></div>
+      <div class="ac-box ${ac.minSpl>=82?'good':'bad'}"><div class="v">${ac.minSpl.toFixed(1)}–${ac.maxSpl.toFixed(1)}</div><div class="l">SPL Min–Max (dB)</div></div>
+      <div class="ac-box ${ac.stdDev<=4?'good':'bad'}"><div class="v">±${ac.stdDev.toFixed(1)} dB</div><div class="l">Spatial Uniformity</div></div>
+      <div class="ac-box ${ac.minSti>=0.55?'good':'bad'}"><div class="v">${ac.minSti.toFixed(2)}</div><div class="l">Min STI</div></div>
+      <div class="ac-box ${ac.rt<=1.5?'good':'bad'}"><div class="v">${rt.toFixed(2)} s</div><div class="l">Avg RT60</div></div>
+    </div>
+    <div class="calc-box">
+      <strong>Room & Acoustic Metrics Summary:</strong><br>
+      • Room Volume (V): <b>${V.toFixed(1)} m³</b> · Base Ear Height: <b>${cfg.earH.toFixed(2)} m</b><br>
+      • Average SPL: <b>${ac.avgSpl.toFixed(1)} dB</b> · Min SPL: <b>${ac.minSpl.toFixed(1)} dB</b> · Max SPL: <b>${ac.maxSpl.toFixed(1)} dB</b> · Std Dev: <b>±${ac.stdDev.toFixed(1)} dB</b><br>
+      • Min STI: <b>${ac.minSti.toFixed(2)}</b> · Avg STI: <b>${ac.avgSti.toFixed(2)}</b> · Max Arrival Delay Spread: <b>${ac.maxDelay.toFixed(1)} ms</b><br>
+      • Clarity C50: <b>${ac.worstC50.toFixed(1)} dB</b> · C80: <b>${ac.worstC80.toFixed(1)} dB</b> · Bass Ratio (BR): <b>${br.toFixed(2)}</b> · Schroeder Freq: <b>${sch.toFixed(0)} Hz</b> · Critical Distance (Dc): <b>${dc.toFixed(2)} m</b>
+    </div>
+  </div>`;
+
+  if(tierLos){
+    h+=`<div class="rep-section"><h2>2. Tiered Seating Line-of-Sight & Delay Analysis</h2>
+      <p>Tiered rows start at <b>${cfg.tierStartOffset}m</b> from the front wall with <b>${tierLos.rows} rows</b> at <b>${tierLos.stepH}m</b> step rise per row. Status: <strong>${tierLos.allClear?'All rows have unobstructed sightlines':tierLos.blockedCount+' row(s) show partial sightline overlap'}</strong>.</p>
+      <table class="rep-table"><thead><tr><th>Row #</th><th>Eye Level (m)</th><th>Sightline Obstruction</th><th>Suggested DSP Delay</th></tr></thead><tbody>`;
+    for(const rd of tierLos.rowDetails){
+      h+=`<tr><td>Row ${rd.row}</td><td>${rd.eyeZ} m</td><td>${rd.blockedByRow>0?`<span style="color:#c40010;font-weight:700">+${rd.blockedByRow}m step rise recommended</span>`:'<span style="color:#1a7a3a;font-weight:700">Clear</span>'}</td><td>${rd.delayMs} ms</td></tr>`;
+    }
+    h+=`</tbody></table></div>`;
+  }
+
+  h+=`<div class="rep-section"><h2>3. Multi-Band Frequency & Acoustic Charts</h2>
+    <div class="chart-wrap"><canvas id="repBandChart" width="920" height="310"></canvas></div>
+    <div class="chart-wrap"><canvas id="repDistChart" width="920" height="270"></canvas></div>
+  </div>`;
+
+  h+=`<div class="rep-section"><h2>4. 2D Acoustic Map & 3D Architectural View</h2>
+    <div class="diag-grid">
+      <div><img src="${img2D}" alt="2D Acoustic Plan"><p style="font-size:11px;color:#666;margin-top:6px;text-align:center">2D Plan with SPL Heatmap & Tiered Rows</p></div>
+      ${img3D?`<div><img src="${img3D}" alt="3D Room View"><p style="font-size:11px;color:#666;margin-top:6px;text-align:center">3D Isometric Model (Three.js)</p></div>`:`<div style="background:#f5f7fa;border:2px dashed #ccc;border-radius:6px;display:flex;align-items:center;justify-content:center;min-height:220px;color:#666;font-size:12px">Toggle 3D mode (🧊) before generating report to capture 3D snapshot</div>`}
+    </div>
+    ${proj?`<div class="calc-box ${proj.status}"><strong>Projection Calculation:</strong> Screen Area = <b>${proj.area.toFixed(1)} m²</b> · Throw Ratio = <b>${proj.throwRatio.toFixed(2)}:1</b> · Recommended Brightness = <b>${proj.lumens.toLocaleString()} ANSI Lumens</b>${proj.msg?` · <b>${proj.msg}</b>`:''}</div>`:''}
+  </div>`;
+
+  h+=`<div class="rep-section"><h2>5. Bill of Materials (BOM) & Power Summary</h2>
+    <table class="rep-table"><thead><tr><th>Item</th><th>Model / Spec</th><th>Qty</th><th>Unit Power</th><th>Total Power</th></tr></thead><tbody>
+      <tr class="cat"><td colspan="5">Sound Reinforcement System</td></tr>`;
+  if(cfg.wallEnabled)h+=`<tr><td>Wall Loudspeaker</td><td>${escapeHtml(cfg.wallSpk.name)} (${cfg.wallSpk.angle}° H / ${cfg.wallSpk.vAngle||70}° V)</td><td>${wCount}</td><td>${cfg.wallSpk.pwr} W</td><td>${wPwr} W</td></tr>`;
+  if(cfg.ceilEnabled)h+=`<tr><td>Ceiling Loudspeaker</td><td>${escapeHtml(cfg.ceilSpk.name)} (${cfg.ceilSpk.angle}°)</td><td>${cCount}</td><td>${cfg.ceilSpk.pwr} W</td><td>${cPwr} W</td></tr>`;
+  if(cfg.subEnabled&&sCount>0)h+=`<tr><td>Subwoofer</td><td>${escapeHtml(cfg.subSpk.name)}</td><td>${sCount}</td><td>${cfg.subSpk.pwr} W</td><td>${sPwr} W</td></tr>`;
+  h+=`<tr class="cat"><td colspan="5">Conference System</td></tr>
+      <tr><td>Conference Host</td><td>${escapeHtml(host.name||'—')} (${escapeHtml(host.desc||'')})</td><td>${hostCount}</td><td>${host.power||0} W</td><td>${(host.power||0)*hostCount} W</td></tr>`;
+  if(cfg.cQty>0)h+=`<tr><td>Chairman Unit</td><td>${escapeHtml(chair.name||'—')}</td><td>${cfg.cQty}</td><td>${chair.power||0} W</td><td>${(chair.power||0)*cfg.cQty} W</td></tr>`;
+  if(cfg.dQty>0)h+=`<tr><td>Delegate Unit</td><td>${escapeHtml(delegate.name||'—')}</td><td>${cfg.dQty}</td><td>${delegate.power||0} W</td><td>${(delegate.power||0)*cfg.dQty} W</td></tr>`;
+  if(cfg.confMixer&&CONF_ACCESSORIES[cfg.confMixer])h+=`<tr><td>Audio Mixer</td><td>${escapeHtml(cfg.confMixer)}</td><td>1</td><td>${CONF_ACCESSORIES[cfg.confMixer].power} W</td><td>${CONF_ACCESSORIES[cfg.confMixer].power} W</td></tr>`;
+  if(cfg.audioDSP&&CONF_ACCESSORIES[cfg.audioDSP])h+=`<tr><td>DSP Processor</td><td>${escapeHtml(cfg.audioDSP)}</td><td>1</td><td>${CONF_ACCESSORIES[cfg.audioDSP].power} W</td><td>${CONF_ACCESSORIES[cfg.audioDSP].power} W</td></tr>`;
+  if(cfg.useFeedback)h+=`<tr><td>Feedback Suppressor</td><td>DF224</td><td>1</td><td>10 W</td><td>10 W</td></tr>`;
+  if(cfg.useEq)h+=`<tr><td>Graphic Equalizer</td><td>GEQ231</td><td>1</td><td>30 W</td><td>30 W</td></tr>`;
+  if(cfg.powerSeq&&CONF_ACCESSORIES[cfg.powerSeq])h+=`<tr><td>Power Sequencer</td><td>${escapeHtml(cfg.powerSeq)}</td><td>1</td><td>${CONF_ACCESSORIES[cfg.powerSeq].power} W</td><td>${CONF_ACCESSORIES[cfg.powerSeq].power} W</td></tr>`;
+  if(cableLen>0)h+=`<tr><td>Conference Trunk Cable (incl. 15% slack)</td><td>CAT5e / Shielded Trunk</td><td>${cableLen} m</td><td>—</td><td>—</td></tr>`;
+  h+=`<tr class="tot"><td colspan="4">Total Amplifier Rated Power</td><td>${totAmpPwr} W</td></tr>
+    </tbody></table>
+    <div class="sig-box"><div class="sig">Prepared By: ${escapeHtml(cfg.engName)} · Motivity AI v9.5</div><div class="sig">Client Approval: ${escapeHtml(cfg.clientName)}</div></div>
+  </div>`;
+
+  $('reportContent').innerHTML=h;
+  $('reportModal').style.display='block';
+  drawReportBandChart(rtBands,ac.worstSplBands||calcSPLBands(0,0,cfg,rtBands,rBands).bands);
+  drawReportDistChart(cfg,rtBands,rBands);
 }
+
+function drawReportBandChart(rtBands,splBands){
+  const c=$('repBandChart');if(!c)return;
+  const g=c.getContext('2d'),w=c.width,h=c.height,padL=56,padR=56,padT=38,padB=38;
+  g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
+  g.fillStyle='#0f172a';g.font='bold 13px Cairo';g.textAlign='left';
+  g.fillText('Frequency Response: SPL (dB, Left Axis) & RT60 (s, Right Axis)',padL,20);
+
+  const plotW=w-padL-padR,plotH=h-padT-padB;
+  g.strokeStyle='#e2e8f0';g.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=padT+(plotH*i)/4;
+    g.beginPath();g.moveTo(padL,y);g.lineTo(w-padR,y);g.stroke();
+    g.fillStyle='#0284c7';g.font='bold 10px JetBrains Mono';g.textAlign='right';
+    g.fillText(Math.round(105-i*10),padL-8,y+4);
+    g.fillStyle='#e11d48';g.textAlign='left';
+    g.fillText((2.0-i*0.5).toFixed(1)+'s',w-padR+8,y+4);
+  }
+
+  const stepX=plotW/(BANDS.length-1);
+  g.strokeStyle='#0284c7';g.lineWidth=2.5;g.beginPath();
+  BANDS.forEach((f,i)=>{
+    const x=padL+i*stepX,val=clamp(splBands[f]||80,65,105),y=padT+((105-val)/40)*plotH;
+    if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
+  });
+  g.stroke();
+
+  g.strokeStyle='#e11d48';g.lineWidth=2.5;g.beginPath();
+  BANDS.forEach((f,i)=>{
+    const x=padL+i*stepX,val=clamp(rtBands[f]||1,0,2),y=padT+((2.0-val)/2.0)*plotH;
+    if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
+  });
+  g.stroke();
+
+  BAND_LABELS.forEach((lbl,i)=>{
+    const x=padL+i*stepX;
+    g.fillStyle='#334155';g.font='bold 10px JetBrains Mono';g.textAlign='center';
+    g.fillText(lbl,x,h-14);
+  });
+}
+
+function drawReportDistChart(cfg,rtBands,rBands){
+  const c=$('repDistChart');if(!c)return;
+  const g=c.getContext('2d'),w=c.width,h=c.height,padL=56,padR=24,padT=38,padB=38;
+  g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
+  g.fillStyle='#0f172a';g.font='bold 13px Cairo';g.textAlign='left';
+  g.fillText('Centerline SPL Profile from Front Stage to Rear of Hall (m)',padL,20);
+
+  const plotW=w-padL-padR,plotH=h-padT-padB;
+  const samples=24,pts=[];
+  for(let i=0;i<=samples;i++){
+    const t=i/samples,y=-cfg.W/2+t*cfg.W;
+    const res=calcSPLBands(0,y,cfg,rtBands,rBands);
+    const spl=10*Math.log10(BANDS.reduce((acc,f)=>acc+Math.pow(10,res.bands[f]/10),0)/7);
+    pts.push({d:(t*cfg.W).toFixed(1),spl});
+  }
+  g.strokeStyle='#e2e8f0';g.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=padT+(plotH*i)/4;
+    g.beginPath();g.moveTo(padL,y);g.lineTo(w-padR,y);g.stroke();
+    g.fillStyle='#475569';g.font='bold 10px JetBrains Mono';g.textAlign='right';
+    g.fillText(Math.round(105-i*10)+' dB',padL-8,y+4);
+  }
+  g.strokeStyle='#16a34a';g.lineWidth=2.5;g.beginPath();
+  pts.forEach((p,i)=>{
+    const x=padL+(i/samples)*plotW,y=padT+((105-clamp(p.spl,65,105))/40)*plotH;
+    if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
+  });
+  g.stroke();
+
+  [0,0.25,0.5,0.75,1].forEach(frac=>{
+    const idx=Math.round(frac*samples),x=padL+frac*plotW;
+    g.fillStyle='#334155';g.font='bold 10px JetBrains Mono';g.textAlign='center';
+    g.fillText(pts[idx].d+'m',x,h-14);
+  });
+}
+
+function exportReportCSV(){
+  const cfg=readConfig();
+  const ws=getWallSpeakers(cfg),cs=getCeilSpeakers(cfg),subs=getSubSpeakers(cfg);
+  const wCount=cfg.wallEnabled?ws.length:0,cCount=cfg.ceilEnabled?cs.length:0,sCount=cfg.subEnabled?subs.length:0;
+  const host=CONF_HOSTS[cfg.confHost]||{},chair=CONF_CHAIRS[cfg.confChair]||{},delegate=CONF_DELEGATES[cfg.confDelegate]||{};
+  const rows=[['Category','Item','Model','Qty','Unit Power (W)','Total Power (W)']];
+  if(cfg.wallEnabled)rows.push(['Audio','Wall Speaker',cfg.wallSpk.name,wCount,cfg.wallSpk.pwr,cfg.wallSpk.pwr*wCount]);
+  if(cfg.ceilEnabled)rows.push(['Audio','Ceiling Speaker',cfg.ceilSpk.name,cCount,cfg.ceilSpk.pwr,cfg.ceilSpk.pwr*cCount]);
+  if(cfg.subEnabled&&sCount>0)rows.push(['Audio','Subwoofer',cfg.subSpk.name,sCount,cfg.subSpk.pwr,cfg.subSpk.pwr*sCount]);
+  rows.push(['Conference','Host',host.name||'',1,host.power||0,host.power||0]);
+  if(cfg.cQty>0)rows.push(['Conference','Chairman Unit',chair.name||'',cfg.cQty,chair.power||0,(chair.power||0)*cfg.cQty]);
+  if(cfg.dQty>0)rows.push(['Conference','Delegate Unit',delegate.name||'',cfg.dQty,delegate.power||0,(delegate.power||0)*cfg.dQty]);
+  if(cfg.confMixer&&CONF_ACCESSORIES[cfg.confMixer])rows.push(['Audio','Mixer',cfg.confMixer,1,CONF_ACCESSORIES[cfg.confMixer].power,CONF_ACCESSORIES[cfg.confMixer].power]);
+  if(cfg.audioDSP&&CONF_ACCESSORIES[cfg.audioDSP])rows.push(['Audio','DSP',cfg.audioDSP,1,CONF_ACCESSORIES[cfg.audioDSP].power,CONF_ACCESSORIES[cfg.audioDSP].power]);
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`BOM_${sanitizeFilePart(cfg.projName,'motivity')}.csv`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function closeReport(){$('reportModal').style.display='none';}
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   12. INITIALIZATION & EVENTS (INCLUDING TWO-FINGER TOUCH ROTATION)
+   12. INITIALIZATION & TOUCH / POINTER / KEYBOARD LISTENERS
    ═══════════════════════════════════════════════════════════════════════════ */
-function init(){
-  canvas=$('mainCanvas');ctx=canvas.getContext('2d');vArea=$('vArea');
-  if(!canvas||!ctx||!vArea){showError('Canvas Error','Initialization failed');return;}
-  populateHosts();resizeCanvas();updateKPI();pushHistory();
+window.addEventListener('DOMContentLoaded',()=>{
+  try{
+    canvas=$('mainCanvas');ctx=canvas.getContext('2d');vArea=$('vArea');
+    isMobile=isMobileNow();
+    populateHosts();resizeCanvas();updateKPI();pushHistory();
+    if(isMobile){
+      const sb=$('sidebar'),tg=sb.querySelector('.sidebar-toggle');
+      if(tg)tg.textContent='☰';
+      const hb=$('hintBar');if(hb)hb.innerHTML='📱 <b>1 Finger</b> Pan/Move · <b>2 Fingers</b> Rotate · <b>Pinch</b> Zoom';
+    }
+    const debouncedKPI=debounce(()=>{heatmapKey='';updateKPI();markDirty();pushHistory();},120);
+    for(const el of document.querySelectorAll('input,select')){
+      if(el.id==='importJsonInput')continue;
+      const ev=(el.type==='checkbox'||el.tagName==='SELECT')?'change':'input';
+      el.addEventListener(ev,()=>{
+        if(el.id==='confMode')populateHosts();
+        if(el.id==='podiumRot'&&dragPositions.stage){dragPositions.stage.rot=(parseFloat(el.value)||0)*Math.PI/180;syncTouchActionBar();}
+        if(el.id==='screenRot'&&dragPositions.screen){dragPositions.screen.rot=(parseFloat(el.value)||0)*Math.PI/180;syncTouchActionBar();}
+        markDirty();debouncedKPI();
+      });
+    }
 
-  let pinchDist=null,pinchAngle=null,panStart=null;
-  canvas.addEventListener('pointerdown',e=>{
-    if(view3D.enabled)return;
-    const hit=hitTest(e.clientX,e.clientY);
-    if(hit){startDrag(hit,e.clientX,e.clientY,e.shiftKey);return;}
-    selectObject(null);
-    isPanning=true;startX=e.clientX-offsetX;startY=e.clientY-offsetY;vArea.style.cursor='grabbing';
-  });
+    let activeTouches=new Map(),pinchStartDist=0,pinchStartZoom=1,twoFingerRotate=false,twoFingerStartAng=0;
+    const getTouchDist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+    const getTouchAng=(a,b)=>Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX);
 
-  canvas.addEventListener('pointermove',e=>{
-    if(view3D.enabled)return;
-    if(dragState.active){const w=screenToWorld(e.clientX,e.clientY);performDrag(w.x,w.y,e.ctrlKey);return;}
-    if(isPanning){offsetX=e.clientX-startX;offsetY=e.clientY-startY;needsRedraw=true;return;}
-    updateHover(e);updateCursor(e);
-  });
-
-  const endPointer=()=>{if(dragState.active)endDrag();if(isPanning){isPanning=false;vArea.style.cursor='';}};
-  canvas.addEventListener('pointerup',endPointer);
-  canvas.addEventListener('pointercancel',endPointer);
-  canvas.addEventListener('pointerleave',endPointer);
-
-  const getTouchAngle=(t0,t1)=>Math.atan2(t1.clientY-t0.clientY,t1.clientX-t0.clientX);
-  canvas.addEventListener('touchstart',e=>{
-    if(view3D.enabled)return;
-    if(e.touches.length===2){
-      isPanning=false;
-      const dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;
-      pinchDist=Math.hypot(dx,dy);
-      pinchAngle=getTouchAngle(e.touches[0],e.touches[1]);
-      if(selectedObj){
-        dragState.active=true;dragState.type=selectedObj.type;dragState.index=selectedObj.index;dragState.key=selectedObj.key;
-        dragState.rotating=true;
+    canvas.addEventListener('touchstart',e=>{
+      if(view3D.enabled)return;
+      for(const t of e.changedTouches)activeTouches.set(t.identifier,{clientX:t.clientX,clientY:t.clientY});
+      if(activeTouches.size===1){
+        const t=e.touches[0];
+        const hit=hitTest(t.clientX,t.clientY);
+        if(hit){e.preventDefault();startDrag(hit,t.clientX,t.clientY,false);}
+        else{
+          if(selectedObj){selectedObj=null;syncTouchActionBar();markDirty();}
+          isPanning=true;startX=t.clientX-offsetX;startY=t.clientY-offsetY;
+        }
+      }else if(activeTouches.size===2){
+        e.preventDefault();
+        const pts=[...activeTouches.values()];
+        pinchStartDist=Math.max(10,getTouchDist(pts[0],pts[1]));
+        pinchStartZoom=zoom;
+        if(selectedObj){
+          twoFingerRotate=true;
+          twoFingerStartAng=getTouchAng(pts[0],pts[1]);
+          isPanning=false;dragState.active=false;
+        }else{
+          isPanning=true;
+          startX=((pts[0].clientX+pts[1].clientX)/2)-offsetX;
+          startY=((pts[0].clientY+pts[1].clientY)/2)-offsetY;
+        }
       }
-    }else if(e.touches.length===1){
-      panStart={x:e.touches[0].clientX,y:e.touches[0].clientY,ox:offsetX,oy:offsetY};
-    }
-  },{passive:true});
+    },{passive:false});
 
-  canvas.addEventListener('touchmove',e=>{
-    if(view3D.enabled)return;
-    if(e.touches.length===2&&pinchDist!==null){
-      e.preventDefault();
-      const dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;
-      const nd=Math.hypot(dx,dy);
-      if(nd>10){zoom=clamp(zoom*(nd/pinchDist),0.3,4);pinchDist=nd;needsRedraw=true;}
-      const na=getTouchAngle(e.touches[0],e.touches[1]);
-      if(pinchAngle!==null&&selectedObj){
-        let delta=na-pinchAngle;
-        if(delta>Math.PI)delta-=Math.PI*2;
-        if(delta<-Math.PI)delta+=Math.PI*2;
-        rotateSelectedBy(delta*180/Math.PI);
-        pinchAngle=na;
+    canvas.addEventListener('touchmove',e=>{
+      if(view3D.enabled)return;
+      for(const t of e.changedTouches)activeTouches.set(t.identifier,{clientX:t.clientX,clientY:t.clientY});
+      if(activeTouches.size>=2){
+        e.preventDefault();
+        const pts=[...activeTouches.values()];
+        const d=getTouchDist(pts[0],pts[1]);
+        zoom=clamp(pinchStartZoom*(d/pinchStartDist),0.3,4);
+        if(twoFingerRotate&&selectedObj){
+          const curAng=getTouchAng(pts[0],pts[1]);
+          const deltaDeg=(curAng-twoFingerStartAng)*180/Math.PI;
+          twoFingerStartAng=curAng;
+          rotateSelectedBy(deltaDeg);
+          return;
+        }
+        if(isPanning){
+          const mx=(pts[0].clientX+pts[1].clientX)/2,my=(pts[0].clientY+pts[1].clientY)/2;
+          offsetX=mx-startX;offsetY=my-startY;
+        }
+        markDirty();return;
       }
-    }else if(e.touches.length===1&&panStart&&!dragState.active){
-      const dx=e.touches[0].clientX-panStart.x,dy=e.touches[0].clientY-panStart.y;
-      if(Math.hypot(dx,dy)>8){offsetX=panStart.ox+dx;offsetY=panStart.oy+dy;needsRedraw=true;}
-    }
-  },{passive:false});
+      if(activeTouches.size===1){
+        const t=e.touches[0];
+        if(dragState.active){e.preventDefault();const w=screenToWorld(t.clientX,t.clientY);performDrag(w.x,w.y,false);}
+        else if(isPanning){offsetX=t.clientX-startX;offsetY=t.clientY-startY;markDirty();}
+      }
+    },{passive:false});
 
-  canvas.addEventListener('touchend',e=>{
-    if(e.touches.length<2){
-      pinchDist=null;pinchAngle=null;
-      if(dragState.rotating)endDrag();
-    }
-    if(e.touches.length===0)panStart=null;
-  });
+    const onTouchEnd=e=>{
+      for(const t of e.changedTouches)activeTouches.delete(t.identifier);
+      if(activeTouches.size<2){twoFingerRotate=false;}
+      if(activeTouches.size===0){endDrag();isPanning=false;}
+    };
+    canvas.addEventListener('touchend',onTouchEnd);
+    canvas.addEventListener('touchcancel',onTouchEnd);
 
-  canvas.addEventListener('wheel',e=>{
-    if(view3D.enabled)return;
-    e.preventDefault();
-    const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
-    const cx=r.width/2+offsetX,cy=r.height/2+offsetY;
-    const prev=zoom;zoom=clamp(zoom*(e.deltaY>0?0.9:1.1),0.3,4);
-    offsetX=mx-(mx-cx)*(zoom/prev)-r.width/2;offsetY=my-(my-cy)*(zoom/prev)-r.height/2;
-    needsRedraw=true;
-  },{passive:false});
-
-  document.addEventListener('keydown',e=>{
-    if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
-    if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteHovered();}
-    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)redo();else undo();}
-    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();}
-    else if(e.key==='Escape'&&$('reportModal').style.display==='block')$('reportModal').style.display='none';
-    else if(selectedObj&&(e.key==='['||e.key===']')){rotateSelectedBy(e.key==='['?-15:15);}
-  });
-
-  const debouncedSync=debounce(()=>{updateKPI();markDirty();pushHistory();},120);
-  document.querySelectorAll('input,select').forEach(el=>{
-    el.addEventListener('change',()=>{
-      if(el.id==='confMode')populateHosts();
-      if(el.id==='confChair')onHostChange();
-      if(el.id==='podiumRot'&&dragPositions.stage){dragPositions.stage.rot=(parseFloat(el.value)||0)*Math.PI/180;syncTouchActionBar();}
-      if(el.id==='screenRot'&&dragPositions.screen){dragPositions.screen.rot=(parseFloat(el.value)||0)*Math.PI/180;syncTouchActionBar();}
-      heatmapKey='';updateKPI();markDirty();pushHistory();
+    canvas.addEventListener('mousedown',e=>{
+      if(e.button!==0||view3D.enabled)return;
+      const hit=hitTest(e.clientX,e.clientY);
+      if(hit){startDrag(hit,e.clientX,e.clientY,e.shiftKey);return;}
+      if(selectedObj){selectedObj=null;syncTouchActionBar();markDirty();}
+      isPanning=true;startX=e.clientX-offsetX;startY=e.clientY-offsetY;vArea.style.cursor='grabbing';
     });
-    if(el.type==='number'||el.type==='text')el.addEventListener('input',debouncedSync);
-  });
-
-  window.addEventListener('resize',()=>{isMobile=isMobileNow();resizeCanvas();markDirty();});
-  requestAnimationFrame(loop);
-}
-window.addEventListener('DOMContentLoaded',init);
+    window.addEventListener('mousemove',e=>{
+      if(view3D.enabled)return;
+      if(dragState.active){const w=screenToWorld(e.clientX,e.clientY);performDrag(w.x,w.y,e.ctrlKey);return;}
+      if(isPanning){offsetX=e.clientX-startX;offsetY=e.clientY-startY;markDirty();return;}
+      updateHover(e);updateCursor(e);
+    });
+    window.addEventListener('mouseup',()=>{endDrag();if(isPanning){isPanning=false;vArea.style.cursor='';}});
+    canvas.addEventListener('wheel',e=>{
+      if(view3D.enabled)return;
+      e.preventDefault();
+      const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+      const oz=zoom;zoom=clamp(zoom*(e.deltaY>0?0.9:1.1),0.3,4);
+      const cx=r.width/2+offsetX,cy=r.height/2+offsetY;
+      offsetX-=(mx-cx)*(zoom/oz-1);offsetY-=(my-cy)*(zoom/oz-1);
+      markDirty();
+    },{passive:false});
+    window.addEventListener('keydown',e=>{
+      if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){e.preventDefault();undo();}
+      else if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y')||((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='z')){e.preventDefault();redo();}
+      else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteHovered();}
+      else if(e.key==='r'||e.key==='R'){if(selectedObj)rotateSelectedBy(15);else resetPositions();}
+    });
+    window.addEventListener('resize',()=>{isMobile=isMobileNow();resizeCanvas();markDirty();});
+    requestAnimationFrame(loop);
+  }catch(e){showError('Init Error',e.message);}
+});
 </script>
 </body>
 </html>
