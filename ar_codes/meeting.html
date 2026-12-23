@@ -477,7 +477,7 @@ window.addEventListener('error',e=>showError('خطأ',e.message+' @ '+(e.filenam
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){if(typeof r==='number')r=[r,r,r,r];this.moveTo(x+r[0],y);this.lineTo(x+w-r[1],y);this.quadraticCurveTo(x+w,y,x+w,y+r[1]);this.lineTo(x+w,y+h-r[2]);this.quadraticCurveTo(x+w,y+h,x+w-r[2],y+h);this.lineTo(x+r[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-r[3]);this.lineTo(x,y+r[0]);this.quadraticCurveTo(x,y,x+r[0],y);this.closePath();return this};
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   1. قاعدة البيانات الهندسية (SPEAKERS, MATERIALS, CONFERENCE)
+‎   1. قاعدة البيانات الهندسية (SPEAKERS, MATERIALS, CONFERENCE)
    ═══════════════════════════════════════════════════════════════════════════ */
 const BANDS=[125,250,500,1000,2000,4000,8000];
 const BAND_LABELS=['125Hz','250Hz','500Hz','1kHz','2kHz','4kHz','8kHz'];
@@ -565,7 +565,7 @@ const CONF_ACCESSORIES={
 };
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   2. إدارة الحالة (STATE, SELECTION & HISTORY)
+‎   2. إدارة الحالة (STATE, SELECTION & HISTORY)
    ═══════════════════════════════════════════════════════════════════════════ */
 const PXM=25;
 let zoom=1,offsetX=0,offsetY=0,isPanning=false,startX=0,startY=0;
@@ -618,7 +618,7 @@ function calcRoomModes(L,W,H){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   3. منطق القاعة المدرجة (TIERED AUDITORIUM ENGINE)
+‎   3. منطق القاعة المدرجة (TIERED AUDITORIUM ENGINE)
    ═══════════════════════════════════════════════════════════════════════════ */
 function getTierInfoAtY(y,cfg){
   if(!cfg.tieredEnabled)return {isTiered:false,rowIndex:0,stepRise:0,earH:cfg.earH,floorRise:0};
@@ -675,7 +675,7 @@ function calcTierLineOfSight(cfg){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   4. المحرك الصوتي ثلاثي الأبعاد مع التوهين خارج المحور والمدرج
+‎   4. المحرك الصوتي ثلاثي الأبعاد مع التوهين خارج المحور والمدرج
    ═══════════════════════════════════════════════════════════════════════════ */
 function calcOffAxisAttenuation(dx,dy,dz,aimYaw,aimPitch,hAngleDeg,vAngleDeg,bandIdx){
   const r=Math.hypot(dx,dy,dz);
@@ -893,7 +893,7 @@ function analyzeAcoustics(cfg,gridRes=14){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   5. هندسة القاعة والأثاث والمعدات + اصطفاف الصفوف والسعة والفائض
+‎   5. هندسة القاعة والأثاث والمعدات + اصطفاف الصفوف والسعة والفائض
    ═══════════════════════════════════════════════════════════════════════════ */
 function getRoomPolygon(cfg){
   const L=cfg.L,W=cfg.W;
@@ -1341,7 +1341,7 @@ function calcActualCableLength(cfg){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   6. التفاعل والسحب وتدوير المنصة والشاشة على الهاتف والكمبيوتر
+‎   6. التفاعل والسحب وتدوير المنصة والشاشة على الهاتف والكمبيوتر
    ═══════════════════════════════════════════════════════════════════════════ */
 function getObjRotationDeg(obj){
   const cfg=readConfig();
@@ -1569,7 +1569,7 @@ function updateHover(e){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   7. التحذيرات و KPI ومنطق الاجتماعات
+‎   7. التحذيرات و KPI ومنطق الاجتماعات
    ═══════════════════════════════════════════════════════════════════════════ */
 function pushWarn(level,text,ttl=0){
   const id=Date.now()+Math.random();
@@ -1755,7 +1755,7 @@ function updateKPI(){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   8. الرسم ثنائي الأبعاد (2D CANVAS + TIERED LINES + OVERFLOW HIGHLIGHT)
+‎   8. الرسم ثنائي الأبعاد (2D CANVAS + TIERED LINES + OVERFLOW HIGHLIGHT)
    ═══════════════════════════════════════════════════════════════════════════ */
 function resizeCanvas(){
   if(!vArea||!canvas)return;
@@ -2298,7 +2298,7 @@ function drawGaugeCircle(cx,cy,r,g,isMob){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   9. محرك THREE.JS ثلاثي الأبعاد (3D TIERED STEPS + RAYCASTER + TOUCH)
+‎   9. محرك THREE.JS ثلاثي الأبعاد (3D TIERED STEPS + RAYCASTER + TOUCH)
    ═══════════════════════════════════════════════════════════════════════════ */
 let threeRenderer=null,threeScene=null,threeCamera=null,threeRoomGrp=null,threeInitialized=false;
 const threeCamState={theta:-0.65,phi:0.88,radius:28,target:new THREE.Vector3(0,1.5,0)};
@@ -2665,7 +2665,7 @@ function toggle3D(){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   10. حلقة الرسم والتفاعل والحفظ والاستيراد والتصدير
+‎   10. حلقة الرسم والتفاعل والحفظ والاستيراد والتصدير
    ═══════════════════════════════════════════════════════════════════════════ */
 let errCount=0;
 function safeRender(){try{render();errCount=0;}catch(err){errCount++;console.error('❌',err);if(errCount<=3)showError('خطأ في الرسم',err.message);}}
@@ -2858,7 +2858,7 @@ function handleProjectJSONFile(event){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   11. التقرير الهندسي الشامل + الرسوم البيانية + التصدير والطباعة
+‎   11. التقرير الهندسي الشامل + الرسوم البيانية + التصدير والطباعة
    ═══════════════════════════════════════════════════════════════════════════ */
 function generateReport(){
   const cfg=readConfig();
@@ -3052,7 +3052,7 @@ function exportReportHTML(){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   12. التهيئة وربط الأحداث
+‎   12. التهيئة وربط الأحداث
    ═══════════════════════════════════════════════════════════════════════════ */
 let activeTouches=new Map(),pinchStartDist=0,pinchStartZoom=1,twoFingerRotStart=0,twoFingerObjStartRot=0;
 function bindEvents(){
@@ -3159,5 +3159,105 @@ function init(){
 }
 window.addEventListener('DOMContentLoaded',init);
 </script>
+<script>
+(()=>{
+getTierInfoAtY=function(y,c){
+  const start=-c.W/2+(c.tierStartOffset||3.5);
+  const row=(!c.tieredEnabled||y<start-0.01)?0:clamp(Math.floor((y-start)/(c.rowSpacing||1.05)+0.001)+1,1,c.tierRows||8);
+  const rise=row*(c.tierStep||0.18);
+  return {isTiered:!!c.tieredEnabled,rowIndex:row,stepRise:rise,floorRise:rise,earH:c.earH+rise};
+};
+const clarity=(t,def)=>(rt,r,dc)=>{if(r<0.1)return def;const late=Math.exp(-13.8*t/rt);return 10*Math.log10(((dc/r)**2+1-late)/late);};
+calcC50=clarity(0.05,15);calcC80=clarity(0.08,20);
+calcSPLBands=function(x,y,cfg,rt,R,opt){
+  const src=opt||buildSpeakerSources(cfg),ear=earHAt(x,y,cfg),sum=BANDS.map(()=>0);
+  let min=Infinity,max=0;
+  for(const s of src){
+    const dx=x-s.x,dy=y-s.y,dz=ear-s.z,r=Math.max(0.5,Math.hypot(dx,dy,dz)),ms=r/SPEED_OF_SOUND*1000;
+    min=Math.min(min,ms);max=Math.max(max,ms);
+    BANDS.forEach((f,i)=>{
+      const L=s.spec.spl[i]+10*Math.log10(s.spec.pwr);
+      const off=s.type==='sub'?0:calcOffAxisAttenuation(dx,dy,dz,s.yaw,s.pitch,s.spec.angle,s.spec.vAngle||s.spec.angle,i);
+      const direct=L-20*Math.log10(r)-off;
+      const rev=L+11-10*Math.log10(s.spec.q)+10*Math.log10(4/Math.max(0.1,R[f]));
+      sum[i]+=10**(direct/10)+10**(rev/10);
+    });
+  }
+  const bands={};BANDS.forEach((f,i)=>bands[f]=sum[i]>0?10*Math.log10(sum[i]):0);
+  return {bands,delaySpread:src.length>1?max-min:0,minArrival:src.length?min:0};
+};
+const oScreen=drawScreen;drawScreen=(c,s)=>oScreen({...c,screenH:0.3},s);
+const oHit=hitTest;hitTest=(x,y)=>{const rc=readConfig;readConfig=()=>({...rc(),screenH:0.3});try{return oHit(x,y);}finally{readConfig=rc;}};
+const bags={wallSpk:'wall',ceilSpk:'ceil',unit:'units',camera:'cameras',subSpk:'sub'};
+const posOf=(t,k,i)=>t==='stage'||t==='screen'?dragPositions[t]:dragPositions[bags[t]]?.[t==='unit'||t==='camera'?i:k];
+let g=null;
+const oStart=startDrag;startDrag=(hit,cx,cy,rot)=>{
+  const snap=JSON.stringify(dragPositions),p=screenToWorld(cx,cy);
+  oStart(hit,cx,cy,rot);
+  g={snap,p,moved:false,base:posOf(hit.type,hit.key,hit.index)?.rot||0,a:dragState.startAngle};
+};
+const oDrag=performDrag;performDrag=(x,y,ctrl)=>{
+  if(!dragState.active||!g)return;
+  if(!g.moved&&Math.hypot(x-g.p.x,y-g.p.y)*zoom*PXM<5)return;
+  g.moved=true;
+  if(!dragState.rotating)return oDrag(x,y,ctrl);
+  let r=g.base+Math.atan2(y-dragState.objY,x-dragState.objX)-g.a;
+  if(ctrl)r=Math.round(r/(Math.PI/12))*(Math.PI/12);
+  const o=posOf(dragState.type,dragState.key,dragState.index);if(!o)return;
+  o.rot=r;
+  const inp={stage:'podiumRot',screen:'screenRot'}[dragState.type];
+  if(inp)$(inp).value=Math.round(r*180/Math.PI%360);
+  syncTouchActionBar();heatmapKey='';markDirty();
+};
+const oEnd=endDrag;endDrag=()=>{
+  if(dragState.active&&g&&!g.moved)Object.assign(dragPositions,JSON.parse(g.snap));
+  oEnd();g=null;
+};
+const oRot=rotateSelectedBy;rotateSelectedBy=d=>{
+  d=((d+540)%360)-180;
+  if(selectedObj?.type!=='unit')return oRot(d);
+  const i=selectedObj.index,u=getConfUnits(readConfig())[i];if(!u)return;
+  dragPositions.units[i]={x:u.x,y:u.y,rot:u.rot+d*Math.PI/180};
+  markDirty();pushHistory();
+};
+const oGet=getState;getState=()=>({...oGet(),_drag:JSON.stringify(dragPositions)});
+applyState=s=>{
+  const set=id=>{const el=$(id);if(el&&id in s){el.type==='checkbox'?el.checked=!!s[id]:el.value=s[id];}};
+  Object.keys(s).forEach(set);
+  if(s._drag)Object.assign(dragPositions,JSON.parse(s._drag));
+  populateHosts();set('confHost');onHostChange();set('confChair');onHostChange();set('confDelegate');
+  heatmapKey='';updateKPI();markDirty();
+};
+autoRecommend=()=>{
+  const n=(+$('cQty').value||0)+(+$('dQty').value||0),m=$('confMode').value;
+  const [h,c,d]=n>256?['G-T50','G-T53W','G-T54W']
+    :m==='wireless'?['G-W40','G-T40C','G-T40D']
+    :m==='voting'?['G-S40','G-T45','G-T46']
+    :m==='premium'?['G-S40','G-T53','G-T54']
+    :m==='camera'&&n<=60?['MT2000S','MT880VC','MT880VD']
+    :n<=20?['MT1000S','MT380VC','MT380VD']
+    :n<=60?['MT1000S','MT880VC','MT880VD']
+    :n<=120?['G-T40','G-T51','G-T52']:['G-S30','G-T53','G-T54'];
+  const pick=(id,v)=>{const el=$(id);if(![...el.options].some(o=>o.value===v))el.add(new Option(v,v));el.value=v;};
+  pick('confHost',h);onHostChange();pick('confChair',c);onHostChange();pick('confDelegate',d);
+  updateKPI();markDirty();pushHistory();pushWarn('ok',`✅ ${h} + ${c}`,4000);
+};
+const oRep=generateReport;generateReport=()=>{
+  const was=view3D.enabled;view3D.enabled=false;
+  try{oRep();}finally{view3D.enabled=was;}
+  $('reportContent').querySelectorAll('canvas').forEach(c=>{const i=new Image();i.src=c.toDataURL();i.style.maxWidth='100%';c.replaceWith(i);});
+};
+let sig='';const oHeat=drawHeat;drawHeat=(c,...a)=>{
+  const k=[c.roomShape,c.cQty,c.dQty,c.rowSpacing].join();
+  if(k!==sig){sig=k;heatmapKey='';}
+  oHeat(c,...a);
+};
+addEventListener('DOMContentLoaded',()=>{
+  $('confMode').addEventListener('change',()=>{populateHosts();markDirty();});
+  $('confChair').addEventListener('change',()=>{onHostChange();markDirty();});
+});
+})();
+</script>
+
 </body>
 </html>
