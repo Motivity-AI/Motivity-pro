@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e14">
-<title>موتيفيتي - نظام تصميم الحدائق الصوتية</title>
+<title>التصميم الصوتي - مخطط الأنظمة الصوتية الخارجية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -37,8 +37,8 @@ body{
 .sidebar::-webkit-scrollbar-thumb{background:#30363d;border-radius:4px}
 
 .brand{text-align:center;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #222}
-.brand h1{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--red)}
-.brand p{font-size:9.5px;color:#666;letter-spacing:4px;margin-top:4px}
+.brand h1{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--red)}
+.brand p{font-size:9.5px;color:#666;letter-spacing:3px;margin-top:4px}
 
 .box{background:rgba(33,38,45,.7);backdrop-filter:blur(8px);padding:16px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(56,189,248,.12);transition:.3s}
 .box:hover{border-color:rgba(56,189,248,.3)}
@@ -218,7 +218,7 @@ tr:nth-child(even) td{background:#fafbfc}
   .toolbar button{width:36px;height:36px}
   .toolbar{gap:3px}
   .hint-bar{font-size:10px;padding:6px 10px}
-  .brand h1{font-size:22px}
+  .brand h1{font-size:18px}
 }
 canvas{touch-action:none}
 
@@ -239,22 +239,22 @@ canvas{touch-action:none}
   <button id="closeSide" onclick="closeSidebar()" aria-label="إغلاق">✖</button>
 
   <div class="brand">
-    <h1>موتيفيتي</h1>
-    <p>نظام تصميم الحدائق الصوتية</p>
+    <h1>التصميم الصوتي</h1>
+    <p>نظام الصوت الخارجي</p>
   </div>
 
   <div class="box">
     <h3>🌍 نوع الموقع</h3>
     <label>اختر نوع الحديقة / الموقع</label>
     <select id="park_type" onchange="onChange()">
-      <option value="public_park">🌳 حديقة عامة — زعبيل</option>
-      <option value="zoo">🦁 حديقة حيوانات — دبي سفاري</option>
-      <option value="waterpark">🌊 حديقة مائية — أكوافينتشر</option>
-      <option value="botanical">🌺 حديقة نباتية — المعجزات</option>
-      <option value="sports">🏃 ممر رياضي — شاطئ الطائرة</option>
-      <option value="mall">🛍️ محيط تجاري — دبي مول</option>
-      <option value="family">🎪 منتزه عائلي — القرية العالمية</option>
-      <option value="resort">🏨 منتجع — أتلانتس</option>
+      <option value="public_park">🌳 حديقة عامة</option>
+      <option value="zoo">🦁 حديقة حيوانات</option>
+      <option value="waterpark">🌊 حديقة مائية</option>
+      <option value="botanical">🌺 حديقة نباتية</option>
+      <option value="sports">🏃 ممر رياضي</option>
+      <option value="mall">🛍️ محيط تجاري</option>
+      <option value="family">🎪 منتزه عائلي</option>
+      <option value="resort">🏨 منتجع فندقي</option>
     </select>
     <label>الطول الإجمالي للمسار (متر)</label>
     <input type="number" id="area_len" value="100" min="5" max="500" oninput="onChange()">
@@ -264,8 +264,8 @@ canvas{touch-action:none}
     <h3>🔊 تكوين الأجهزة</h3>
     <label>موديل السماعة</label>
     <select id="model_select" onchange="onChange()">
-      <option value="AG-601">AG-601 فطرية · 30 واط · IP66</option>
-      <option value="AG-801">AG-801 صخرية · 50 واط · IP66</option>
+      <option value="M30">M30 فطرية · 30 واط · IP66</option>
+      <option value="R50">R50 صخرية · 50 واط · IP66</option>
     </select>
     <label>عدد الوحدات</label>
     <input type="number" id="qty" value="12" min="1" max="40" oninput="onChange()">
@@ -311,11 +311,10 @@ canvas{touch-action:none}
     <div class="rep-header">
       <div>
         <h1>تقرير التحليل الصوتي</h1>
-        <p>موتيفيتي · نظام صوتي خارجي · المرجع MOT-EXT-2026</p>
+        <p>نظام صوتي خارجي</p>
       </div>
       <div class="meta">
         <b>الموقع:</b> <span id="repParkName">—</span><br>
-        <b>المثال المرجعي:</b> <span id="repParkExample">—</span><br>
         <b>التاريخ:</b> <span id="repDate">—</span><br>
         <b>المعيار:</b> IEC 60268-5 / IP66
       </div>
@@ -349,7 +348,7 @@ canvas{touch-action:none}
     </div>
 
     <div class="rep-footer">
-      موتيفيتي للهندسة الصوتية · مخرج هندسي آلي · مطابق لمعيار IEC 60268-5
+      الهندسة الصوتية · مخرج هندسي آلي · مطابق لمعيار IEC 60268-5
     </div>
 
   </div>
@@ -360,16 +359,16 @@ canvas{touch-action:none}
    SPEAKERS
    ═══════════════════════════════════════════════════════════ */
 const SPEAKERS = {
-  'AG-601': { name:'AG-601 الفطرية', watt:30, sens:92, angle:360, cover:6.0 },
-  'AG-801': { name:'AG-801 الصخرية', watt:50, sens:94, angle:360, cover:8.0 }
+  'M30': { name:'M30 الفطرية', watt:30, sens:92, angle:360, cover:6.0 },
+  'R50': { name:'R50 الصخرية', watt:50, sens:94, angle:360, cover:8.0 }
 };
 
 /* ═══════════════════════════════════════════════════════════
-   PARK TYPES  (with Dubai examples + acoustic profiles)
+   PARK TYPES (عامة)
    ═══════════════════════════════════════════════════════════ */
 const PARK_TYPES = {
   public_park: {
-    name:'حديقة عامة', example:'حديقة زعبيل - دبي',
+    name:'حديقة عامة',
     terrain:'grass',
     absorption:0.35, bgNoise:55, splTarget:75,
     coverMul:0.86, waveSpeed:0.85,
@@ -377,10 +376,10 @@ const PARK_TYPES = {
     pathColor:'#c9a87c', pathEdge:'#8b6d4c',
     waveRGB:'46,204,113',
     decorMix:{ palms:5, trees:4, bushes:8, flowers:40, rocks:8, benches:6, lamps:8, pools:0, pens:0, tracks:0 },
-    recommended:'AG-601'
+    recommended:'M30'
   },
   zoo: {
-    name:'حديقة حيوانات', example:'دبي سفاري بارك',
+    name:'حديقة حيوانات',
     terrain:'sand',
     absorption:0.30, bgNoise:60, splTarget:70,
     coverMul:0.88, waveSpeed:0.85,
@@ -388,10 +387,10 @@ const PARK_TYPES = {
     pathColor:'#a67c52', pathEdge:'#6b4423',
     waveRGB:'245,158,11',
     decorMix:{ palms:4, trees:6, bushes:10, flowers:20, rocks:12, benches:4, lamps:6, pools:0, pens:3, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   waterpark: {
-    name:'حديقة مائية', example:'أكوافينتشر - أتلانتس دبي',
+    name:'حديقة مائية',
     terrain:'stone',
     absorption:0.15, bgNoise:65, splTarget:80,
     coverMul:0.94, waveSpeed:1.15,
@@ -399,10 +398,10 @@ const PARK_TYPES = {
     pathColor:'#e6c78a', pathEdge:'#a88b5c',
     waveRGB:'56,189,248',
     decorMix:{ palms:8, trees:2, bushes:4, flowers:20, rocks:4, benches:6, lamps:4, pools:3, pens:0, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   botanical: {
-    name:'حديقة نباتية', example:'حديقة المعجزات - دبي',
+    name:'حديقة نباتية',
     terrain:'grass',
     absorption:0.45, bgNoise:45, splTarget:65,
     coverMul:0.82, waveSpeed:0.75,
@@ -410,10 +409,10 @@ const PARK_TYPES = {
     pathColor:'#d4c5a9', pathEdge:'#a09579',
     waveRGB:'132,204,22',
     decorMix:{ palms:4, trees:8, bushes:14, flowers:80, rocks:6, benches:6, lamps:4, pools:1, pens:0, tracks:0 },
-    recommended:'AG-601'
+    recommended:'M30'
   },
   sports: {
-    name:'ممر رياضي', example:'شاطئ الطائرة - دبي',
+    name:'ممر رياضي',
     terrain:'sand',
     absorption:0.25, bgNoise:60, splTarget:78,
     coverMul:0.90, waveSpeed:0.90,
@@ -421,10 +420,10 @@ const PARK_TYPES = {
     pathColor:'#d97706', pathEdge:'#92400e',
     waveRGB:'147,51,234',
     decorMix:{ palms:6, trees:2, bushes:4, flowers:10, rocks:4, benches:8, lamps:10, pools:0, pens:0, tracks:1 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   mall: {
-    name:'محيط تجاري', example:'دبي مول - الساحة الخارجية',
+    name:'محيط تجاري',
     terrain:'stone',
     absorption:0.10, bgNoise:65, splTarget:80,
     coverMul:0.96, waveSpeed:1.10,
@@ -432,10 +431,10 @@ const PARK_TYPES = {
     pathColor:'#b8b8b8', pathEdge:'#7a7a7a',
     waveRGB:'236,240,241',
     decorMix:{ palms:4, trees:0, bushes:0, flowers:4, rocks:0, benches:6, lamps:10, pools:1, pens:0, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   family: {
-    name:'منتزه عائلي', example:'القرية العالمية - دبي',
+    name:'منتزه عائلي',
     terrain:'sand',
     absorption:0.20, bgNoise:65, splTarget:78,
     coverMul:0.92, waveSpeed:1.00,
@@ -443,10 +442,10 @@ const PARK_TYPES = {
     pathColor:'#c9a87c', pathEdge:'#8b6d4c',
     waveRGB:'236,72,153',
     decorMix:{ palms:4, trees:4, bushes:6, flowers:30, rocks:4, benches:8, lamps:12, pools:0, pens:0, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   resort: {
-    name:'منتجع فندقي', example:'أتلانتس النخلة - دبي',
+    name:'منتجع فندقي',
     terrain:'grass',
     absorption:0.30, bgNoise:50, splTarget:70,
     coverMul:0.88, waveSpeed:0.80,
@@ -454,11 +453,10 @@ const PARK_TYPES = {
     pathColor:'#e6d4a9', pathEdge:'#a89b79',
     waveRGB:'56,189,248',
     decorMix:{ palms:10, trees:2, bushes:6, flowers:40, rocks:6, benches:8, lamps:8, pools:2, pens:0, tracks:0 },
-    recommended:'AG-601'
+    recommended:'M30'
   }
 };
 
-/* Terrain texture hints only */
 const TERRAIN = {
   grass: { blade:'#2d6a4f', bladeHi:'#40916c' },
   sand:  { blade:'#bc6c25', bladeHi:'#e9c46a' },
@@ -477,8 +475,8 @@ let dpr = 1;
 
 let state = {
   len:100, qty:12,
-  parkType:'public_park', model:'AG-601',
-  positions: null,          /* null = auto-spaced */
+  parkType:'public_park', model:'M30',
+  positions: null,
   t:0,
   hoverX:null, hoverY:null, hoverSPL:null,
   hoveredSpeaker:-1,
@@ -493,7 +491,6 @@ let heatLayer    = null;
 let heatDirty    = true;
 let lastTime     = 0;
 
-/* Drag state */
 let dragIndex  = -1;
 let dragOffset = {x:0, y:0};
 
@@ -570,17 +567,15 @@ function resizeCanvas(){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   BAKE — Terrain + Decor + Heat (one-time)
+   BAKE — Terrain + Decor + Heat
    ═══════════════════════════════════════════════════════════ */
 function drawPool(tctx, x, y, w, h){
-  /* Deck border */
   tctx.fillStyle = '#c9a87c';
   tctx.beginPath();
   if (tctx.roundRect) tctx.roundRect(x - w/2 - 5, y - h/2 - 5, w + 10, h + 10, 22);
   else tctx.rect(x - w/2 - 5, y - h/2 - 5, w + 10, h + 10);
   tctx.fill();
 
-  /* Water */
   const grad = tctx.createRadialGradient(x, y, 5, x, y, Math.max(w,h)/2);
   grad.addColorStop(0, '#5cb8e6');
   grad.addColorStop(0.7, '#2a8fc9');
@@ -591,7 +586,6 @@ function drawPool(tctx, x, y, w, h){
   else tctx.rect(x - w/2, y - h/2, w, h);
   tctx.fill();
 
-  /* Ripples */
   tctx.strokeStyle = 'rgba(255,255,255,0.28)';
   tctx.lineWidth = 1.2;
   for (let i = 0; i < 3; i++){
@@ -602,14 +596,12 @@ function drawPool(tctx, x, y, w, h){
 }
 
 function drawPen(tctx, x, y, w, h, rng){
-  /* Fence */
   tctx.strokeStyle = '#8b6914';
   tctx.lineWidth = 2.2;
   tctx.setLineDash([6, 4]);
   tctx.strokeRect(x - w/2, y - h/2, w, h);
   tctx.setLineDash([]);
 
-  /* Animal silhouette (oryx-like) */
   const ax = x + (rng() - 0.5) * w * 0.25;
   const ay = y + (rng() - 0.5) * h * 0.25;
   tctx.fillStyle = '#f5f5f5';
@@ -619,7 +611,7 @@ function drawPen(tctx, x, y, w, h, rng){
   tctx.beginPath();
   tctx.arc(ax + 11, ay - 4, 4.5, 0, Math.PI * 2);
   tctx.fill();
-  /* Horns */
+
   tctx.strokeStyle = '#8b6914';
   tctx.lineWidth = 1.5;
   tctx.beginPath();
@@ -628,18 +620,16 @@ function drawPen(tctx, x, y, w, h, rng){
   tctx.moveTo(ax + 11, ay - 7);
   tctx.lineTo(ax + 9, ay - 13);
   tctx.stroke();
-  /* Legs */
+
   tctx.fillStyle = '#e5e5e5';
   tctx.fillRect(ax - 9, ay + 4, 2, 5);
   tctx.fillRect(ax + 6, ay + 4, 2, 5);
 }
 
 function drawTrack(tctx, W, H, pathTop, pathBot){
-  /* Track surface */
   tctx.fillStyle = '#d97706';
   tctx.fillRect(60, pathTop, W - 120, 100);
 
-  /* Lane dividers */
   tctx.strokeStyle = '#fff';
   tctx.lineWidth = 2;
   for (let i = 1; i < 4; i++){
@@ -650,7 +640,6 @@ function drawTrack(tctx, W, H, pathTop, pathBot){
     tctx.stroke();
   }
 
-  /* Edges */
   tctx.strokeStyle = '#92400e';
   tctx.lineWidth = 3;
   tctx.beginPath();
@@ -658,7 +647,6 @@ function drawTrack(tctx, W, H, pathTop, pathBot){
   tctx.moveTo(60, pathBot); tctx.lineTo(W - 60, pathBot);
   tctx.stroke();
 
-  /* Distance marks */
   tctx.fillStyle = 'rgba(255,255,255,0.85)';
   tctx.font = 'bold 9px Cairo';
   tctx.textAlign = 'center';
@@ -682,7 +670,6 @@ function bakeTerrain(){
   const tctx = terrainLayer.getContext('2d');
   tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  /* Background */
   const bg = tctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, P.bgTop);
   bg.addColorStop(1, P.bgBot);
@@ -693,7 +680,6 @@ function bakeTerrain(){
   const pathTop = pathY - 50;
   const pathBot = pathY + 50;
 
-  /* Texture layer */
   if (P.terrain === 'grass'){
     tctx.strokeStyle = T.blade;
     tctx.lineWidth = 1;
@@ -737,7 +723,6 @@ function bakeTerrain(){
     }
   }
 
-  /* Special: pools */
   if (P.decorMix.pools > 0){
     const pp = getPoolPositions(W, H);
     for (let i = 0; i < P.decorMix.pools && i < pp.length; i++){
@@ -745,7 +730,6 @@ function bakeTerrain(){
     }
   }
 
-  /* Special: pens (zoo) */
   if (P.decorMix.pens > 0){
     const penPos = getPenPositions(W, H);
     for (let i = 0; i < P.decorMix.pens && i < penPos.length; i++){
@@ -753,7 +737,6 @@ function bakeTerrain(){
     }
   }
 
-  /* Path or Track */
   if (P.decorMix.tracks > 0){
     drawTrack(tctx, W, H, pathTop, pathBot);
   } else {
@@ -774,7 +757,6 @@ function bakeTerrain(){
     tctx.moveTo(60, pathBot); tctx.lineTo(W - 60, pathBot);
     tctx.stroke();
 
-    /* Pebbles */
     if (decor.pebbles.length){
       tctx.fillStyle = 'rgba(0,0,0,0.15)';
       decor.pebbles.forEach(p => {
@@ -784,15 +766,12 @@ function bakeTerrain(){
   }
 }
 
-/* ───── Enhanced decor drawing ───── */
 function drawPalm(dctx, x, y, size){
-  /* Shadow */
   dctx.beginPath();
   dctx.ellipse(x + size*0.15, y + size*0.18, size*1.15, size*0.4, 0, 0, Math.PI*2);
   dctx.fillStyle = 'rgba(0,0,0,0.35)';
   dctx.fill();
 
-  /* Trunk (slightly curved) */
   dctx.strokeStyle = '#8b6914';
   dctx.lineWidth = size * 0.20;
   dctx.lineCap = 'round';
@@ -801,7 +780,6 @@ function drawPalm(dctx, x, y, size){
   dctx.quadraticCurveTo(x - size*0.08, y - size*0.4, x, y - size*0.85);
   dctx.stroke();
 
-  /* Ring texture */
   dctx.strokeStyle = 'rgba(0,0,0,0.25)';
   dctx.lineWidth = 1;
   for (let i = 1; i < 5; i++){
@@ -812,7 +790,6 @@ function drawPalm(dctx, x, y, size){
     dctx.stroke();
   }
 
-  /* Fronds */
   const topX = x, topY = y - size * 0.85;
   const frondCount = 9;
   for (let i = 0; i < frondCount; i++){
@@ -830,7 +807,6 @@ function drawPalm(dctx, x, y, size){
     dctx.stroke();
   }
 
-  /* Crown */
   dctx.beginPath();
   dctx.arc(topX, topY, size * 0.13, 0, Math.PI*2);
   dctx.fillStyle = '#5a3a1a';
@@ -888,13 +864,11 @@ function drawLamp(dctx, x, y){
   dctx.lineTo(x, y - 30);
   dctx.stroke();
 
-  /* Lamp head */
   dctx.beginPath();
   dctx.arc(x, y - 32, 4, 0, Math.PI*2);
   dctx.fillStyle = '#f59e0b';
   dctx.fill();
 
-  /* Glow */
   const grad = dctx.createRadialGradient(x, y - 32, 2, x, y - 32, 18);
   grad.addColorStop(0, 'rgba(245,158,11,0.5)');
   grad.addColorStop(1, 'rgba(245,158,11,0)');
@@ -912,13 +886,11 @@ function bakeDecor(){
   const dctx = decorLayer.getContext('2d');
   dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  /* Trees (palms + regular) */
   decor.trees.forEach(t => {
     if (t.kind === 'palm') drawPalm(dctx, t.x, t.y, t.r);
     else drawRegularTree(dctx, t.x, t.y, t.r);
   });
 
-  /* Bushes */
   decor.bushes.forEach(b => {
     for (let i = 0; i < 5; i++){
       const a = (i/5)*Math.PI*2;
@@ -932,7 +904,6 @@ function bakeDecor(){
     dctx.fillStyle = '#40916c'; dctx.fill();
   });
 
-  /* Rocks */
   decor.rocks.forEach(r => {
     dctx.save();
     dctx.translate(r.x, r.y); dctx.rotate(r.rot);
@@ -949,17 +920,13 @@ function bakeDecor(){
     dctx.restore();
   });
 
-  /* Flowers */
   decor.flowers.forEach(f => {
     dctx.beginPath(); dctx.arc(f.x, f.y, f.s, 0, Math.PI*2);
     dctx.fillStyle = f.c; dctx.globalAlpha = 0.9;
     dctx.fill(); dctx.globalAlpha = 1;
   });
 
-  /* Benches */
   decor.benches.forEach(b => drawBench(dctx, b.x, b.y));
-
-  /* Lamps (draw last so glow sits on top) */
   decor.lamps.forEach(l => drawLamp(dctx, l.x, l.y));
 }
 
@@ -1006,7 +973,7 @@ function splColor(spl){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   DECOR GENERATION (per park type)
+   DECOR GENERATION
    ═══════════════════════════════════════════════════════════ */
 function generateDecor(){
   decor.trees = []; decor.bushes = []; decor.flowers = [];
@@ -1019,7 +986,6 @@ function generateDecor(){
   const pathBot = pathY + 50;
   const rng = seededRand(1337 + state.parkType.charCodeAt(0));
 
-  /* Reserved zones (pools, pens) */
   const reserved = [];
   if (P.decorMix.pools > 0){
     const pp = getPoolPositions(W, H);
@@ -1052,7 +1018,6 @@ function generateDecor(){
     return null;
   }
 
-  /* Palms */
   for (let i = 0; i < P.decorMix.palms; i++){
     const pos = tryPlace(80, W - 80, 40, pathTop - 60);
     if (pos){
@@ -1060,7 +1025,6 @@ function generateDecor(){
     }
   }
 
-  /* Regular trees */
   for (let i = 0; i < P.decorMix.trees; i++){
     const pos = tryPlace(80, W - 80, 40, pathTop - 60);
     if (pos){
@@ -1068,7 +1032,6 @@ function generateDecor(){
     }
   }
 
-  /* Bushes */
   for (let i = 0; i < P.decorMix.bushes; i++){
     const pos = tryPlace(60, W - 60, pathBot + 35, H - 70);
     if (pos){
@@ -1076,7 +1039,6 @@ function generateDecor(){
     }
   }
 
-  /* Flowers */
   for (let i = 0; i < P.decorMix.flowers; i++){
     const top = rng() < 0.5;
     const x = 40 + rng() * (W - 80);
@@ -1089,7 +1051,6 @@ function generateDecor(){
     });
   }
 
-  /* Rocks */
   for (let i = 0; i < P.decorMix.rocks; i++){
     const top = rng() < 0.5;
     const x = 40 + rng() * (W - 80);
@@ -1103,7 +1064,6 @@ function generateDecor(){
     });
   }
 
-  /* Benches near path */
   for (let i = 0; i < P.decorMix.benches; i++){
     const side = rng() < 0.5 ? -1 : 1;
     const x = 120 + rng() * (W - 240);
@@ -1111,7 +1071,6 @@ function generateDecor(){
     decor.benches.push({x, y});
   }
 
-  /* Lamps near path */
   for (let i = 0; i < P.decorMix.lamps; i++){
     const side = rng() < 0.5 ? -1 : 1;
     const x = 100 + rng() * (W - 200);
@@ -1119,7 +1078,6 @@ function generateDecor(){
     decor.lamps.push({x, y});
   }
 
-  /* Pebbles (for path texture) */
   for (let i = 0; i < 60; i++){
     decor.pebbles.push({
       x: 100 + rng() * (W - 200),
@@ -1131,7 +1089,7 @@ function generateDecor(){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SPEAKER POSITIONS (auto OR custom)
+   SPEAKER POSITIONS
    ═══════════════════════════════════════════════════════════ */
 function getSpeakerPositions(){
   if (state.positions !== null) return state.positions;
@@ -1176,7 +1134,6 @@ function onChange(){
   const newQty = Math.max(1, Math.min(40, isFinite(rawQty) ? Math.floor(rawQty) : 1));
   const newPark = $('park_type').value;
 
-  /* Reset custom positions if qty/len changed */
   const posReset = (newQty !== state.qty || newLen !== state.len);
   if (posReset) state.positions = null;
 
@@ -1188,7 +1145,6 @@ function onChange(){
   if (newLen !== rawLen) $('area_len').value = newLen;
   if (newQty !== rawQty) $('qty').value = newQty;
 
-  /* Park type changed → regenerate decor + bake */
   if (decor._park !== state.parkType){
     generateDecor();
     bakeTerrain();
@@ -1309,7 +1265,7 @@ function drawSpeakers(W, pathY, spk){
   const positions = getSpeakerPositions();
   positions.forEach((p, i) => {
     const highlight = (state.hoveredSpeaker === i) || (dragIndex === i);
-    if (state.model === 'AG-601') drawMushroomSpeaker(p.x, p.y, i + 1, highlight);
+    if (state.model === 'M30') drawMushroomSpeaker(p.x, p.y, i + 1, highlight);
     else drawRockSpeaker(p.x, p.y, i + 1, highlight);
   });
 }
@@ -1353,7 +1309,6 @@ function drawMushroomSpeaker(x, y, num, highlight){
   ctx.fillStyle = '#e60012';
   ctx.fill();
 
-  /* Hover/drag highlight */
   if (highlight){
     ctx.beginPath(); ctx.arc(x, y - 4, 22, 0, Math.PI*2);
     ctx.strokeStyle = 'rgba(56,189,248,0.9)';
@@ -1437,7 +1392,7 @@ function drawRockSpeaker(x, y, num, highlight){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   LABELS
+   LABELS (panel on RIGHT for RTL)
    ═══════════════════════════════════════════════════════════ */
 function drawLabels(W, pathY, spk){
   const P = PARK_TYPES[state.parkType];
@@ -1455,7 +1410,7 @@ function drawLabels(W, pathY, spk){
   ctx.fillStyle = '#8b949e'; ctx.font = '11px Cairo';
   ctx.fillText('القدرة: ' + spk.watt + ' واط · الحساسية: ' + spk.sens + ' ديسيبل', W - 34, 64);
   ctx.fillText('الوحدات: ' + state.qty + ' · المسافة: ' + state.len + ' م', W - 34, 82);
-  ctx.fillText(P.name + ' · ' + P.example, W - 34, 100);
+  ctx.fillText('الموقع: ' + P.name, W - 34, 100);
 
   const positions = getSpeakerPositions();
   if (positions.length > 1 && state.positions === null){
@@ -1519,7 +1474,6 @@ function updateHover(clientX, clientY){
 
 cv.addEventListener('pointermove', e => {
   if (dragIndex >= 0){
-    /* Dragging */
     const {x, y} = getCanvasCoords(e.clientX, e.clientY);
     const nx = Math.max(60, Math.min(baseW - 60, x - dragOffset.x));
     const ny = Math.max(60, Math.min(baseH - 60, y - dragOffset.y));
@@ -1552,7 +1506,6 @@ cv.addEventListener('pointerdown', e => {
   const hitIdx = hitTestSpeaker(x, y);
 
   if (hitIdx >= 0){
-    /* Start dragging */
     if (state.positions === null){
       state.positions = getSpeakerPositions().map(p => ({...p}));
     }
@@ -1633,7 +1586,6 @@ function drawHoverInfo(){
   ctx.fillStyle = '#fff'; ctx.font = 'bold 15px Cairo';
   ctx.fillText(spl.toFixed(1) + ' ديسيبل', bx + boxW - 12, by + 37);
 
-  /* Show target diff */
   const P = PARK_TYPES[state.parkType];
   const diff = spl - P.splTarget;
   const diffColor = diff >= 0 ? '#22c55e' : '#f59e0b';
@@ -1645,13 +1597,12 @@ function drawHoverInfo(){
    SMART AI
    ═══════════════════════════════════════════════════════════ */
 function applySmartAI(){
-  const P = PARK_TYPES[state.parkType];
   const effectiveCover = getEffectiveCover();
   const targetSpacing = effectiveCover * 0.95;
   const optimalQty = Math.max(2, Math.min(40, Math.ceil(state.len / targetSpacing) + 1));
 
   $('qty').value = optimalQty;
-  state.positions = null;      /* fresh optimal layout */
+  state.positions = null;
   onChange();
 
   cv.style.transition = 'box-shadow .3s';
@@ -1688,13 +1639,11 @@ function openReport(){
   const today = new Date().toLocaleDateString('ar-EG', {year:'numeric', month:'long', day:'numeric'});
   $('repDate').textContent = today;
   $('repParkName').textContent = P.name;
-  $('repParkExample').textContent = P.example;
 
   $('execSummary').innerHTML = `
     يستخدم النظام المقترح <strong>${state.qty} × ${spk.name}</strong> موزّعة
     ${usingCustom ? '<strong>بترتيب مخصص يدوياً</strong>' : 'بالتساوي'} على مسار بطول
-    <strong>${state.len} متر</strong> في <strong>${P.name}</strong>
-    (المثال المرجعي: ${P.example}).
+    <strong>${state.len} متر</strong> في <strong>${P.name}</strong>.
     مع حمل مضخم إجمالي قدره <strong>${totalW} واط</strong> وتباعد
     <strong>${spacing.toFixed(1)} متر</strong>، يحقق التصميم تغطية تداخل
     <strong>${coverage.toFixed(0)}%</strong> — وهي ضمن النطاق الموصى به لانتظام الصوت في
@@ -1720,11 +1669,14 @@ function openReport(){
   const modelStatus = state.model === P.recommended
     ? '<span class="badge ok">موصى به</span>'
     : '<span class="badge warn">بديل مقبول</span>';
+  const snr = P.splTarget - P.bgNoise;
+  const snrStatus = snr >= 10
+    ? '<span class="badge ok">كافٍ</span>'
+    : '<span class="badge warn">منخفض</span>';
 
   $('dataTable').innerHTML = `
     <tr><td>نوع الموقع</td><td>${P.name}</td><td>—</td><td>—</td></tr>
-    <tr><td>المثال المرجعي</td><td>${P.example}</td><td>—</td><td>—</td></tr>
-    <tr><td>موديل السماعة</td><td>موتيفيتي ${state.model}</td><td>${P.recommended}</td><td>${modelStatus}</td></tr>
+    <tr><td>موديل السماعة</td><td>${state.model}</td><td>${P.recommended}</td><td>${modelStatus}</td></tr>
     <tr><td>القدرة الاسمية (لكل وحدة)</td><td>${spk.watt} واط</td><td>≤ 50 واط</td><td><span class="badge ok">ضمن النطاق</span></td></tr>
     <tr><td>الحساسية (1 واط/1م)</td><td>${spk.sens} ديسيبل</td><td>≥ 90 ديسيبل</td><td><span class="badge ok">ممتاز</span></td></tr>
     <tr><td>حمل النظام الإجمالي</td><td>${totalW} واط</td><td>—</td><td>—</td></tr>
@@ -1733,7 +1685,7 @@ function openReport(){
     <tr><td>تداخل التغطية</td><td>${coverage.toFixed(0)}%</td><td>≥ 75%</td><td>${covStatus}</td></tr>
     <tr><td>الضوضاء الخلفية المتوقعة</td><td>${P.bgNoise} ديسيبل</td><td>—</td><td>—</td></tr>
     <tr><td>السعة المستهدفة</td><td>${P.splTarget} ديسيبل</td><td>—</td><td>—</td></tr>
-    <tr><td>هامش SNR</td><td>${(P.splTarget - P.bgNoise).toFixed(0)} ديسيبل</td><td>≥ 10 ديسيبل</td><td>${(P.splTarget - P.bgNoise) >= 10 ? '<span class="badge ok">كافٍ</span>' : '<span class="badge warn">منخفض</span>'}</td></tr>
+    <tr><td>هامش SNR</td><td>${snr.toFixed(0)} ديسيبل</td><td>≥ 10 ديسيبل</td><td>${snrStatus}</td></tr>
     <tr><td>معامل امتصاص السطح (α)</td><td>${P.absorption.toFixed(2)}</td><td>—</td><td><span class="badge ok">تم التحليل</span></td></tr>
     <tr><td>نوع التضاريس الأساسية</td><td>${P.terrain === 'grass' ? 'عشب' : P.terrain === 'sand' ? 'رمل' : 'حجر'}</td><td>—</td><td>—</td></tr>
     <tr><td>تصنيف الطقس</td><td>IP66</td><td>≥ IP65</td><td><span class="badge ok">مطابق</span></td></tr>
@@ -1746,10 +1698,9 @@ function openReport(){
     ${P.absorption > 0.35 ? 'يمتص السطح نسبة كبيرة من الطاقة المنعكسة، مما يقلل الصدى ويحسّن الوضوح.' :
       P.absorption > 0.15 ? 'يقدم السطح امتصاصاً متوازناً يوازن بين الوضوح والمدى.' :
       'يعكس السطح معظم الطاقة مما يستدعي ضبط التباعد بعناية لتجنب التراكم الصوتي.'}
-    هذا النوع من المواقع (${P.example}) نموذجي في المناخ الحضري بدبي.
 
     <br><br><strong>٢. استراتيجية التغطية:</strong> ينتج الإشعاع 360° من الهيكل
-    ${state.model.startsWith('AG-601') ? 'الفطري' : 'الصخري'}
+    ${state.model === 'M30' ? 'الفطري' : 'الصخري'}
     حلقات متحدة المركز من الطاقة. التباعد المختار البالغ <strong>${spacing.toFixed(1)} متر</strong>
     ${usingCustom ? '(تم ترتيبه يدوياً وفق متطلبات الموقع)' : '(تلقائي متساوٍ)'} يضمن استمرارية
     وضوح الصوت بين مواضع السماعات مع الحد الأدنى من الإلغاء الطوري.
@@ -1761,12 +1712,12 @@ function openReport(){
     <br><br><strong>٤. الضوضاء الخلفية والوضوح:</strong> الضوضاء المتوقعة في ${P.name}
     حوالي <strong>${P.bgNoise} ديسيبل</strong> (حسب طبيعة الموقع ومستوى الازدحام).
     السعة المستهدفة <strong>${P.splTarget} ديسيبل</strong> تعطي هامش SNR =
-    <strong>${(P.splTarget - P.bgNoise).toFixed(0)} ديسيبل</strong>، وهو كافٍ
-    ${P.bgNoise >= 60 ? 'للإعلانات والتنبيهات العامة' : 'للموسيقى الخلفية والرسائل الهادئة'}.
+    <strong>${snr.toFixed(0)} ديسيبل</strong>، وهو كافٍ
+    ${P.bgNoise >= 60 ? 'للإعلانات والتنبيهات العامة.' : 'للموسيقى الخلفية والرسائل الهادئة.'}
 
     <br><br><strong>٥. المتانة البيئية:</strong> سلسلة ${state.model} تحمل تصنيف IP66 —
     حماية كاملة من الغبار ونفاثات المياه القوية. مناسبة للتركيب الخارجي على مدار السنة
-    في مناخ دبي (حرارة عالية + رطوبة ساحلية + غبار صحراوي).
+    في المناخات القاسية (حرارة عالية + رطوبة + غبار).
 
     <br><br><strong>٦. مطابقة المعايير:</strong> يتوافق التصميم مع IEC 60268-5
     (معدات الأنظمة الصوتية) و IEC 60529 (IP66). يوصى بقياس STI النهائي في الموقع
