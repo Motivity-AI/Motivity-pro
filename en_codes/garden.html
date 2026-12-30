@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e14">
-<title>Motivity - Acoustic Garden Design System</title>
+<title>Acoustic Design - Outdoor Sound System Planner</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -38,8 +38,8 @@ body{
 .sidebar::-webkit-scrollbar-thumb{background:#30363d;border-radius:4px}
 
 .brand{text-align:center;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #222}
-.brand h1{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--red)}
-.brand p{font-size:9.5px;color:#666;letter-spacing:4px;margin-top:4px}
+.brand h1{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--red)}
+.brand p{font-size:9.5px;color:#666;letter-spacing:3px;margin-top:4px}
 
 .box{background:rgba(33,38,45,.7);backdrop-filter:blur(8px);padding:16px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(56,189,248,.12);transition:.3s}
 .box:hover{border-color:rgba(56,189,248,.3)}
@@ -223,7 +223,7 @@ tr:nth-child(even) td{background:#fafbfc}
   .toolbar button{width:36px;height:36px}
   .toolbar{gap:3px}
   .hint-bar{font-size:10px;padding:6px 10px}
-  .brand h1{font-size:22px}
+  .brand h1{font-size:18px}
 }
 canvas{touch-action:none}
 
@@ -244,22 +244,22 @@ canvas{touch-action:none}
   <button id="closeSide" onclick="closeSidebar()" aria-label="Close">✖</button>
 
   <div class="brand">
-    <h1>MOTIVITY</h1>
-    <p>ACOUSTIC GARDEN DESIGN SYSTEM</p>
+    <h1>ACOUSTIC DESIGN</h1>
+    <p>OUTDOOR SOUND SYSTEM</p>
   </div>
 
   <div class="box">
     <h3>🌍 SITE TYPE</h3>
     <label>Choose park / site type</label>
     <select id="park_type" onchange="onChange()">
-      <option value="public_park">🌳 Public Park — Zabeel</option>
-      <option value="zoo">🦁 Zoo / Safari — Dubai Safari</option>
-      <option value="waterpark">🌊 Water Park — Aquaventure</option>
-      <option value="botanical">🌺 Botanical Garden — Miracle Garden</option>
-      <option value="sports">🏃 Sports Track — Kite Beach</option>
-      <option value="mall">🛍️ Commercial Promenade — Dubai Mall</option>
-      <option value="family">🎪 Family Theme Park — Global Village</option>
-      <option value="resort">🏨 Resort — Atlantis</option>
+      <option value="public_park">🌳 Public Park</option>
+      <option value="zoo">🦁 Zoo / Safari</option>
+      <option value="waterpark">🌊 Water Park</option>
+      <option value="botanical">🌺 Botanical Garden</option>
+      <option value="sports">🏃 Sports Track</option>
+      <option value="mall">🛍️ Commercial Promenade</option>
+      <option value="family">🎪 Family Theme Park</option>
+      <option value="resort">🏨 Resort</option>
     </select>
     <label>Total Path Length (m)</label>
     <input type="number" id="area_len" value="100" min="5" max="500" oninput="onChange()">
@@ -269,8 +269,8 @@ canvas{touch-action:none}
     <h3>🔊 EQUIPMENT CONFIGURATION</h3>
     <label>Speaker Model</label>
     <select id="model_select" onchange="onChange()">
-      <option value="AG-601">AG-601 Mushroom · 30W · IP66</option>
-      <option value="AG-801">AG-801 Rock · 50W · IP66</option>
+      <option value="M30">M30 Mushroom · 30W · IP66</option>
+      <option value="R50">R50 Rock · 50W · IP66</option>
     </select>
     <label>Number of Units</label>
     <input type="number" id="qty" value="12" min="1" max="40" oninput="onChange()">
@@ -316,11 +316,10 @@ canvas{touch-action:none}
     <div class="rep-header">
       <div>
         <h1>Acoustic Analysis Report</h1>
-        <p>Motivity · Outdoor Audio System · Ref MOT-EXT-2026</p>
+        <p>Outdoor Audio System Design</p>
       </div>
       <div class="meta">
         <b>Location:</b> <span id="repParkName">—</span><br>
-        <b>Reference:</b> <span id="repParkExample">—</span><br>
         <b>Date:</b> <span id="repDate">—</span><br>
         <b>Standard:</b> IEC 60268-5 / IP66
       </div>
@@ -354,7 +353,7 @@ canvas{touch-action:none}
     </div>
 
     <div class="rep-footer">
-      Motivity Acoustic Engineering · Automated Engineering Output · Compliant with IEC 60268-5
+      Acoustic Engineering · Automated Output · Compliant with IEC 60268-5
     </div>
 
   </div>
@@ -365,16 +364,16 @@ canvas{touch-action:none}
    SPEAKERS
    ═══════════════════════════════════════════════════════════ */
 const SPEAKERS = {
-  'AG-601': { name:'AG-601 Mushroom', watt:30, sens:92, angle:360, cover:6.0 },
-  'AG-801': { name:'AG-801 Rock',     watt:50, sens:94, angle:360, cover:8.0 }
+  'M30': { name:'M30 Mushroom', watt:30, sens:92, angle:360, cover:6.0 },
+  'R50': { name:'R50 Rock',     watt:50, sens:94, angle:360, cover:8.0 }
 };
 
 /* ═══════════════════════════════════════════════════════════
-   PARK TYPES (with Dubai examples + acoustic profiles)
+   PARK TYPES (generic)
    ═══════════════════════════════════════════════════════════ */
 const PARK_TYPES = {
   public_park: {
-    name:'Public Park', example:'Zabeel Park - Dubai',
+    name:'Public Park',
     terrain:'grass',
     absorption:0.35, bgNoise:55, splTarget:75,
     coverMul:0.86, waveSpeed:0.85,
@@ -382,10 +381,10 @@ const PARK_TYPES = {
     pathColor:'#c9a87c', pathEdge:'#8b6d4c',
     waveRGB:'46,204,113',
     decorMix:{ palms:5, trees:4, bushes:8, flowers:40, rocks:8, benches:6, lamps:8, pools:0, pens:0, tracks:0 },
-    recommended:'AG-601'
+    recommended:'M30'
   },
   zoo: {
-    name:'Zoo / Safari', example:'Dubai Safari Park',
+    name:'Zoo / Safari',
     terrain:'sand',
     absorption:0.30, bgNoise:60, splTarget:70,
     coverMul:0.88, waveSpeed:0.85,
@@ -393,10 +392,10 @@ const PARK_TYPES = {
     pathColor:'#a67c52', pathEdge:'#6b4423',
     waveRGB:'245,158,11',
     decorMix:{ palms:4, trees:6, bushes:10, flowers:20, rocks:12, benches:4, lamps:6, pools:0, pens:3, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   waterpark: {
-    name:'Water Park', example:'Aquaventure - Atlantis Dubai',
+    name:'Water Park',
     terrain:'stone',
     absorption:0.15, bgNoise:65, splTarget:80,
     coverMul:0.94, waveSpeed:1.15,
@@ -404,10 +403,10 @@ const PARK_TYPES = {
     pathColor:'#e6c78a', pathEdge:'#a88b5c',
     waveRGB:'56,189,248',
     decorMix:{ palms:8, trees:2, bushes:4, flowers:20, rocks:4, benches:6, lamps:4, pools:3, pens:0, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   botanical: {
-    name:'Botanical Garden', example:'Miracle Garden - Dubai',
+    name:'Botanical Garden',
     terrain:'grass',
     absorption:0.45, bgNoise:45, splTarget:65,
     coverMul:0.82, waveSpeed:0.75,
@@ -415,10 +414,10 @@ const PARK_TYPES = {
     pathColor:'#d4c5a9', pathEdge:'#a09579',
     waveRGB:'132,204,22',
     decorMix:{ palms:4, trees:8, bushes:14, flowers:80, rocks:6, benches:6, lamps:4, pools:1, pens:0, tracks:0 },
-    recommended:'AG-601'
+    recommended:'M30'
   },
   sports: {
-    name:'Sports Track', example:'Kite Beach - Dubai',
+    name:'Sports Track',
     terrain:'sand',
     absorption:0.25, bgNoise:60, splTarget:78,
     coverMul:0.90, waveSpeed:0.90,
@@ -426,10 +425,10 @@ const PARK_TYPES = {
     pathColor:'#d97706', pathEdge:'#92400e',
     waveRGB:'147,51,234',
     decorMix:{ palms:6, trees:2, bushes:4, flowers:10, rocks:4, benches:8, lamps:10, pools:0, pens:0, tracks:1 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   mall: {
-    name:'Commercial Promenade', example:'Dubai Mall - Outdoor Plaza',
+    name:'Commercial Promenade',
     terrain:'stone',
     absorption:0.10, bgNoise:65, splTarget:80,
     coverMul:0.96, waveSpeed:1.10,
@@ -437,10 +436,10 @@ const PARK_TYPES = {
     pathColor:'#b8b8b8', pathEdge:'#7a7a7a',
     waveRGB:'236,240,241',
     decorMix:{ palms:4, trees:0, bushes:0, flowers:4, rocks:0, benches:6, lamps:10, pools:1, pens:0, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   family: {
-    name:'Family Theme Park', example:'Global Village - Dubai',
+    name:'Family Theme Park',
     terrain:'sand',
     absorption:0.20, bgNoise:65, splTarget:78,
     coverMul:0.92, waveSpeed:1.00,
@@ -448,10 +447,10 @@ const PARK_TYPES = {
     pathColor:'#c9a87c', pathEdge:'#8b6d4c',
     waveRGB:'236,72,153',
     decorMix:{ palms:4, trees:4, bushes:6, flowers:30, rocks:4, benches:8, lamps:12, pools:0, pens:0, tracks:0 },
-    recommended:'AG-801'
+    recommended:'R50'
   },
   resort: {
-    name:'Resort', example:'Atlantis The Palm - Dubai',
+    name:'Resort',
     terrain:'grass',
     absorption:0.30, bgNoise:50, splTarget:70,
     coverMul:0.88, waveSpeed:0.80,
@@ -459,7 +458,7 @@ const PARK_TYPES = {
     pathColor:'#e6d4a9', pathEdge:'#a89b79',
     waveRGB:'56,189,248',
     decorMix:{ palms:10, trees:2, bushes:6, flowers:40, rocks:6, benches:8, lamps:8, pools:2, pens:0, tracks:0 },
-    recommended:'AG-601'
+    recommended:'M30'
   }
 };
 
@@ -481,7 +480,7 @@ let dpr = 1;
 
 let state = {
   len:100, qty:12,
-  parkType:'public_park', model:'AG-601',
+  parkType:'public_park', model:'M30',
   positions: null,
   t:0,
   hoverX:null, hoverY:null, hoverSPL:null,
@@ -1271,7 +1270,7 @@ function drawSpeakers(W, pathY, spk){
   const positions = getSpeakerPositions();
   positions.forEach((p, i) => {
     const highlight = (state.hoveredSpeaker === i) || (dragIndex === i);
-    if (state.model === 'AG-601') drawMushroomSpeaker(p.x, p.y, i + 1, highlight);
+    if (state.model === 'M30') drawMushroomSpeaker(p.x, p.y, i + 1, highlight);
     else drawRockSpeaker(p.x, p.y, i + 1, highlight);
   });
 }
@@ -1398,7 +1397,7 @@ function drawRockSpeaker(x, y, num, highlight){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   LABELS (panel on LEFT of canvas)
+   LABELS (panel on LEFT)
    ═══════════════════════════════════════════════════════════ */
 function drawLabels(W, pathY, spk){
   const P = PARK_TYPES[state.parkType];
@@ -1416,7 +1415,7 @@ function drawLabels(W, pathY, spk){
   ctx.fillStyle = '#8b949e'; ctx.font = '11px Cairo';
   ctx.fillText('Power: ' + spk.watt + ' W · Sensitivity: ' + spk.sens + ' dB', 34, 64);
   ctx.fillText('Units: ' + state.qty + ' · Length: ' + state.len + ' m', 34, 82);
-  ctx.fillText(P.name + ' · ' + P.example, 34, 100);
+  ctx.fillText('Site: ' + P.name, 34, 100);
 
   const positions = getSpeakerPositions();
   if (positions.length > 1 && state.positions === null){
@@ -1645,13 +1644,11 @@ function openReport(){
   const today = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
   $('repDate').textContent = today;
   $('repParkName').textContent = P.name;
-  $('repParkExample').textContent = P.example;
 
   $('execSummary').innerHTML = `
     The proposed system uses <strong>${state.qty} × ${spk.name}</strong> speakers
     ${usingCustom ? '<strong>manually arranged</strong>' : 'evenly distributed'} along a
-    <strong>${state.len} m</strong> path in a <strong>${P.name}</strong>
-    (reference example: ${P.example}).
+    <strong>${state.len} m</strong> path in a <strong>${P.name}</strong>.
     With a total amplifier load of <strong>${totalW} W</strong> and spacing of
     <strong>${spacing.toFixed(1)} m</strong>, the design achieves a coverage overlap
     of <strong>${coverage.toFixed(0)}%</strong> — within the recommended range for
@@ -1684,8 +1681,7 @@ function openReport(){
 
   $('dataTable').innerHTML = `
     <tr><td>Site Type</td><td>${P.name}</td><td>—</td><td>—</td></tr>
-    <tr><td>Reference Example</td><td>${P.example}</td><td>—</td><td>—</td></tr>
-    <tr><td>Speaker Model</td><td>Motivity ${state.model}</td><td>${P.recommended}</td><td>${modelStatus}</td></tr>
+    <tr><td>Speaker Model</td><td>${state.model}</td><td>${P.recommended}</td><td>${modelStatus}</td></tr>
     <tr><td>Rated Power (per unit)</td><td>${spk.watt} W</td><td>≤ 50 W</td><td><span class="badge ok">In range</span></td></tr>
     <tr><td>Sensitivity (1W/1m)</td><td>${spk.sens} dB</td><td>≥ 90 dB</td><td><span class="badge ok">Excellent</span></td></tr>
     <tr><td>Total System Load</td><td>${totalW} W</td><td>—</td><td>—</td></tr>
@@ -1707,10 +1703,9 @@ function openReport(){
     ${P.absorption > 0.35 ? 'the surface absorbs a large portion of reflected energy, reducing echo and improving clarity.' :
       P.absorption > 0.15 ? 'the surface provides balanced absorption, balancing clarity and range.' :
       'the surface reflects most energy, requiring careful spacing to avoid acoustic buildup.'}
-    This type of site (${P.example}) is typical of Dubai's urban climate.
 
     <br><br><strong>2. Coverage Strategy:</strong> The 360° radiation from the
-    ${state.model.startsWith('AG-601') ? 'mushroom' : 'rock'} housing produces concentric rings
+    ${state.model === 'M30' ? 'mushroom' : 'rock'} housing produces concentric rings
     of acoustic energy. The selected spacing of <strong>${spacing.toFixed(1)} m</strong>
     ${usingCustom ? '(manually arranged for site requirements)' : '(auto-uniform)'} ensures
     continuous speech clarity between speaker positions with minimal phase cancellation.
@@ -1728,7 +1723,7 @@ function openReport(){
 
     <br><br><strong>5. Environmental Durability:</strong> The ${state.model} series carries
     an IP66 rating — full protection from dust and strong water jets. Suitable for year-round
-    outdoor installation in Dubai's climate (high temperature + coastal humidity + desert dust).
+    outdoor installation in harsh climates (high temperature, humidity, dust).
 
     <br><br><strong>6. Standards Compliance:</strong> The design complies with IEC 60268-5
     (audio system equipment) and IEC 60529 (IP66). Final STI measurement on-site is recommended
