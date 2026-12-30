@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e14">
-<title>Motivity - Garden Acoustic Design System</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<title>Motivity - Acoustic Garden Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#e60012;--blue:#38bdf8;--gold:#f59e0b;
@@ -15,7 +15,7 @@
   --safe-l:env(safe-area-inset-left,0px);
   --safe-r:env(safe-area-inset-right,0px);
 }
-*{box-sizing:border-box;font-family:'Inter',sans-serif;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;font-family:'Cairo',sans-serif;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{
   background:var(--bg);color:#fff;
@@ -38,21 +38,21 @@ body{
 .sidebar::-webkit-scrollbar-thumb{background:#30363d;border-radius:4px}
 
 .brand{text-align:center;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #222}
-.brand h1{font-size:26px;font-weight:900;letter-spacing:3px;color:var(--red)}
-.brand p{font-size:9.5px;color:#666;letter-spacing:4px;margin-top:4px;text-transform:uppercase}
+.brand h1{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--red)}
+.brand p{font-size:9.5px;color:#666;letter-spacing:4px;margin-top:4px}
 
 .box{background:rgba(33,38,45,.7);backdrop-filter:blur(8px);padding:16px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(56,189,248,.12);transition:.3s}
 .box:hover{border-color:rgba(56,189,248,.3)}
-h3{font-size:12px;color:var(--blue);margin-bottom:12px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+h3{font-size:12px;color:var(--blue);margin-bottom:12px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:8px;flex-direction:row;justify-content:flex-start}
 h3::before{content:'';width:3px;height:14px;background:var(--red);border-radius:2px}
 label{font-size:11px;color:var(--mu);display:block;margin-top:10px;font-weight:600}
 input,select{width:100%;padding:12px 12px;background:#0a0e13;color:#fff;border:1px solid #30363d;border-radius:8px;margin-top:5px;font-family:inherit;font-size:14px;transition:.2s}
 input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
-input[type="number"]{text-align:center}
+input[type="number"]{direction:ltr;text-align:center}
 
 .kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .kpi{background:linear-gradient(135deg,#0a0e13,#161b22);border:1px solid #30363d;border-radius:8px;padding:10px;text-align:center}
-.kpi .v{font-size:18px;font-weight:900;color:var(--blue)}
+.kpi .v{font-size:18px;font-weight:900;color:var(--blue);direction:ltr}
 .kpi .l{font-size:9.5px;color:var(--mu);margin-top:2px}
 .kpi.ok .v{color:#22c55e}
 .kpi.warn .v{color:var(--gold)}
@@ -66,6 +66,10 @@ input[type="number"]{text-align:center}
 .btn-report:active{transform:translateY(0)}
 .btn-reset{background:#2a2f36;color:#ff4d4d;border:1px solid #444;margin-top:8px}
 .btn-reset:hover{background:#ff4d4d;color:#fff}
+
+.btn-mini{padding:9px;font-size:11px;background:#2a2f36;border:1px solid #444;color:var(--mu);border-radius:8px;text-align:center;cursor:pointer;margin-top:8px;transition:.2s;font-weight:700;user-select:none}
+.btn-mini:hover{background:var(--blue);color:#000;border-color:var(--blue)}
+.btn-mini:active{transform:scale(.97)}
 
 /* ═══ MAIN VIEW ═══ */
 .main-view{
@@ -82,11 +86,12 @@ canvas{
   box-shadow:0 0 60px rgba(0,0,0,.8),0 0 100px rgba(56,189,248,.05);
   display:block;width:100%;height:100%;max-width:100%;max-height:100%;
   touch-action:none;user-select:none;-webkit-user-select:none;
-  object-fit:contain;cursor:crosshair;
+  object-fit:contain;cursor:default;
 }
+canvas.dragging{cursor:grabbing!important}
 
 .toolbar{
-  position:absolute;top:20px;left:20px;display:flex;gap:6px;
+  position:absolute;top:20px;right:20px;display:flex;gap:6px;
   background:rgba(22,27,34,.85);backdrop-filter:blur(12px);
   border:1px solid #30363d;border-radius:10px;padding:6px;z-index:5;
 }
@@ -109,7 +114,7 @@ canvas{
 }
 .hint-bar b{color:var(--blue)}
 
-/* ═══ MOBILE MENU BUTTON ═══ */
+/* ═══ MOBILE MENU ═══ */
 #menuBtn{
   display:none;position:fixed;top:calc(12px + var(--safe-t));left:calc(12px + var(--safe-l));
   z-index:200;width:48px;height:48px;
@@ -138,7 +143,7 @@ canvas{
 
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
 .kpi-item{background:#fff;padding:20px;border-radius:12px;text-align:center;border-top:4px solid var(--red);box-shadow:0 4px 20px rgba(0,0,0,.06)}
-.kpi-item h4{font-size:11px;color:#888;margin-bottom:6px;letter-spacing:1px;font-weight:700;text-transform:uppercase}
+.kpi-item h4{font-size:11px;color:#888;margin-bottom:6px;letter-spacing:1px;font-weight:700}
 .kpi-item span{font-size:24px;font-weight:900;color:#111}
 .kpi-item.ok span{color:#22c55e}
 
@@ -174,7 +179,6 @@ tr:nth-child(even) td{background:#fafbfc}
 @media (max-width:1100px) and (min-width:901px){
   .sidebar{width:340px;padding:18px}
 }
-
 @media (max-width:900px){
   #menuBtn{display:flex}
   #closeSide{display:flex}
@@ -193,7 +197,7 @@ tr:nth-child(even) td{background:#fafbfc}
   canvas{border-radius:10px}
   .toolbar{
     top:calc(8px + var(--safe-t));
-    left:calc(8px + var(--safe-l));
+    right:calc(8px + var(--safe-r));
     padding:4px;
   }
   .toolbar button{width:38px;height:38px;font-size:15px}
@@ -213,7 +217,6 @@ tr:nth-child(even) td{background:#fafbfc}
   .analysis-box{padding:16px;font-size:12.5px;line-height:1.9}
   .rep-controls button{flex:1;min-width:130px;padding:12px 16px;font-size:12.5px}
 }
-
 @media (max-width:480px){
   .kpi-row{grid-template-columns:1fr 1fr}
   .kpi .v{font-size:16px}
@@ -222,6 +225,7 @@ tr:nth-child(even) td{background:#fafbfc}
   .hint-bar{font-size:10px;padding:6px 10px}
   .brand h1{font-size:22px}
 }
+canvas{touch-action:none}
 
 @media print{
   .no-print{display:none!important}
@@ -233,7 +237,7 @@ tr:nth-child(even) td{background:#fafbfc}
 </head>
 <body>
 
-<button id="menuBtn" class="no-print" onclick="openSidebar()" aria-label="Open menu">☰</button>
+<button id="menuBtn" class="no-print" onclick="openSidebar()" aria-label="Open Menu">☰</button>
 <div id="backdrop" class="no-print" onclick="closeSidebar()"></div>
 
 <div class="sidebar no-print" id="sidebar">
@@ -241,23 +245,28 @@ tr:nth-child(even) td{background:#fafbfc}
 
   <div class="brand">
     <h1>MOTIVITY</h1>
-    <p>Garden Acoustic Design</p>
+    <p>ACOUSTIC GARDEN DESIGN SYSTEM</p>
   </div>
 
   <div class="box">
-    <h3>🌍 Site Environment</h3>
-    <label>Terrain Type</label>
-    <select id="env_type" onchange="onChange()">
-      <option value="grass">🍀 Natural Grass (High Absorption)</option>
-      <option value="sand">🏖️ Sandy Soil (Soft Scattering)</option>
-      <option value="stone">🧱 Stone Walkway (High Reflection)</option>
+    <h3>🌍 SITE TYPE</h3>
+    <label>Choose park / site type</label>
+    <select id="park_type" onchange="onChange()">
+      <option value="public_park">🌳 Public Park — Zabeel</option>
+      <option value="zoo">🦁 Zoo / Safari — Dubai Safari</option>
+      <option value="waterpark">🌊 Water Park — Aquaventure</option>
+      <option value="botanical">🌺 Botanical Garden — Miracle Garden</option>
+      <option value="sports">🏃 Sports Track — Kite Beach</option>
+      <option value="mall">🛍️ Commercial Promenade — Dubai Mall</option>
+      <option value="family">🎪 Family Theme Park — Global Village</option>
+      <option value="resort">🏨 Resort — Atlantis</option>
     </select>
-    <label>Total Path Length (meters)</label>
+    <label>Total Path Length (m)</label>
     <input type="number" id="area_len" value="100" min="5" max="500" oninput="onChange()">
   </div>
 
   <div class="box">
-    <h3>🔊 System Configuration</h3>
+    <h3>🔊 EQUIPMENT CONFIGURATION</h3>
     <label>Speaker Model</label>
     <select id="model_select" onchange="onChange()">
       <option value="AG-601">AG-601 Mushroom · 30W · IP66</option>
@@ -268,10 +277,12 @@ tr:nth-child(even) td{background:#fafbfc}
 
     <div class="kpi-row">
       <div class="kpi" id="kpiSpk"><div class="v" id="kpiSpkV">0</div><div class="l">Units</div></div>
-      <div class="kpi" id="kpiPow"><div class="v" id="kpiPowV">0</div><div class="l">Total Watts</div></div>
+      <div class="kpi" id="kpiPow"><div class="v" id="kpiPowV">0</div><div class="l">Total Watt</div></div>
       <div class="kpi" id="kpiSpc"><div class="v" id="kpiSpcV">—</div><div class="l">Spacing</div></div>
       <div class="kpi" id="kpiCov"><div class="v" id="kpiCovV">—</div><div class="l">Coverage</div></div>
     </div>
+
+    <div class="btn-mini" onclick="resetPositions()">⟲ Reset Speakers to Auto Layout</div>
   </div>
 
   <button class="btn btn-smart" onclick="applySmartAI()">✨ Smart Engineering Suggestion</button>
@@ -282,16 +293,16 @@ tr:nth-child(even) td{background:#fafbfc}
 <div class="main-view no-print">
   <div class="toolbar">
     <button id="tgWaves" class="on" onclick="toggle('waves')" title="Sound Waves">🔊</button>
-    <button id="tgHeat" onclick="toggle('heat')" title="Heatmap">🌡️</button>
-    <button id="tgPlants" class="on" onclick="toggle('plants')" title="Plants">🌳</button>
+    <button id="tgHeat" onclick="toggle('heat')" title="Sound Heatmap">🌡️</button>
+    <button id="tgPlants" class="on" onclick="toggle('plants')" title="Vegetation">🌳</button>
     <button id="tgLabels" class="on" onclick="toggle('labels')" title="Labels">🏷️</button>
   </div>
 
   <div class="canvas-wrap">
-    <canvas id="gardenCanvas" width="1200" height="680"></canvas>
+    <canvas id="gardenCanvas"></canvas>
   </div>
 
-  <div class="hint-bar" id="hintBar">👆 Touch the canvas to read live SPL · Use tools to toggle layers</div>
+  <div class="hint-bar" id="hintBar">👆 Drag any speaker to move it · Tap the canvas to read SPL</div>
 </div>
 
 <div id="reportPage">
@@ -305,10 +316,11 @@ tr:nth-child(even) td{background:#fafbfc}
     <div class="rep-header">
       <div>
         <h1>Acoustic Analysis Report</h1>
-        <p>Motivity · Outdoor Sound System · Ref MOT-EXT-2026</p>
+        <p>Motivity · Outdoor Audio System · Ref MOT-EXT-2026</p>
       </div>
       <div class="meta">
-        <b>Project:</b> Garden Path Installation<br>
+        <b>Location:</b> <span id="repParkName">—</span><br>
+        <b>Reference:</b> <span id="repParkExample">—</span><br>
         <b>Date:</b> <span id="repDate">—</span><br>
         <b>Standard:</b> IEC 60268-5 / IP66
       </div>
@@ -350,26 +362,111 @@ tr:nth-child(even) td{background:#fafbfc}
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   CONFIGURATION
+   SPEAKERS
    ═══════════════════════════════════════════════════════════ */
 const SPEAKERS = {
-  'AG-601': { name:'AG-601 Mushroom', watt:30, sens:92, angle:360, cover:6.0, color:'#e60012' },
-  'AG-801': { name:'AG-801 Rock',     watt:50, sens:94, angle:360, cover:8.0, color:'#7f8c8d' }
+  'AG-601': { name:'AG-601 Mushroom', watt:30, sens:92, angle:360, cover:6.0 },
+  'AG-801': { name:'AG-801 Rock',     watt:50, sens:94, angle:360, cover:8.0 }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   PARK TYPES (with Dubai examples + acoustic profiles)
+   ═══════════════════════════════════════════════════════════ */
+const PARK_TYPES = {
+  public_park: {
+    name:'Public Park', example:'Zabeel Park - Dubai',
+    terrain:'grass',
+    absorption:0.35, bgNoise:55, splTarget:75,
+    coverMul:0.86, waveSpeed:0.85,
+    bgTop:'#0f2419', bgBot:'#1b4332',
+    pathColor:'#c9a87c', pathEdge:'#8b6d4c',
+    waveRGB:'46,204,113',
+    decorMix:{ palms:5, trees:4, bushes:8, flowers:40, rocks:8, benches:6, lamps:8, pools:0, pens:0, tracks:0 },
+    recommended:'AG-601'
+  },
+  zoo: {
+    name:'Zoo / Safari', example:'Dubai Safari Park',
+    terrain:'sand',
+    absorption:0.30, bgNoise:60, splTarget:70,
+    coverMul:0.88, waveSpeed:0.85,
+    bgTop:'#3a2510', bgBot:'#5c3d1a',
+    pathColor:'#a67c52', pathEdge:'#6b4423',
+    waveRGB:'245,158,11',
+    decorMix:{ palms:4, trees:6, bushes:10, flowers:20, rocks:12, benches:4, lamps:6, pools:0, pens:3, tracks:0 },
+    recommended:'AG-801'
+  },
+  waterpark: {
+    name:'Water Park', example:'Aquaventure - Atlantis Dubai',
+    terrain:'stone',
+    absorption:0.15, bgNoise:65, splTarget:80,
+    coverMul:0.94, waveSpeed:1.15,
+    bgTop:'#0a3d5c', bgBot:'#1a5f8a',
+    pathColor:'#e6c78a', pathEdge:'#a88b5c',
+    waveRGB:'56,189,248',
+    decorMix:{ palms:8, trees:2, bushes:4, flowers:20, rocks:4, benches:6, lamps:4, pools:3, pens:0, tracks:0 },
+    recommended:'AG-801'
+  },
+  botanical: {
+    name:'Botanical Garden', example:'Miracle Garden - Dubai',
+    terrain:'grass',
+    absorption:0.45, bgNoise:45, splTarget:65,
+    coverMul:0.82, waveSpeed:0.75,
+    bgTop:'#1a2e1a', bgBot:'#3d5c3d',
+    pathColor:'#d4c5a9', pathEdge:'#a09579',
+    waveRGB:'132,204,22',
+    decorMix:{ palms:4, trees:8, bushes:14, flowers:80, rocks:6, benches:6, lamps:4, pools:1, pens:0, tracks:0 },
+    recommended:'AG-601'
+  },
+  sports: {
+    name:'Sports Track', example:'Kite Beach - Dubai',
+    terrain:'sand',
+    absorption:0.25, bgNoise:60, splTarget:78,
+    coverMul:0.90, waveSpeed:0.90,
+    bgTop:'#1c2d3a', bgBot:'#3a4a5c',
+    pathColor:'#d97706', pathEdge:'#92400e',
+    waveRGB:'147,51,234',
+    decorMix:{ palms:6, trees:2, bushes:4, flowers:10, rocks:4, benches:8, lamps:10, pools:0, pens:0, tracks:1 },
+    recommended:'AG-801'
+  },
+  mall: {
+    name:'Commercial Promenade', example:'Dubai Mall - Outdoor Plaza',
+    terrain:'stone',
+    absorption:0.10, bgNoise:65, splTarget:80,
+    coverMul:0.96, waveSpeed:1.10,
+    bgTop:'#1a1a1f', bgBot:'#2f2f38',
+    pathColor:'#b8b8b8', pathEdge:'#7a7a7a',
+    waveRGB:'236,240,241',
+    decorMix:{ palms:4, trees:0, bushes:0, flowers:4, rocks:0, benches:6, lamps:10, pools:1, pens:0, tracks:0 },
+    recommended:'AG-801'
+  },
+  family: {
+    name:'Family Theme Park', example:'Global Village - Dubai',
+    terrain:'sand',
+    absorption:0.20, bgNoise:65, splTarget:78,
+    coverMul:0.92, waveSpeed:1.00,
+    bgTop:'#2d1f3d', bgBot:'#4a2d5c',
+    pathColor:'#c9a87c', pathEdge:'#8b6d4c',
+    waveRGB:'236,72,153',
+    decorMix:{ palms:4, trees:4, bushes:6, flowers:30, rocks:4, benches:8, lamps:12, pools:0, pens:0, tracks:0 },
+    recommended:'AG-801'
+  },
+  resort: {
+    name:'Resort', example:'Atlantis The Palm - Dubai',
+    terrain:'grass',
+    absorption:0.30, bgNoise:50, splTarget:70,
+    coverMul:0.88, waveSpeed:0.80,
+    bgTop:'#1a2e3d', bgBot:'#2d4a5c',
+    pathColor:'#e6d4a9', pathEdge:'#a89b79',
+    waveRGB:'56,189,248',
+    decorMix:{ palms:10, trees:2, bushes:6, flowers:40, rocks:6, benches:8, lamps:8, pools:2, pens:0, tracks:0 },
+    recommended:'AG-601'
+  }
 };
 
 const TERRAIN = {
-  grass: { absorption:0.35, bgTop:'#0f2419', bgBot:'#1b4332',
-           blade:'#2d6a4f', bladeHi:'#40916c',
-           path:'#8b5a3c', pathEdge:'#6b4423',
-           waveRGB:'46,204,113', speed:0.85, name:'Natural Grass' },
-  sand:  { absorption:0.20, bgTop:'#8b6a4a', bgBot:'#d4a373',
-           blade:'#bc6c25', bladeHi:'#e9c46a',
-           path:'#7f8c8d', pathEdge:'#5d6d7e',
-           waveRGB:'233,196,106', speed:1.00, name:'Sandy Soil' },
-  stone: { absorption:0.05, bgTop:'#1a252f', bgBot:'#2c3e50',
-           blade:'#34495e', bladeHi:'#4a6478',
-           path:'#95a5a6', pathEdge:'#6b7a7d',
-           waveRGB:'236,240,241', speed:1.20, name:'Stone Walkway' }
+  grass: { blade:'#2d6a4f', bladeHi:'#40916c' },
+  sand:  { blade:'#bc6c25', bladeHi:'#e9c46a' },
+  stone: { blade:'#34495e', bladeHi:'#4a6478' }
 };
 
 /* ═══════════════════════════════════════════════════════════
@@ -379,275 +476,425 @@ const cv = document.getElementById('gardenCanvas');
 const ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
 
+const baseW = 1200, baseH = 680;
+let dpr = 1;
+
 let state = {
-  len:100, qty:12, env:'grass', model:'AG-601',
-  t:0, hoverX:null, hoverY:null, hoverSPL:null,
+  len:100, qty:12,
+  parkType:'public_park', model:'AG-601',
+  positions: null,
+  t:0,
+  hoverX:null, hoverY:null, hoverSPL:null,
+  hoveredSpeaker:-1,
   layers:{ waves:true, heat:false, plants:true, labels:true }
 };
 
-let decor = { trees:[], bushes:[], flowers:[], rocks:[], pebbles:[] };
-const baseW = 1200, baseH = 680;
+let decor = { trees:[], bushes:[], flowers:[], rocks:[], pebbles:[], benches:[], lamps:[] };
+
+let terrainLayer = null;
+let decorLayer   = null;
+let heatLayer    = null;
+let heatDirty    = true;
+let lastTime     = 0;
+
+let dragIndex  = -1;
+let dragOffset = {x:0, y:0};
 
 /* ═══════════════════════════════════════════════════════════
-   CANVAS RESPONSIVE SIZING
+   HELPERS
+   ═══════════════════════════════════════════════════════════ */
+function getSpacing(){
+  return state.qty > 1 ? state.len / (state.qty - 1) : state.len;
+}
+
+function getEffectiveCover(){
+  const spk = SPEAKERS[state.model];
+  const P = PARK_TYPES[state.parkType];
+  return spk.cover * P.coverMul;
+}
+
+function seededRand(seed){
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
+
+function getPoolPositions(W, H){
+  const pathTop = H * 0.58 - 50;
+  const pathBot = H * 0.58 + 50;
+  return [
+    {x: W*0.25, y: pathTop - 70, w: 180, h: 90},
+    {x: W*0.70, y: pathTop - 70, w: 180, h: 90},
+    {x: W*0.50, y: pathBot + 85, w: 220, h: 100},
+    {x: W*0.15, y: pathBot + 85, w: 150, h: 75},
+    {x: W*0.85, y: pathBot + 85, w: 150, h: 75}
+  ];
+}
+
+function getPenPositions(W, H){
+  const pathTop = H * 0.58 - 50;
+  const pathBot = H * 0.58 + 50;
+  return [
+    {x: W*0.18, y: pathTop - 80, w: 120, h: 60},
+    {x: W*0.50, y: pathTop - 80, w: 120, h: 60},
+    {x: W*0.82, y: pathTop - 80, w: 120, h: 60},
+    {x: W*0.28, y: pathBot + 80, w: 120, h: 60},
+    {x: W*0.72, y: pathBot + 80, w: 120, h: 60}
+  ];
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESIZE (DPR-aware)
    ═══════════════════════════════════════════════════════════ */
 function resizeCanvas(){
   const wrap = cv.parentElement;
   const rect = wrap.getBoundingClientRect();
   const aspect = baseW / baseH;
 
-  let w = rect.width;
-  let h = rect.height;
+  let w = rect.width, h = rect.height;
+  if (w / h > aspect) w = h * aspect; else h = w / aspect;
 
-  if (w / h > aspect) w = h * aspect;
-  else h = w / aspect;
-
-  cv.width  = baseW;
-  cv.height = baseH;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width  = Math.round(baseW * dpr);
+  cv.height = Math.round(baseH * dpr);
   cv.style.width  = Math.round(w) + 'px';
   cv.style.height = Math.round(h) + 'px';
-}
 
-/* ═══════════════════════════════════════════════════════════
-   INIT
-   ═══════════════════════════════════════════════════════════ */
-function onChange(){
-  state.len   = +$('area_len').value || 100;
-  state.qty   = +$('qty').value || 1;
-  state.env   = $('env_type').value;
-  state.model = $('model_select').value;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  heatDirty = true;
 
-  if (!decor._env || decor._env !== state.env){
-    generateDecor();
-    decor._env = state.env;
+  if (decor._park){
+    bakeTerrain();
+    bakeDecor();
   }
-  updateKPI();
-}
-
-function toggle(key){
-  state.layers[key] = !state.layers[key];
-  const btn = $('tg' + key.charAt(0).toUpperCase() + key.slice(1));
-  if (btn) btn.classList.toggle('on', state.layers[key]);
-}
-
-function updateKPI(){
-  const spk = SPEAKERS[state.model];
-  const totalW = spk.watt * state.qty;
-  const spacing = state.len / state.qty;
-  const coverage = Math.min(100, (spk.cover / spacing) * 100);
-
-  $('kpiSpkV').textContent = state.qty;
-  $('kpiPowV').textContent = totalW;
-  $('kpiSpcV').textContent = spacing.toFixed(1) + ' m';
-  $('kpiCovV').textContent = coverage.toFixed(0) + '%';
-
-  $('kpiCov').className = 'kpi ' + (coverage >= 75 ? 'ok' : 'warn');
-  $('kpiSpc').className = 'kpi ' + (spacing <= spk.cover * 1.4 ? 'ok' : 'warn');
 }
 
 /* ═══════════════════════════════════════════════════════════
-   MOBILE DRAWER
+   BAKE — Terrain + Decor + Heat
    ═══════════════════════════════════════════════════════════ */
-function openSidebar(){
-  $('sidebar').classList.add('open');
-  $('backdrop').classList.add('show');
-}
-function closeSidebar(){
-  $('sidebar').classList.remove('open');
-  $('backdrop').classList.remove('show');
+function drawPool(tctx, x, y, w, h){
+  tctx.fillStyle = '#c9a87c';
+  tctx.beginPath();
+  if (tctx.roundRect) tctx.roundRect(x - w/2 - 5, y - h/2 - 5, w + 10, h + 10, 22);
+  else tctx.rect(x - w/2 - 5, y - h/2 - 5, w + 10, h + 10);
+  tctx.fill();
+
+  const grad = tctx.createRadialGradient(x, y, 5, x, y, Math.max(w,h)/2);
+  grad.addColorStop(0, '#5cb8e6');
+  grad.addColorStop(0.7, '#2a8fc9');
+  grad.addColorStop(1, '#1a6db5');
+  tctx.fillStyle = grad;
+  tctx.beginPath();
+  if (tctx.roundRect) tctx.roundRect(x - w/2, y - h/2, w, h, 18);
+  else tctx.rect(x - w/2, y - h/2, w, h);
+  tctx.fill();
+
+  tctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  tctx.lineWidth = 1.2;
+  for (let i = 0; i < 3; i++){
+    tctx.beginPath();
+    tctx.arc(x - w/3 + i * w/4, y, h/5, Math.PI * 0.1, Math.PI * 0.9);
+    tctx.stroke();
+  }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   DECOR GENERATOR
-   ═══════════════════════════════════════════════════════════ */
-function generateDecor(){
-  decor.trees = []; decor.bushes = []; decor.flowers = [];
-  decor.rocks = []; decor.pebbles = [];
+function drawPen(tctx, x, y, w, h, rng){
+  tctx.strokeStyle = '#8b6914';
+  tctx.lineWidth = 2.2;
+  tctx.setLineDash([6, 4]);
+  tctx.strokeRect(x - w/2, y - h/2, w, h);
+  tctx.setLineDash([]);
 
+  const ax = x + (rng() - 0.5) * w * 0.25;
+  const ay = y + (rng() - 0.5) * h * 0.25;
+  tctx.fillStyle = '#f5f5f5';
+  tctx.beginPath();
+  tctx.ellipse(ax, ay, 13, 6, 0, 0, Math.PI * 2);
+  tctx.fill();
+  tctx.beginPath();
+  tctx.arc(ax + 11, ay - 4, 4.5, 0, Math.PI * 2);
+  tctx.fill();
+
+  tctx.strokeStyle = '#8b6914';
+  tctx.lineWidth = 1.5;
+  tctx.beginPath();
+  tctx.moveTo(ax + 11, ay - 7);
+  tctx.lineTo(ax + 14, ay - 13);
+  tctx.moveTo(ax + 11, ay - 7);
+  tctx.lineTo(ax + 9, ay - 13);
+  tctx.stroke();
+
+  tctx.fillStyle = '#e5e5e5';
+  tctx.fillRect(ax - 9, ay + 4, 2, 5);
+  tctx.fillRect(ax + 6, ay + 4, 2, 5);
+}
+
+function drawTrack(tctx, W, H, pathTop, pathBot){
+  tctx.fillStyle = '#d97706';
+  tctx.fillRect(60, pathTop, W - 120, 100);
+
+  tctx.strokeStyle = '#fff';
+  tctx.lineWidth = 2;
+  for (let i = 1; i < 4; i++){
+    const y = pathTop + (100 / 4) * i;
+    tctx.beginPath();
+    tctx.moveTo(60, y);
+    tctx.lineTo(W - 60, y);
+    tctx.stroke();
+  }
+
+  tctx.strokeStyle = '#92400e';
+  tctx.lineWidth = 3;
+  tctx.beginPath();
+  tctx.moveTo(60, pathTop); tctx.lineTo(W - 60, pathTop);
+  tctx.moveTo(60, pathBot); tctx.lineTo(W - 60, pathBot);
+  tctx.stroke();
+
+  tctx.fillStyle = 'rgba(255,255,255,0.85)';
+  tctx.font = 'bold 9px Cairo';
+  tctx.textAlign = 'center';
+  const pxPerM = (W - 200) / state.len;
+  const stepM = state.len > 100 ? 50 : 25;
+  for (let m = stepM; m < state.len; m += stepM){
+    const x = 100 + m * pxPerM;
+    tctx.fillText(m + 'm', x, pathTop + 14);
+  }
+}
+
+function bakeTerrain(){
   const W = baseW, H = baseH;
+  const P = PARK_TYPES[state.parkType];
+  const T = TERRAIN[P.terrain];
+  const rng = seededRand(42 + state.parkType.charCodeAt(0));
+
+  terrainLayer = document.createElement('canvas');
+  terrainLayer.width  = W * dpr;
+  terrainLayer.height = H * dpr;
+  const tctx = terrainLayer.getContext('2d');
+  tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const bg = tctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, P.bgTop);
+  bg.addColorStop(1, P.bgBot);
+  tctx.fillStyle = bg;
+  tctx.fillRect(0, 0, W, H);
+
   const pathY = H * 0.58;
   const pathTop = pathY - 50;
   const pathBot = pathY + 50;
 
-  for (let i = 0; i < 6; i++){
-    decor.trees.push({
-      x: 100 + Math.random() * (W - 200),
-      y: 40 + Math.random() * (pathTop - 100),
-      r: 22 + Math.random() * 18
-    });
-  }
-  for (let i = 0; i < 8; i++){
-    decor.bushes.push({
-      x: 60 + Math.random() * (W - 120),
-      y: pathBot + 40 + Math.random() * (H - pathBot - 100),
-      r: 14 + Math.random() * 10
-    });
-  }
-  for (let i = 0; i < 40; i++){
-    const top = Math.random() < 0.5;
-    decor.flowers.push({
-      x: 40 + Math.random() * (W - 80),
-      y: top ? 20 + Math.random() * (pathTop - 60)
-             : pathBot + 20 + Math.random() * (H - pathBot - 60),
-      c: ['#fbbf24','#f472b6','#a78bfa','#fff'][Math.floor(Math.random()*4)],
-      s: 1.5 + Math.random() * 1.5
-    });
-  }
-  for (let i = 0; i < 10; i++){
-    const top = Math.random() < 0.5;
-    decor.rocks.push({
-      x: 40 + Math.random() * (W - 80),
-      y: top ? 30 + Math.random() * (pathTop - 60)
-             : pathBot + 30 + Math.random() * (H - pathBot - 60),
-      s: 4 + Math.random() * 6,
-      rot: Math.random() * Math.PI
-    });
-  }
-  for (let i = 0; i < 60; i++){
-    decor.pebbles.push({
-      x: 100 + Math.random() * (W - 200),
-      y: pathTop + 8 + Math.random() * (100 - 16),
-      s: 1 + Math.random() * 2
-    });
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════
-   RENDER LOOP
-   ═══════════════════════════════════════════════════════════ */
-function loop(){
-  state.t += 0.022;
-  draw();
-  requestAnimationFrame(loop);
-}
-
-function draw(){
-  const W = cv.width, H = cv.height;
-  const T = TERRAIN[state.env];
-  const spk = SPEAKERS[state.model];
-  const pathY = H * 0.58;
-  const pathTop = pathY - 50;
-  const pathBot = pathY + 50;
-
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-  bgGrad.addColorStop(0, T.bgTop);
-  bgGrad.addColorStop(1, T.bgBot);
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, W, H);
-
-  drawTerrainTexture(W, H, T);
-  drawPath(W, pathY, pathTop, pathBot, T);
-
-  if (state.layers.plants) drawDecor();
-  if (state.layers.heat) drawHeatmap(W, pathY, spk);
-  if (state.layers.waves) drawWaves(W, spk, T);
-
-  drawSpeakers(W, pathY, spk);
-  if (state.layers.labels) drawLabels(W, pathY, spk);
-  drawRuler(W, H);
-
-  if (state.hoverX !== null) drawHoverInfo();
-}
-
-/* ═══════════════════════════════════════════════════════════
-   TERRAIN TEXTURE
-   ═══════════════════════════════════════════════════════════ */
-function drawTerrainTexture(W, H, T){
-  if (state.env === 'grass'){
-    ctx.strokeStyle = T.blade;
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 800; i++){
-      const x = Math.random() * W, y = Math.random() * H;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + (Math.random() - 0.5) * 3, y - 3);
-      ctx.stroke();
+  if (P.terrain === 'grass'){
+    tctx.strokeStyle = T.blade;
+    tctx.lineWidth = 1;
+    for (let i = 0; i < 900; i++){
+      const x = rng() * W, y = rng() * H;
+      if (y > pathTop && y < pathBot) continue;
+      tctx.beginPath();
+      tctx.moveTo(x, y);
+      tctx.lineTo(x + (rng() - 0.5) * 3, y - 3);
+      tctx.stroke();
     }
-    ctx.fillStyle = T.bladeHi;
-    for (let i = 0; i < 100; i++){
-      ctx.fillRect(Math.random()*W, Math.random()*H, 1, 2);
+    tctx.fillStyle = T.bladeHi;
+    for (let i = 0; i < 120; i++){
+      const x = rng()*W, y = rng()*H;
+      if (y > pathTop && y < pathBot) continue;
+      tctx.fillRect(x, y, 1, 2);
     }
-  } else if (state.env === 'sand'){
-    for (let i = 0; i < 3000; i++){
-      const x = Math.random()*W, y = Math.random()*H;
-      ctx.fillStyle = Math.random() < 0.5 ? T.blade : T.bladeHi;
-      ctx.globalAlpha = 0.3 + Math.random()*0.4;
-      ctx.fillRect(x, y, 1.5, 1.5);
+  } else if (P.terrain === 'sand'){
+    for (let i = 0; i < 3200; i++){
+      const x = rng()*W, y = rng()*H;
+      if (y > pathTop && y < pathBot) continue;
+      tctx.fillStyle = rng() < 0.5 ? T.blade : T.bladeHi;
+      tctx.globalAlpha = 0.3 + rng()*0.4;
+      tctx.fillRect(x, y, 1.5, 1.5);
     }
-    ctx.globalAlpha = 1;
+    tctx.globalAlpha = 1;
   } else {
-    ctx.strokeStyle = T.blade;
-    ctx.lineWidth = 1.2;
+    tctx.strokeStyle = T.blade;
+    tctx.lineWidth = 1.2;
     const slab = 70;
     for (let x = 0; x <= W; x += slab){
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      tctx.beginPath(); tctx.moveTo(x, 0); tctx.lineTo(x, H); tctx.stroke();
     }
     for (let y = 0; y <= H; y += slab){
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      tctx.beginPath(); tctx.moveTo(0, y); tctx.lineTo(W, y); tctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(255,255,255,0.03)';
-    ctx.lineWidth = 2;
+    tctx.strokeStyle = 'rgba(255,255,255,0.03)';
+    tctx.lineWidth = 2;
     for (let x = 3; x <= W; x += slab){
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      tctx.beginPath(); tctx.moveTo(x, 0); tctx.lineTo(x, H); tctx.stroke();
+    }
+  }
+
+  if (P.decorMix.pools > 0){
+    const pp = getPoolPositions(W, H);
+    for (let i = 0; i < P.decorMix.pools && i < pp.length; i++){
+      drawPool(tctx, pp[i].x, pp[i].y, pp[i].w, pp[i].h);
+    }
+  }
+
+  if (P.decorMix.pens > 0){
+    const penPos = getPenPositions(W, H);
+    for (let i = 0; i < P.decorMix.pens && i < penPos.length; i++){
+      drawPen(tctx, penPos[i].x, penPos[i].y, penPos[i].w, penPos[i].h, rng);
+    }
+  }
+
+  if (P.decorMix.tracks > 0){
+    drawTrack(tctx, W, H, pathTop, pathBot);
+  } else {
+    tctx.fillStyle = 'rgba(0,0,0,0.25)';
+    tctx.fillRect(60, pathTop + 6, W - 120, 100);
+
+    const g = tctx.createLinearGradient(0, pathTop, 0, pathBot);
+    g.addColorStop(0, P.pathEdge);
+    g.addColorStop(0.5, P.pathColor);
+    g.addColorStop(1, P.pathEdge);
+    tctx.fillStyle = g;
+    tctx.fillRect(60, pathTop, W - 120, 100);
+
+    tctx.strokeStyle = 'rgba(0,0,0,0.4)';
+    tctx.lineWidth = 2;
+    tctx.beginPath();
+    tctx.moveTo(60, pathTop); tctx.lineTo(W - 60, pathTop);
+    tctx.moveTo(60, pathBot); tctx.lineTo(W - 60, pathBot);
+    tctx.stroke();
+
+    if (decor.pebbles.length){
+      tctx.fillStyle = 'rgba(0,0,0,0.15)';
+      decor.pebbles.forEach(p => {
+        tctx.beginPath(); tctx.arc(p.x, p.y, p.s, 0, Math.PI*2); tctx.fill();
+      });
     }
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   PATH
-   ═══════════════════════════════════════════════════════════ */
-function drawPath(W, pathY, pathTop, pathBot, T){
-  ctx.fillStyle = 'rgba(0,0,0,0.25)';
-  ctx.fillRect(60, pathTop + 6, W - 120, 100);
+function drawPalm(dctx, x, y, size){
+  dctx.beginPath();
+  dctx.ellipse(x + size*0.15, y + size*0.18, size*1.15, size*0.4, 0, 0, Math.PI*2);
+  dctx.fillStyle = 'rgba(0,0,0,0.35)';
+  dctx.fill();
 
-  const g = ctx.createLinearGradient(0, pathTop, 0, pathBot);
-  g.addColorStop(0, T.pathEdge);
-  g.addColorStop(0.5, T.path);
-  g.addColorStop(1, T.pathEdge);
-  ctx.fillStyle = g;
-  ctx.fillRect(60, pathTop, W - 120, 100);
+  dctx.strokeStyle = '#8b6914';
+  dctx.lineWidth = size * 0.20;
+  dctx.lineCap = 'round';
+  dctx.beginPath();
+  dctx.moveTo(x, y);
+  dctx.quadraticCurveTo(x - size*0.08, y - size*0.4, x, y - size*0.85);
+  dctx.stroke();
 
-  ctx.strokeStyle = 'rgba(0,0,0,0.4)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(60, pathTop); ctx.lineTo(W - 60, pathTop);
-  ctx.moveTo(60, pathBot); ctx.lineTo(W - 60, pathBot);
-  ctx.stroke();
+  dctx.strokeStyle = 'rgba(0,0,0,0.25)';
+  dctx.lineWidth = 1;
+  for (let i = 1; i < 5; i++){
+    const ty = y - size*0.85 * (i / 5);
+    dctx.beginPath();
+    dctx.moveTo(x - size*0.10, ty);
+    dctx.lineTo(x + size*0.10, ty);
+    dctx.stroke();
+  }
 
-  ctx.fillStyle = 'rgba(0,0,0,0.15)';
-  decor.pebbles.forEach(p => {
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI*2); ctx.fill();
-  });
+  const topX = x, topY = y - size * 0.85;
+  const frondCount = 9;
+  for (let i = 0; i < frondCount; i++){
+    const angle = (i / frondCount) * Math.PI * 2 - Math.PI/2;
+    const len = size * (0.85 + Math.sin(i * 1.3) * 0.18);
+    const endX = topX + Math.cos(angle) * len;
+    const endY = topY + Math.sin(angle) * len * 0.75;
+    const ctrlX = topX + Math.cos(angle) * len * 0.5;
+    const ctrlY = topY + Math.sin(angle) * len * 0.5 - size * 0.15;
+    dctx.strokeStyle = i % 2 ? '#2d6a4f' : '#40916c';
+    dctx.lineWidth = size * 0.08;
+    dctx.beginPath();
+    dctx.moveTo(topX, topY);
+    dctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+    dctx.stroke();
+  }
+
+  dctx.beginPath();
+  dctx.arc(topX, topY, size * 0.13, 0, Math.PI*2);
+  dctx.fillStyle = '#5a3a1a';
+  dctx.fill();
 }
 
-/* ═══════════════════════════════════════════════════════════
-   DECOR
-   ═══════════════════════════════════════════════════════════ */
-function drawDecor(){
+function drawRegularTree(dctx, x, y, r){
+  dctx.beginPath();
+  dctx.ellipse(x + 4, y + 4, r, r*0.85, 0, 0, Math.PI*2);
+  dctx.fillStyle = 'rgba(0,0,0,0.35)';
+  dctx.fill();
+
+  const grad = dctx.createRadialGradient(x, y, 0, x, y, r);
+  grad.addColorStop(0, '#2d6a4f');
+  grad.addColorStop(0.7, '#1b4332');
+  grad.addColorStop(1, '#0f2419');
+  dctx.beginPath(); dctx.arc(x, y, r, 0, Math.PI*2);
+  dctx.fillStyle = grad; dctx.fill();
+
+  dctx.strokeStyle = 'rgba(64,145,108,0.5)';
+  dctx.lineWidth = 1;
+  for (let i = 0; i < 8; i++){
+    const a = (i/8)*Math.PI*2;
+    dctx.beginPath();
+    dctx.moveTo(x, y);
+    dctx.lineTo(x + Math.cos(a)*r*0.9, y + Math.sin(a)*r*0.9);
+    dctx.stroke();
+  }
+  dctx.beginPath(); dctx.arc(x, y, 3, 0, Math.PI*2);
+  dctx.fillStyle = '#7f4f24'; dctx.fill();
+}
+
+function drawBench(dctx, x, y){
+  dctx.fillStyle = 'rgba(0,0,0,0.3)';
+  dctx.fillRect(x - 16, y + 1, 32, 3);
+  dctx.fillStyle = '#8b5a3c';
+  dctx.fillRect(x - 15, y - 3, 30, 4);
+  dctx.fillStyle = '#6b4423';
+  dctx.fillRect(x - 15, y - 8, 30, 2);
+  dctx.fillStyle = '#3a2a1a';
+  dctx.fillRect(x - 12, y + 1, 2, 3);
+  dctx.fillRect(x + 10, y + 1, 2, 3);
+}
+
+function drawLamp(dctx, x, y){
+  dctx.beginPath();
+  dctx.ellipse(x, y + 2, 5, 2, 0, 0, Math.PI*2);
+  dctx.fillStyle = 'rgba(0,0,0,0.4)';
+  dctx.fill();
+
+  dctx.strokeStyle = '#2a2a2a';
+  dctx.lineWidth = 2;
+  dctx.beginPath();
+  dctx.moveTo(x, y);
+  dctx.lineTo(x, y - 30);
+  dctx.stroke();
+
+  dctx.beginPath();
+  dctx.arc(x, y - 32, 4, 0, Math.PI*2);
+  dctx.fillStyle = '#f59e0b';
+  dctx.fill();
+
+  const grad = dctx.createRadialGradient(x, y - 32, 2, x, y - 32, 18);
+  grad.addColorStop(0, 'rgba(245,158,11,0.5)');
+  grad.addColorStop(1, 'rgba(245,158,11,0)');
+  dctx.fillStyle = grad;
+  dctx.beginPath();
+  dctx.arc(x, y - 32, 18, 0, Math.PI*2);
+  dctx.fill();
+}
+
+function bakeDecor(){
+  const W = baseW, H = baseH;
+  decorLayer = document.createElement('canvas');
+  decorLayer.width  = W * dpr;
+  decorLayer.height = H * dpr;
+  const dctx = decorLayer.getContext('2d');
+  dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
   decor.trees.forEach(t => {
-    ctx.beginPath();
-    ctx.ellipse(t.x + 4, t.y + 4, t.r, t.r*0.85, 0, 0, Math.PI*2);
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.fill();
-
-    const grad = ctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r);
-    grad.addColorStop(0, '#2d6a4f');
-    grad.addColorStop(0.7, '#1b4332');
-    grad.addColorStop(1, '#0f2419');
-    ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI*2);
-    ctx.fillStyle = grad; ctx.fill();
-
-    ctx.strokeStyle = 'rgba(64,145,108,0.5)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 8; i++){
-      const a = (i/8)*Math.PI*2;
-      ctx.beginPath();
-      ctx.moveTo(t.x, t.y);
-      ctx.lineTo(t.x + Math.cos(a)*t.r*0.9, t.y + Math.sin(a)*t.r*0.9);
-      ctx.stroke();
-    }
-    ctx.beginPath(); ctx.arc(t.x, t.y, 3, 0, Math.PI*2);
-    ctx.fillStyle = '#7f4f24'; ctx.fill();
+    if (t.kind === 'palm') drawPalm(dctx, t.x, t.y, t.r);
+    else drawRegularTree(dctx, t.x, t.y, t.r);
   });
 
   decor.bushes.forEach(b => {
@@ -655,56 +902,73 @@ function drawDecor(){
       const a = (i/5)*Math.PI*2;
       const bx = b.x + Math.cos(a)*b.r*0.5;
       const by = b.y + Math.sin(a)*b.r*0.5;
-      ctx.beginPath(); ctx.arc(bx, by, b.r*0.7, 0, Math.PI*2);
-      ctx.fillStyle = i%2===0 ? '#2d6a4f' : '#1b4332';
-      ctx.fill();
+      dctx.beginPath(); dctx.arc(bx, by, b.r*0.7, 0, Math.PI*2);
+      dctx.fillStyle = i%2===0 ? '#2d6a4f' : '#1b4332';
+      dctx.fill();
     }
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r*0.5, 0, Math.PI*2);
-    ctx.fillStyle = '#40916c'; ctx.fill();
+    dctx.beginPath(); dctx.arc(b.x, b.y, b.r*0.5, 0, Math.PI*2);
+    dctx.fillStyle = '#40916c'; dctx.fill();
   });
 
   decor.rocks.forEach(r => {
-    ctx.save();
-    ctx.translate(r.x, r.y); ctx.rotate(r.rot);
-    ctx.beginPath();
+    dctx.save();
+    dctx.translate(r.x, r.y); dctx.rotate(r.rot);
+    dctx.beginPath();
     for (let i = 0; i < 6; i++){
       const a = (i/6)*Math.PI*2;
-      const rad = r.s * (0.8 + Math.random()*0.4);
-      if (i === 0) ctx.moveTo(Math.cos(a)*rad, Math.sin(a)*rad);
-      else ctx.lineTo(Math.cos(a)*rad, Math.sin(a)*rad);
+      const rad = r.s * r.verts[i];
+      if (i === 0) dctx.moveTo(Math.cos(a)*rad, Math.sin(a)*rad);
+      else dctx.lineTo(Math.cos(a)*rad, Math.sin(a)*rad);
     }
-    ctx.closePath();
-    ctx.fillStyle = '#555'; ctx.fill();
-    ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.restore();
+    dctx.closePath();
+    dctx.fillStyle = '#555'; dctx.fill();
+    dctx.strokeStyle = '#333'; dctx.lineWidth = 1; dctx.stroke();
+    dctx.restore();
   });
 
   decor.flowers.forEach(f => {
-    ctx.beginPath(); ctx.arc(f.x, f.y, f.s, 0, Math.PI*2);
-    ctx.fillStyle = f.c; ctx.globalAlpha = 0.9;
-    ctx.fill(); ctx.globalAlpha = 1;
+    dctx.beginPath(); dctx.arc(f.x, f.y, f.s, 0, Math.PI*2);
+    dctx.fillStyle = f.c; dctx.globalAlpha = 0.9;
+    dctx.fill(); dctx.globalAlpha = 1;
   });
+
+  decor.benches.forEach(b => drawBench(dctx, b.x, b.y));
+  decor.lamps.forEach(l => drawLamp(dctx, l.x, l.y));
 }
 
-/* ═══════════════════════════════════════════════════════════
-   HEATMAP
-   ═══════════════════════════════════════════════════════════ */
-function drawHeatmap(W, pathY, spk){
-  const positions = getSpeakerPositions(W);
+function bakeHeat(){
+  const W = baseW, H = baseH;
+  const spk = SPEAKERS[state.model];
+
+  heatLayer = document.createElement('canvas');
+  heatLayer.width  = W * dpr;
+  heatLayer.height = H * dpr;
+  const hctx = heatLayer.getContext('2d');
+  hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const positions = getSpeakerPositions();
+  if (!positions.length){ heatDirty = false; return; }
+
   const step = 12;
-  for (let py = 20; py < cv.height - 20; py += step){
+  const basePower = spk.sens + 10*Math.log10(spk.watt);
+
+  for (let py = 20; py < H - 20; py += step){
     for (let px = 20; px < W - 20; px += step){
       let minD = Infinity;
-      positions.forEach(p => {
-        const d = Math.hypot(px - p.x, py - p.y);
+      for (let i = 0; i < positions.length; i++){
+        const dx = px - positions[i].x, dy = py - positions[i].y;
+        const d = dx*dx + dy*dy;
         if (d < minD) minD = d;
-      });
-      const spl = spk.sens + 10*Math.log10(spk.watt) - 20*Math.log10(Math.max(1, minD/15));
-      ctx.fillStyle = splColor(spl);
-      ctx.fillRect(px, py, step, step);
+      }
+      minD = Math.sqrt(minD);
+      const spl = basePower - 20*Math.log10(Math.max(1, minD/15));
+      hctx.fillStyle = splColor(spl);
+      hctx.fillRect(px, py, step, step);
     }
   }
+  heatDirty = false;
 }
+
 function splColor(spl){
   if (spl < 60) return 'rgba(20,30,50,0.55)';
   if (spl < 70) return 'rgba(30,80,140,0.5)';
@@ -715,38 +979,129 @@ function splColor(spl){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SOUND WAVES
+   DECOR GENERATION
    ═══════════════════════════════════════════════════════════ */
-function drawWaves(W, spk, T){
-  const positions = getSpeakerPositions(W);
-  const maxR = 130, numRings = 4;
-  positions.forEach((p, i) => {
-    for (let r = 0; r < numRings; r++){
-      const offset = (state.t * T.speed + r*0.25 + i*0.05) % 1;
-      const radius = offset * maxR;
-      const alpha = (1 - offset) * 0.55;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, radius, 0, Math.PI*2);
-      ctx.strokeStyle = `rgba(${T.waveRGB},${alpha})`;
-      ctx.lineWidth = 2.2;
-      ctx.shadowColor = `rgba(${T.waveRGB},${alpha*0.8})`;
-      ctx.shadowBlur = 14;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
+function generateDecor(){
+  decor.trees = []; decor.bushes = []; decor.flowers = [];
+  decor.rocks = []; decor.pebbles = []; decor.benches = []; decor.lamps = [];
 
-      if (radius > 8){
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius - 4, 0, Math.PI*2);
-        ctx.strokeStyle = `rgba(${T.waveRGB},${alpha*0.4})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
+  const W = baseW, H = baseH;
+  const P = PARK_TYPES[state.parkType];
+  const pathY = H * 0.58;
+  const pathTop = pathY - 50;
+  const pathBot = pathY + 50;
+  const rng = seededRand(1337 + state.parkType.charCodeAt(0));
+
+  const reserved = [];
+  if (P.decorMix.pools > 0){
+    const pp = getPoolPositions(W, H);
+    for (let i = 0; i < P.decorMix.pools && i < pp.length; i++){
+      reserved.push({x: pp[i].x, y: pp[i].y, r: Math.max(pp[i].w, pp[i].h) * 0.65});
     }
-  });
+  }
+  if (P.decorMix.pens > 0){
+    const penPos = getPenPositions(W, H);
+    for (let i = 0; i < P.decorMix.pens && i < penPos.length; i++){
+      reserved.push({x: penPos[i].x, y: penPos[i].y, r: Math.max(penPos[i].w, penPos[i].h) * 0.65});
+    }
+  }
+
+  function isReserved(x, y, padding = 30){
+    for (let i = 0; i < reserved.length; i++){
+      const dx = x - reserved[i].x, dy = y - reserved[i].y;
+      const rr = reserved[i].r + padding;
+      if (dx*dx + dy*dy < rr*rr) return true;
+    }
+    return false;
+  }
+
+  function tryPlace(minX, maxX, minY, maxY){
+    for (let attempt = 0; attempt < 20; attempt++){
+      const x = minX + rng() * (maxX - minX);
+      const y = minY + rng() * (maxY - minY);
+      if (!isReserved(x, y, 25)) return {x, y};
+    }
+    return null;
+  }
+
+  for (let i = 0; i < P.decorMix.palms; i++){
+    const pos = tryPlace(80, W - 80, 40, pathTop - 60);
+    if (pos){
+      decor.trees.push({x: pos.x, y: pos.y, r: 26 + rng()*12, kind: 'palm'});
+    }
+  }
+
+  for (let i = 0; i < P.decorMix.trees; i++){
+    const pos = tryPlace(80, W - 80, 40, pathTop - 60);
+    if (pos){
+      decor.trees.push({x: pos.x, y: pos.y, r: 22 + rng()*14, kind: 'tree'});
+    }
+  }
+
+  for (let i = 0; i < P.decorMix.bushes; i++){
+    const pos = tryPlace(60, W - 60, pathBot + 35, H - 70);
+    if (pos){
+      decor.bushes.push({x: pos.x, y: pos.y, r: 14 + rng()*8});
+    }
+  }
+
+  for (let i = 0; i < P.decorMix.flowers; i++){
+    const top = rng() < 0.5;
+    const x = 40 + rng() * (W - 80);
+    const y = top ? 20 + rng() * (pathTop - 60) : pathBot + 20 + rng() * (H - pathBot - 60);
+    if (isReserved(x, y, 12)) continue;
+    decor.flowers.push({
+      x, y,
+      c: ['#fbbf24','#f472b6','#a78bfa','#fff','#ef4444'][Math.floor(rng()*5)],
+      s: 1.5 + rng() * 1.6
+    });
+  }
+
+  for (let i = 0; i < P.decorMix.rocks; i++){
+    const top = rng() < 0.5;
+    const x = 40 + rng() * (W - 80);
+    const y = top ? 30 + rng() * (pathTop - 60) : pathBot + 30 + rng() * (H - pathBot - 60);
+    if (isReserved(x, y, 12)) continue;
+    decor.rocks.push({
+      x, y,
+      s: 4 + rng() * 6,
+      rot: rng() * Math.PI,
+      verts: Array.from({length:6}, () => 0.8 + rng()*0.4)
+    });
+  }
+
+  for (let i = 0; i < P.decorMix.benches; i++){
+    const side = rng() < 0.5 ? -1 : 1;
+    const x = 120 + rng() * (W - 240);
+    const y = side < 0 ? pathTop - 22 : pathBot + 22;
+    decor.benches.push({x, y});
+  }
+
+  for (let i = 0; i < P.decorMix.lamps; i++){
+    const side = rng() < 0.5 ? -1 : 1;
+    const x = 100 + rng() * (W - 200);
+    const y = side < 0 ? pathTop - 15 : pathBot + 15;
+    decor.lamps.push({x, y});
+  }
+
+  for (let i = 0; i < 60; i++){
+    decor.pebbles.push({
+      x: 100 + rng() * (W - 200),
+      y: pathTop + 8 + rng() * (100 - 16),
+      s: 1 + rng() * 2
+    });
+  }
+  decor._park = state.parkType;
 }
 
-function getSpeakerPositions(W){
-  const pathY = cv.height * 0.58;
+/* ═══════════════════════════════════════════════════════════
+   SPEAKER POSITIONS
+   ═══════════════════════════════════════════════════════════ */
+function getSpeakerPositions(){
+  if (state.positions !== null) return state.positions;
+
+  const W = baseW, H = baseH;
+  const pathY = H * 0.58;
   const startX = 100, endX = W - 100;
   const span = endX - startX;
   const spacing = state.qty > 1 ? span / (state.qty - 1) : 0;
@@ -758,18 +1113,170 @@ function getSpeakerPositions(W){
   return positions;
 }
 
+function hitTestSpeaker(x, y){
+  const positions = getSpeakerPositions();
+  const HIT_RADIUS = 28;
+  for (let i = positions.length - 1; i >= 0; i--){
+    const dx = x - positions[i].x;
+    const dy = y - positions[i].y;
+    if (dx*dx + dy*dy <= HIT_RADIUS * HIT_RADIUS) return i;
+  }
+  return -1;
+}
+
+function resetPositions(){
+  if (state.positions === null) return;
+  state.positions = null;
+  heatDirty = true;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ONCHANGE
+   ═══════════════════════════════════════════════════════════ */
+function onChange(){
+  const rawLen = +$('area_len').value;
+  const rawQty = +$('qty').value;
+  const newLen = Math.max(5, Math.min(500, isFinite(rawLen) ? rawLen : 100));
+  const newQty = Math.max(1, Math.min(40, isFinite(rawQty) ? Math.floor(rawQty) : 1));
+  const newPark = $('park_type').value;
+
+  const posReset = (newQty !== state.qty || newLen !== state.len);
+  if (posReset) state.positions = null;
+
+  state.len = newLen;
+  state.qty = newQty;
+  state.parkType = newPark;
+  state.model = $('model_select').value;
+
+  if (newLen !== rawLen) $('area_len').value = newLen;
+  if (newQty !== rawQty) $('qty').value = newQty;
+
+  if (decor._park !== state.parkType){
+    generateDecor();
+    bakeTerrain();
+    bakeDecor();
+  }
+
+  heatDirty = true;
+  updateKPI();
+}
+
+function toggle(key){
+  state.layers[key] = !state.layers[key];
+  const btn = $('tg' + key.charAt(0).toUpperCase() + key.slice(1));
+  if (btn) btn.classList.toggle('on', state.layers[key]);
+  if (key === 'heat') heatDirty = true;
+}
+
+function updateKPI(){
+  const spk = SPEAKERS[state.model];
+  const totalW = spk.watt * state.qty;
+  const spacing = getSpacing();
+  const effectiveCover = getEffectiveCover();
+  const coverage = spacing > 0 ? Math.min(100, (effectiveCover / spacing) * 100) : 0;
+
+  $('kpiSpkV').textContent = state.qty;
+  $('kpiPowV').textContent = totalW;
+  $('kpiSpcV').textContent = spacing.toFixed(1) + ' m';
+  $('kpiCovV').textContent = coverage.toFixed(0) + '%';
+
+  $('kpiCov').className = 'kpi ' + (coverage >= 75 ? 'ok' : 'warn');
+  $('kpiSpc').className = 'kpi ' + (spacing <= effectiveCover * 1.4 ? 'ok' : 'warn');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR
+   ═══════════════════════════════════════════════════════════ */
+function openSidebar(){
+  $('sidebar').classList.add('open');
+  $('backdrop').classList.add('show');
+}
+function closeSidebar(){
+  $('sidebar').classList.remove('open');
+  $('backdrop').classList.remove('show');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LOOP
+   ═══════════════════════════════════════════════════════════ */
+function loop(now){
+  if (!lastTime) lastTime = now;
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  state.t += dt * 1.3;
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function draw(){
+  const W = baseW, H = baseH;
+  const P = PARK_TYPES[state.parkType];
+  const spk = SPEAKERS[state.model];
+  const pathY = H * 0.58;
+
+  ctx.clearRect(0, 0, W, H);
+
+  if (terrainLayer) ctx.drawImage(terrainLayer, 0, 0, W, H);
+  if (state.layers.plants && decorLayer) ctx.drawImage(decorLayer, 0, 0, W, H);
+
+  if (state.layers.heat){
+    if (heatDirty || !heatLayer) bakeHeat();
+    if (heatLayer) ctx.drawImage(heatLayer, 0, 0, W, H);
+  }
+
+  if (state.layers.waves) drawWaves(W, pathY, spk, P);
+  drawSpeakers(W, pathY, spk);
+  if (state.layers.labels) drawLabels(W, pathY, spk);
+  drawRuler(W, H);
+
+  if (state.hoverX !== null && dragIndex < 0) drawHoverInfo();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   WAVES
+   ═══════════════════════════════════════════════════════════ */
+function drawWaves(W, pathY, spk, P){
+  const positions = getSpeakerPositions();
+  const maxR = 130, numRings = 4;
+  const waveRGB = P.waveRGB;
+  const speed   = P.waveSpeed;
+
+  positions.forEach((p, i) => {
+    for (let r = 0; r < numRings; r++){
+      const offset = (state.t * speed + r*0.25 + i*0.05) % 1;
+      const radius = offset * maxR;
+      const alpha = (1 - offset) * 0.55;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI*2);
+      ctx.strokeStyle = `rgba(${waveRGB},${alpha})`;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      if (radius > 8){
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius - 4, 0, Math.PI*2);
+        ctx.strokeStyle = `rgba(${waveRGB},${alpha*0.4})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  });
+}
+
 /* ═══════════════════════════════════════════════════════════
    SPEAKERS
    ═══════════════════════════════════════════════════════════ */
 function drawSpeakers(W, pathY, spk){
-  const positions = getSpeakerPositions(W);
+  const positions = getSpeakerPositions();
   positions.forEach((p, i) => {
-    if (state.model === 'AG-601') drawMushroomSpeaker(p.x, p.y, i + 1);
-    else drawRockSpeaker(p.x, p.y, i + 1);
+    const highlight = (state.hoveredSpeaker === i) || (dragIndex === i);
+    if (state.model === 'AG-601') drawMushroomSpeaker(p.x, p.y, i + 1, highlight);
+    else drawRockSpeaker(p.x, p.y, i + 1, highlight);
   });
 }
 
-function drawMushroomSpeaker(x, y, num){
+function drawMushroomSpeaker(x, y, num, highlight){
   ctx.beginPath();
   ctx.ellipse(x, y + 12, 16, 5, 0, 0, Math.PI*2);
   ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fill();
@@ -795,8 +1302,7 @@ function drawMushroomSpeaker(x, y, num){
 
   ctx.beginPath(); ctx.arc(x, y - 4, 14, 0, Math.PI*2);
   ctx.strokeStyle = '#e60012'; ctx.lineWidth = 2.5;
-  ctx.shadowColor = 'rgba(230,0,18,0.7)'; ctx.shadowBlur = 10;
-  ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.stroke();
 
   ctx.fillStyle = '#555';
   for (let i = 0; i < 8; i++){
@@ -807,21 +1313,29 @@ function drawMushroomSpeaker(x, y, num){
   }
   ctx.beginPath(); ctx.arc(x, y - 4, 3, 0, Math.PI*2);
   ctx.fillStyle = '#e60012';
-  ctx.shadowColor = '#e60012'; ctx.shadowBlur = 12;
-  ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fill();
+
+  if (highlight){
+    ctx.beginPath(); ctx.arc(x, y - 4, 22, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(56,189,248,0.9)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
 
   if (state.layers.labels){
     ctx.beginPath(); ctx.arc(x, y + 24, 9, 0, Math.PI*2);
     ctx.fillStyle = 'rgba(22,27,34,0.9)'; ctx.fill();
     ctx.strokeStyle = '#e60012'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Inter';
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Cairo';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(num), x, y + 24);
     ctx.textBaseline = 'alphabetic';
   }
 }
 
-function drawRockSpeaker(x, y, num){
+function drawRockSpeaker(x, y, num, highlight){
   ctx.beginPath();
   ctx.ellipse(x, y + 12, 22, 6, 0, 0, Math.PI*2);
   ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fill();
@@ -843,10 +1357,11 @@ function drawRockSpeaker(x, y, num){
   ctx.closePath();
   ctx.fillStyle = rockGrad; ctx.fill();
 
+  const rng = seededRand(num * 997 + 13);
   ctx.fillStyle = 'rgba(255,255,255,0.08)';
   for (let i = 0; i < 12; i++){
     ctx.beginPath();
-    ctx.arc(x - 15 + Math.random()*30, y - 12 + Math.random()*26, 1.2, 0, Math.PI*2);
+    ctx.arc(x - 15 + rng()*30, y - 12 + rng()*26, 1.2, 0, Math.PI*2);
     ctx.fill();
   }
 
@@ -862,11 +1377,20 @@ function drawRockSpeaker(x, y, num){
     ctx.fill();
   }
 
+  if (highlight){
+    ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(56,189,248,0.9)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
   if (state.layers.labels){
     ctx.beginPath(); ctx.arc(x, y + 26, 9, 0, Math.PI*2);
     ctx.fillStyle = 'rgba(22,27,34,0.9)'; ctx.fill();
     ctx.strokeStyle = '#7f8c8d'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Inter';
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Cairo';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(num), x, y + 26);
     ctx.textBaseline = 'alphabetic';
@@ -874,33 +1398,35 @@ function drawRockSpeaker(x, y, num){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   LABELS
+   LABELS (panel on LEFT of canvas)
    ═══════════════════════════════════════════════════════════ */
 function drawLabels(W, pathY, spk){
-  ctx.fillStyle = 'rgba(22,27,34,0.85)';
-  ctx.fillRect(W - 280, 20, 260, 92);
+  const P = PARK_TYPES[state.parkType];
+
+  ctx.fillStyle = 'rgba(22,27,34,0.88)';
+  ctx.fillRect(20, 20, 260, 92);
   ctx.strokeStyle = 'rgba(56,189,248,0.3)';
   ctx.lineWidth = 1;
-  ctx.strokeRect(W - 280, 20, 260, 92);
+  ctx.strokeRect(20, 20, 260, 92);
 
-  ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Inter';
+  ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Cairo';
   ctx.textAlign = 'left';
-  ctx.fillText('● ' + spk.name, W - 266, 44);
+  ctx.fillText('● ' + spk.name, 34, 44);
 
-  ctx.fillStyle = '#8b949e'; ctx.font = '11px Inter';
-  ctx.fillText('Power: ' + spk.watt + 'W  ·  Sensitivity: ' + spk.sens + ' dB', W - 266, 64);
-  ctx.fillText('Units: ' + state.qty + '  ·  Length: ' + state.len + ' m', W - 266, 82);
-  ctx.fillText('Terrain: ' + TERRAIN[state.env].name, W - 266, 100);
+  ctx.fillStyle = '#8b949e'; ctx.font = '11px Cairo';
+  ctx.fillText('Power: ' + spk.watt + ' W · Sensitivity: ' + spk.sens + ' dB', 34, 64);
+  ctx.fillText('Units: ' + state.qty + ' · Length: ' + state.len + ' m', 34, 82);
+  ctx.fillText(P.name + ' · ' + P.example, 34, 100);
 
-  const positions = getSpeakerPositions(W);
-  if (positions.length > 1){
-    ctx.fillStyle = '#8b949e'; ctx.font = '10px Inter';
+  const positions = getSpeakerPositions();
+  if (positions.length > 1 && state.positions === null){
+    ctx.fillStyle = '#8b949e'; ctx.font = '10px Cairo';
     ctx.textAlign = 'center';
+    const spacingMeters = getSpacing();
     for (let i = 0; i < positions.length - 1; i++){
       const midX = (positions[i].x + positions[i+1].x) / 2;
       const midY = pathY + 78;
-      const spacing = ((state.len / (state.qty - 1)) || 0).toFixed(1);
-      ctx.fillText(spacing + ' m', midX, midY);
+      ctx.fillText(spacingMeters.toFixed(1) + ' m', midX, midY);
     }
   }
 }
@@ -920,19 +1446,19 @@ function drawRuler(W, H){
   for (let m = 0; m <= state.len; m += stepM){
     const x = 100 + m * pxPerM;
     ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '10px Inter';
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '10px Cairo';
     ctx.textAlign = 'center';
     ctx.fillText(m + 'm', x, y + 18);
   }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   POINTER INTERACTION
+   POINTER — Drag & Drop + Hover SPL
    ═══════════════════════════════════════════════════════════ */
 function getCanvasCoords(clientX, clientY){
   const r = cv.getBoundingClientRect();
-  const scaleX = cv.width / r.width;
-  const scaleY = cv.height / r.height;
+  const scaleX = baseW / r.width;
+  const scaleY = baseH / r.height;
   return { x:(clientX - r.left) * scaleX, y:(clientY - r.top) * scaleY };
 }
 
@@ -942,7 +1468,7 @@ function updateHover(clientX, clientY){
   state.hoverY = y;
 
   const spk = SPEAKERS[state.model];
-  const positions = getSpeakerPositions(cv.width);
+  const positions = getSpeakerPositions();
   let pTotal = 0;
   positions.forEach(p => {
     const d = Math.hypot(x - p.x, y - p.y) / 15;
@@ -953,25 +1479,81 @@ function updateHover(clientX, clientY){
 }
 
 cv.addEventListener('pointermove', e => {
+  if (dragIndex >= 0){
+    const {x, y} = getCanvasCoords(e.clientX, e.clientY);
+    const nx = Math.max(60, Math.min(baseW - 60, x - dragOffset.x));
+    const ny = Math.max(60, Math.min(baseH - 60, y - dragOffset.y));
+    state.positions[dragIndex].x = nx;
+    state.positions[dragIndex].y = ny;
+    heatDirty = true;
+    e.preventDefault();
+    return;
+  }
+
   if (e.pointerType === 'touch' && e.buttons === 0) return;
+
+  const {x, y} = getCanvasCoords(e.clientX, e.clientY);
+  const hitIdx = hitTestSpeaker(x, y);
+
+  if (hitIdx >= 0){
+    cv.style.cursor = 'grab';
+    state.hoveredSpeaker = hitIdx;
+  } else {
+    cv.style.cursor = 'default';
+    state.hoveredSpeaker = -1;
+  }
+
   updateHover(e.clientX, e.clientY);
   e.preventDefault();
 }, {passive:false});
 
 cv.addEventListener('pointerdown', e => {
-  updateHover(e.clientX, e.clientY);
-  if (cv.setPointerCapture) { try { cv.setPointerCapture(e.pointerId); } catch(_){} }
+  const {x, y} = getCanvasCoords(e.clientX, e.clientY);
+  const hitIdx = hitTestSpeaker(x, y);
+
+  if (hitIdx >= 0){
+    if (state.positions === null){
+      state.positions = getSpeakerPositions().map(p => ({...p}));
+    }
+    dragIndex = hitIdx;
+    dragOffset.x = x - state.positions[dragIndex].x;
+    dragOffset.y = y - state.positions[dragIndex].y;
+    cv.classList.add('dragging');
+    state.hoverX = null;
+    state.hoverSPL = null;
+    if (cv.setPointerCapture){ try { cv.setPointerCapture(e.pointerId); } catch(_){} }
+    e.preventDefault();
+  } else {
+    updateHover(e.clientX, e.clientY);
+  }
 });
 
 cv.addEventListener('pointerup', e => {
-  if (cv.releasePointerCapture){
-    try { cv.releasePointerCapture(e.pointerId); } catch(_){}
+  if (dragIndex >= 0){
+    dragIndex = -1;
+    cv.classList.remove('dragging');
+    cv.style.cursor = 'default';
+    heatDirty = true;
+    if (cv.releasePointerCapture){
+      try { cv.releasePointerCapture(e.pointerId); } catch(_){}
+    }
+  }
+});
+
+cv.addEventListener('pointercancel', e => {
+  if (dragIndex >= 0){
+    dragIndex = -1;
+    cv.classList.remove('dragging');
+    cv.style.cursor = 'default';
+    heatDirty = true;
   }
 });
 
 cv.addEventListener('pointerleave', () => {
   state.hoverX = null;
   state.hoverSPL = null;
+  state.hoveredSpeaker = -1;
+  if (dragIndex < 0) cv.style.cursor = 'default';
 });
 
 cv.addEventListener('contextmenu', e => e.preventDefault());
@@ -982,15 +1564,17 @@ function drawHoverInfo(){
   ctx.lineWidth = 1;
   ctx.setLineDash([4, 4]);
   ctx.beginPath();
-  ctx.moveTo(x, 0); ctx.lineTo(x, cv.height);
-  ctx.moveTo(0, y); ctx.lineTo(cv.width, y);
+  ctx.moveTo(x, 0); ctx.lineTo(x, baseH);
+  ctx.moveTo(0, y); ctx.lineTo(baseW, y);
   ctx.stroke();
   ctx.setLineDash([]);
 
   const spl = state.hoverSPL;
-  const boxW = 140, boxH = 46;
+  if (spl === null || !isFinite(spl)) return;
+
+  const boxW = 150, boxH = 50;
   let bx = x + 12, by = y - boxH - 12;
-  if (bx + boxW > cv.width - 10) bx = x - boxW - 12;
+  if (bx + boxW > baseW - 10) bx = x - boxW - 12;
   if (by < 10) by = y + 12;
 
   ctx.fillStyle = 'rgba(22,27,34,0.95)';
@@ -1001,25 +1585,30 @@ function drawHoverInfo(){
   else ctx.rect(bx, by, boxW, boxH);
   ctx.fill(); ctx.stroke();
 
-  ctx.fillStyle = '#8b949e'; ctx.font = '10px Inter';
+  ctx.fillStyle = '#8b949e'; ctx.font = '10px Cairo';
   ctx.textAlign = 'left';
-  ctx.fillText('Estimated SPL', bx + 12, by + 18);
+  ctx.fillText('SPL Estimate', bx + 12, by + 18);
 
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 15px Inter';
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 15px Cairo';
   ctx.fillText(spl.toFixed(1) + ' dB', bx + 12, by + 37);
+
+  const P = PARK_TYPES[state.parkType];
+  const diff = spl - P.splTarget;
+  const diffColor = diff >= 0 ? '#22c55e' : '#f59e0b';
+  ctx.fillStyle = diffColor; ctx.font = 'bold 10px Cairo';
+  ctx.fillText((diff >= 0 ? '+' : '') + diff.toFixed(1) + ' vs target', bx + 12, by + 47);
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SMART SUGGESTION
+   SMART AI
    ═══════════════════════════════════════════════════════════ */
 function applySmartAI(){
-  const spk = SPEAKERS[state.model];
-  const T = TERRAIN[state.env];
-  const effectiveCover = spk.cover * (1 - T.absorption * 0.5);
-  const spacing = effectiveCover * 0.95;
-  const optimalQty = Math.max(2, Math.ceil(state.len / spacing));
+  const effectiveCover = getEffectiveCover();
+  const targetSpacing = effectiveCover * 0.95;
+  const optimalQty = Math.max(2, Math.min(40, Math.ceil(state.len / targetSpacing) + 1));
 
   $('qty').value = optimalQty;
+  state.positions = null;
   onChange();
 
   cv.style.transition = 'box-shadow .3s';
@@ -1034,8 +1623,9 @@ function resetAll(){
   if (!confirm('Clear all current design data?')) return;
   $('area_len').value = 100;
   $('qty').value = 12;
-  $('env_type').selectedIndex = 0;
+  $('park_type').selectedIndex = 0;
   $('model_select').selectedIndex = 0;
+  state.positions = null;
   onChange();
 }
 
@@ -1044,74 +1634,104 @@ function resetAll(){
    ═══════════════════════════════════════════════════════════ */
 function openReport(){
   const spk = SPEAKERS[state.model];
-  const T = TERRAIN[state.env];
+  const P = PARK_TYPES[state.parkType];
   const totalW = spk.watt * state.qty;
-  const spacing = state.len / state.qty;
+  const spacing = getSpacing();
+  const effectiveCover = getEffectiveCover();
   const ampRec = Math.ceil(totalW * 1.25);
-  const coverage = Math.min(100, (spk.cover / spacing) * 100);
+  const coverage = spacing > 0 ? Math.min(100, (effectiveCover / spacing) * 100) : 0;
+  const usingCustom = state.positions !== null;
 
   const today = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
   $('repDate').textContent = today;
+  $('repParkName').textContent = P.name;
+  $('repParkExample').textContent = P.example;
 
   $('execSummary').innerHTML = `
-    The proposed system deploys <strong>${state.qty} × ${spk.name}</strong> evenly distributed along a
-    <strong>${state.len} m</strong> pathway over <strong>${T.name}</strong>.
-    With a total amplifier load of <strong>${totalW} W</strong> and
-    <strong>${spacing.toFixed(1)} m</strong> spacing, the design achieves
-    <strong>${coverage.toFixed(0)}%</strong> coverage overlap — within the recommended range for
-    uniform sound distribution in outdoor corridors and garden installations.
+    The proposed system uses <strong>${state.qty} × ${spk.name}</strong> speakers
+    ${usingCustom ? '<strong>manually arranged</strong>' : 'evenly distributed'} along a
+    <strong>${state.len} m</strong> path in a <strong>${P.name}</strong>
+    (reference example: ${P.example}).
+    With a total amplifier load of <strong>${totalW} W</strong> and spacing of
+    <strong>${spacing.toFixed(1)} m</strong>, the design achieves a coverage overlap
+    of <strong>${coverage.toFixed(0)}%</strong> — within the recommended range for
+    uniform sound in such locations. Target SPL is <strong>${P.splTarget} dB</strong>
+    against <strong>${P.bgNoise} dB</strong> background noise — a margin of
+    <strong>${(P.splTarget - P.bgNoise).toFixed(0)} dB</strong> above noise, providing
+    sufficient clarity for human use in outdoor environments.
   `;
 
   $('kpiBox').innerHTML = `
     <div class="kpi-item"><h4>Units</h4><span>${state.qty}</span></div>
     <div class="kpi-item"><h4>Total Power</h4><span>${totalW} W</span></div>
-    <div class="kpi-item"><h4>Avg. Spacing</h4><span>${spacing.toFixed(1)} m</span></div>
-    <div class="kpi-item ok"><h4>Coverage</h4><span>${coverage.toFixed(0)}%</span></div>
+    <div class="kpi-item"><h4>Avg Spacing</h4><span>${spacing.toFixed(1)} m</span></div>
+    <div class="kpi-item ok"><h4>Coverage %</h4><span>${coverage.toFixed(0)}%</span></div>
   `;
 
   const covStatus = coverage >= 75
     ? '<span class="badge ok">Optimized</span>'
-    : '<span class="badge warn">Review Needed</span>';
-  const spcStatus = spacing <= spk.cover * 1.4
+    : '<span class="badge warn">Needs review</span>';
+  const spcStatus = spacing <= effectiveCover * 1.4
     ? '<span class="badge ok">Suitable</span>'
-    : '<span class="badge warn">Wide</span>';
+    : '<span class="badge warn">Too wide</span>';
+  const modelStatus = state.model === P.recommended
+    ? '<span class="badge ok">Recommended</span>'
+    : '<span class="badge warn">Acceptable alt.</span>';
+  const snr = P.splTarget - P.bgNoise;
+  const snrStatus = snr >= 10
+    ? '<span class="badge ok">Sufficient</span>'
+    : '<span class="badge warn">Low</span>';
 
   $('dataTable').innerHTML = `
-    <tr><td>Speaker Model</td><td>Motivity ${state.model}</td><td>—</td><td><span class="badge ok">Selected</span></td></tr>
-    <tr><td>Rated Power (per unit)</td><td>${spk.watt} W</td><td>≤ 50 W</td><td><span class="badge ok">In Range</span></td></tr>
+    <tr><td>Site Type</td><td>${P.name}</td><td>—</td><td>—</td></tr>
+    <tr><td>Reference Example</td><td>${P.example}</td><td>—</td><td>—</td></tr>
+    <tr><td>Speaker Model</td><td>Motivity ${state.model}</td><td>${P.recommended}</td><td>${modelStatus}</td></tr>
+    <tr><td>Rated Power (per unit)</td><td>${spk.watt} W</td><td>≤ 50 W</td><td><span class="badge ok">In range</span></td></tr>
     <tr><td>Sensitivity (1W/1m)</td><td>${spk.sens} dB</td><td>≥ 90 dB</td><td><span class="badge ok">Excellent</span></td></tr>
     <tr><td>Total System Load</td><td>${totalW} W</td><td>—</td><td>—</td></tr>
-    <tr><td>Recommended Amplifier</td><td>≥ ${ampRec} W (Class-D, 100V line)</td><td>—</td><td><span class="badge ok">Safe Margin</span></td></tr>
-    <tr><td>Average Spacing</td><td>${spacing.toFixed(1)} m</td><td>≤ ${(spk.cover * 1.4).toFixed(1)} m</td><td>${spcStatus}</td></tr>
+    <tr><td>Recommended Amplifier</td><td>≥ ${ampRec} W (Class-D, 100V line)</td><td>—</td><td><span class="badge ok">Safe margin</span></td></tr>
+    <tr><td>Average Spacing</td><td>${spacing.toFixed(1)} m</td><td>≤ ${(effectiveCover * 1.4).toFixed(1)} m</td><td>${spcStatus}</td></tr>
     <tr><td>Coverage Overlap</td><td>${coverage.toFixed(0)}%</td><td>≥ 75%</td><td>${covStatus}</td></tr>
-    <tr><td>Terrain Type</td><td>${T.name}</td><td>—</td><td>—</td></tr>
-    <tr><td>Surface Absorption (α)</td><td>${T.absorption.toFixed(2)}</td><td>—</td><td><span class="badge ok">Analyzed</span></td></tr>
-    <tr><td>Propagation Factor</td><td>${T.speed.toFixed(2)} ×</td><td>—</td><td>—</td></tr>
+    <tr><td>Expected Background Noise</td><td>${P.bgNoise} dB</td><td>—</td><td>—</td></tr>
+    <tr><td>Target SPL</td><td>${P.splTarget} dB</td><td>—</td><td>—</td></tr>
+    <tr><td>SNR Margin</td><td>${snr.toFixed(0)} dB</td><td>≥ 10 dB</td><td>${snrStatus}</td></tr>
+    <tr><td>Surface Absorption (α)</td><td>${P.absorption.toFixed(2)}</td><td>—</td><td><span class="badge ok">Analyzed</span></td></tr>
+    <tr><td>Primary Terrain</td><td>${P.terrain === 'grass' ? 'Grass' : P.terrain === 'sand' ? 'Sand' : 'Stone'}</td><td>—</td><td>—</td></tr>
     <tr><td>Weather Rating</td><td>IP66</td><td>≥ IP65</td><td><span class="badge ok">Compliant</span></td></tr>
+    <tr><td>Layout Pattern</td><td>${usingCustom ? 'Custom (manual)' : 'Auto (uniform)'}</td><td>—</td><td><span class="badge ok">Set</span></td></tr>
   `;
 
   $('engNotes').innerHTML = `
-    <strong>1. Terrain Analysis:</strong> With an absorption coefficient α = ${T.absorption.toFixed(2)},
-    the ${T.name} surface contributes ${T.absorption > 0.25 ? 'strong attenuation of high frequencies' :
-    T.absorption > 0.1 ? 'moderate acoustic scattering' : 'high acoustic reflection'}.
-    Speaker spacing has been optimized accordingly.<br><br>
+    <strong>1. Site Analysis (${P.name}):</strong> With absorption coefficient α = ${P.absorption.toFixed(2)}
+    on ${P.terrain === 'grass' ? 'grassy' : P.terrain === 'sand' ? 'sandy' : 'stone'} ground,
+    ${P.absorption > 0.35 ? 'the surface absorbs a large portion of reflected energy, reducing echo and improving clarity.' :
+      P.absorption > 0.15 ? 'the surface provides balanced absorption, balancing clarity and range.' :
+      'the surface reflects most energy, requiring careful spacing to avoid acoustic buildup.'}
+    This type of site (${P.example}) is typical of Dubai's urban climate.
 
-    <strong>2. Coverage Strategy:</strong> The 360° omnidirectional radiation of the
-    ${state.model.startsWith('AG-601') ? 'mushroom' : 'rock'}
-    enclosure produces concentric rings of acoustic energy. The selected spacing of
-    <strong>${spacing.toFixed(1)} m</strong> ensures continuous speech intelligibility between
-    speaker positions with minimal phase cancellation.<br><br>
+    <br><br><strong>2. Coverage Strategy:</strong> The 360° radiation from the
+    ${state.model.startsWith('AG-601') ? 'mushroom' : 'rock'} housing produces concentric rings
+    of acoustic energy. The selected spacing of <strong>${spacing.toFixed(1)} m</strong>
+    ${usingCustom ? '(manually arranged for site requirements)' : '(auto-uniform)'} ensures
+    continuous speech clarity between speaker positions with minimal phase cancellation.
 
-    <strong>3. Power & Amplification:</strong> The total load of <strong>${totalW} W</strong>
-    requires an amplifier rated at no less than <strong>${ampRec} W</strong> on a constant
-    voltage 100V line — providing a 25% safety margin for program peaks.<br><br>
+    <br><br><strong>3. Power &amp; Amplification:</strong> The total load of <strong>${totalW} W</strong>
+    requires an amplifier of at least <strong>${ampRec} W</strong> on a 100V constant-voltage line —
+    a 25% safety margin for program peaks. Separate Zones are recommended if the site requires
+    regional control.
 
-    <strong>4. Environmental Durability:</strong> The selected ${state.model} series carries an
-    IP66 rating, ensuring complete protection from dust ingress and powerful water jets —
-    suitable for year-round outdoor installation in gardens, courtyards, and pathways.<br><br>
+    <br><br><strong>4. Background Noise &amp; Clarity:</strong> Expected noise in ${P.name}
+    is approximately <strong>${P.bgNoise} dB</strong> (depending on site nature and occupancy level).
+    Target SPL of <strong>${P.splTarget} dB</strong> gives an SNR margin of
+    <strong>${snr.toFixed(0)} dB</strong>, which is sufficient
+    ${P.bgNoise >= 60 ? 'for announcements and public alerts.' : 'for background music and soft messages.'}
 
-    <strong>5. Standards Compliance:</strong> The design complies with IEC 60268-5 (sound system
-    equipment) and IP66 (IEC 60529) ingress protection. On-site STI measurement is recommended
+    <br><br><strong>5. Environmental Durability:</strong> The ${state.model} series carries
+    an IP66 rating — full protection from dust and strong water jets. Suitable for year-round
+    outdoor installation in Dubai's climate (high temperature + coastal humidity + desert dust).
+
+    <br><br><strong>6. Standards Compliance:</strong> The design complies with IEC 60268-5
+    (audio system equipment) and IEC 60529 (IP66). Final STI measurement on-site is recommended
     for certified installations.
   `;
 
@@ -1126,12 +1746,12 @@ function closeReport(){
 }
 
 /* ═══════════════════════════════════════════════════════════
-   BOOT
+   INIT
    ═══════════════════════════════════════════════════════════ */
 window.addEventListener('load', () => {
   resizeCanvas();
   onChange();
-  loop();
+  requestAnimationFrame(loop);
 });
 
 let rzT;
